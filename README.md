@@ -1,2 +1,2 @@
-# dsa
-documentation dsa language assigned by class b
+# mojo
+documentation mojo language assigned by class b
