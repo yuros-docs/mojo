@@ -20,7 +20,7 @@ Quickstart adalah tahap awal untuk mengenal bahasa pemrograman mojo. Pada bagian
 | Loop | Perulangan for digunakan untuk memproses setiap elemen dalam koleksi |
 | Function | Fungsi dibuat menggunakan def dan dapat menerima parameter serta mengembalikan nilai |
 | Conditional | Percabangan if, elif, dan else digunakan untuk menentukan tindakan berdasarkan kondisi |
-| Error Handling | digunakan untuk menangani kesalahan ketika program dijalankan |
+| Error Handling | Digunakan untuk menangani kesalahan ketika program dijalankan |
 
 ## Example ##
 ### Code Snippet 1 ###
@@ -59,6 +59,7 @@ def main():
     print(average)
 ```
 ### Code Spinnet 5 ###
+```
 def calculate_average(data: List[Float64]) raises -> Float64:
     if len(data) == 0
         raise Error("Temperature data kosong")
@@ -104,3 +105,4 @@ Tidak ada
 | uv | Alternatif pengelola paket yang dapat digunakan untuk memasang dependensi phyton |
 
 ## Reference ##
+Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
