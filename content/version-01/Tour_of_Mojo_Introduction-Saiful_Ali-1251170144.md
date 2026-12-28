@@ -5,6 +5,7 @@ Sorts: 5
 Terms: Tour of Mojo (Introduction) - Mojo
 Owner: Saiful Ali
 Description: Pengenalan bahasa Mojo, Karakteristik, tujuan pengembangan, serta hubungannya dengan bahasa pemrograman Python
+---
 
 ## General ##
 Introduction merupakan pengantar untuk memahami fitur-fitur utama yang akab dipelajari dalam bahasa pemrograman Mojo. Mojo memiliki karakteristik bahasa pemrograman sistem modern, seperti sistem tipe data yang kuat, keamanan memori, dan kemampuan metaprogramming pada waktu kompilasi. Mencakup nilai dan tipe data, pengolahan teks, koleksi fungsi, penanganan kesalahan, pengelolaan file, struct, serta ownership.
