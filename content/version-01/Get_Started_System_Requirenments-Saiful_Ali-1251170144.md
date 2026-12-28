@@ -1,7 +1,7 @@
 ---
 Date: 28 Desember 2026
 Title: Remedial Algoritma dan Struktur Data
-Sorts: 1
+Sorts: 4
 Terms: Get Started (System Requirenments) - Mojo
 Owner: Saiful Ali
 Description: Persyaratan sistem operasi dan lingkungan perangkat untuk menjalankan Mojo
