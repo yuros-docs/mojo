@@ -2,7 +2,7 @@
 date: 2026-12-27 09:00:00 +0700
 title: Siklus hidup nilai 
 group: Value lifecycle
-sorts: 1
+sorts: 20
 terms: Programming
 owner: Nayla Dwi Maharani 
 description: Perjalanan nilai Mojo dari pembuatan sampai penghancuran 
