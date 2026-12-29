@@ -1657,4 +1657,4 @@ Compatibility & Support Notes:
 Mendukung penuh debugging Mojo, crash traces, dan error traces dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`).
 
 ## Reference
-- Traits (https://mojolang.org/docs/manual/traits/)
+  Mojo Manual: Traits (https://mojolang.org/docs/manual/traits/)
