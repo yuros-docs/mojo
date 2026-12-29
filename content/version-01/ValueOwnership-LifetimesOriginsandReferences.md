@@ -2,7 +2,7 @@
 date: 2026-12-28 09:00:00 +0700
 title: Masa Hidup, asal usul, dan referensi
 group: Value Ownership
-sorts: 1
+sorts: 18
 terms: programming
 owner: Nayla Dwi Maharani 
 description: Cara Mojo melacak lifetime dan referensi memakai origin.
