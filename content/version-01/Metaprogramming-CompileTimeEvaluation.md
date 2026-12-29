@@ -1,14 +1,14 @@
 ---
 date: 2026-12-27 09:00:00 +0700
-title: Evaluasi saat Kompilasi 
-group: Metaprogramming 
+title: evaluasi saat kompilasi
+group: metaprogramming
 sorts: 31
 terms: programming
-owner: Nayla Dwi Maharani 
-description: Cara Mojo menjalankan kode saat kompilasi dengan comption 
+owner: nayla dwi maharani
+description: cara mojo menjalankan kode saat kompilasi dengan comptime
 --- 
 
-# General
+## General
 Untuk memahami metaprogramming di Mojo, Anda perlu memahami cara Mojo menjalankan kode saat kompilasi. Beberapa hal memicunya:
 
 - Menetapkan ekspresi ke nilai `comptime`. Contohnya, pada `comptime SIZE = 1024 // 32`, method `IntLiteral.__floordiv__()` harus dijalankan saat kompilasi.
@@ -28,7 +28,7 @@ Compiler juga tidak bisa menjalankan fungsi di GPU; fungsi compile-time dalam ko
 
 Saat menjalankan kode, compiler bisa mengalokasikan memori dan membuat tipe yang mengalokasikan memori, seperti string dan koleksi. Dengan beberapa batasan, nilai compile-time bisa diteruskan ke kode runtime, yang disebut [*materialisasi*](https://mojolang.org/docs/manual/metaprogramming/materialization/).
 
-## Nilai `comptime`
+**Nilai `comptime`**  
 Kita sering ingin memberi nama pada nilai compile-time. Jika `var` mendefinisikan nilai runtime, deklarasi `comptime` mendefinisikan konstanta compile-time bernama, misalnya `comptime rows = 512`.
 
 Nilai `comptime` selalu dievaluasi saat kompilasi, sehingga bisa dipakai untuk memaksa fungsi berjalan saat kompilasi, misalnya menghitung konstanta berdasarkan parameter perangkat keras.
@@ -37,7 +37,7 @@ Tipe juga sering dijadikan nilai `comptime`. Karena tipe adalah ekspresi compile
 
 Nilai `comptime` juga bisa diparameterisasi untuk menyatakan hubungan yang lebih rumit. Lihat [nilai `comptime` berparameter](https://mojolang.org/docs/manual/parameters/#parameterized-comptime-values).
 
-## Scope saat kompilasi
+**Scope saat kompilasi**  
 Seperti variabel `var`, nilai `comptime` mengikuti aturan scope dan bisa dipakai secara lokal di dalam fungsi. Bedanya, nilai `comptime` bisa didefinisikan di tingkat modul, di luar fungsi.
 
 Konstruksi yang membuat scope compile-time baru:
@@ -47,7 +47,7 @@ Konstruksi yang membuat scope compile-time baru:
 
 Sebuah pengenal hanya boleh diberi nilai `comptime` sekali dalam satu scope.
 
-## Alur kontrol saat kompilasi
+**Alur kontrol saat kompilasi**   
 Alur kontrol compile-time dipakai untuk mengondisikan atau mengulang kode, misalnya:
 
 - Kode khusus platform (CPU vs GPU, Linux vs macOS) tanpa biaya runtime.
@@ -56,12 +56,12 @@ Alur kontrol compile-time dipakai untuk mengondisikan atau mengulang kode, misal
 
 Berbeda dengan alur kontrol runtime, ia dievaluasi sekali saat kompilasi dan menentukan kode apa yang benar-benar dikompilasi.
 
-## Percabangan saat kompilasi (`comptime if`)
+**Percabangan saat kompilasi (`comptime if`)**  
 Tambahkan `comptime` pada `if` yang kondisinya ekspresi compile-time. Hanya cabang yang aktif yang dikompilasi, sehingga ukuran biner bisa lebih kecil. Contohnya, pada percabangan dengan `has_accelerator()`, jika tidak ada akselerator, kode untuk GPU tidak pernah dipanggil, bahkan tidak dikompilasi.
 
 `comptime if` bisa memiliki cabang `elif` dan `else` seperti `if` biasa.
 
-## *Unrolling* loop saat kompilasi (`comptime for`)
+**Unrolling loop saat kompilasi (`comptime for`)**  
 Tambahkan `comptime` pada loop `for` untuk membuat loop yang sepenuhnya di-*unroll* saat kompilasi. Umumnya gunakan hanya untuk badan loop kecil dan jumlah iterasi sedikit.
 
 Urutan loop harus ekspresi compile-time yang valid. Misalnya `range(LIMIT)` valid jika `LIMIT` berupa parameter, nilai `comptime`, atau literal integer.
@@ -72,7 +72,7 @@ Hasilnya adalah kode mesin tanpa percabangan, tidak seperti `for` biasa yang mem
 
 `comptime for` di-*unroll* di awal kompilasi, sehingga bisa sangat memperbesar ukuran kode dan waktu kompilasi.
 
-## Cara compiler menjalankan kode
+**Cara compiler menjalankan kode**  
 Tiga komponen compiler terlibat:
 
 - **Parser.** Mengurai kode menjadi *intermediate representation* (IR) dan memeriksa tipe.
@@ -85,7 +85,7 @@ Ketika elaborator menemui pemanggilan fungsi dalam konteks compile-time, ia mema
 
 Perlu diingat, saat fungsi diinterpretasi, ia sudah dikonkretkan: percabangan compile-time sudah diproses, serta constraint dan assertion sudah diuji. Ini kadang *tampak* bertentangan dengan urutan kode. Misalnya, jika assertion compile-time gagal, kompilasi gagal sebelum interpreter masuk ke fungsi, sehingga tidak ada bagian fungsi yang dievaluasi, termasuk kode *sebelum* assertion.
 
-# Attribute
+## Atribut
 | Atribut | Keterangan |
 | --- | --- |
 | Bahasa | Mojo |
@@ -94,8 +94,8 @@ Perlu diingat, saat fungsi diinterpretasi, ia sudah dikonkretkan: percabangan co
 | Tingkat | Menengah |
 
 ## Example
-### code snipet 1
-
+**Contoh utama**
+**code snippet 1**
 ```mojo
 def ukuran() -> Int:
     return 4
@@ -118,7 +118,7 @@ def main():
     print(comptime (ukuran() * 10))
 ```
 
-### code snipet 2
+**code snippet 2**
 
 ```mojo
 def hitung_blok() -> Int:
@@ -150,7 +150,7 @@ def main():
     print(Vektor4(1, 2, 3, 4))
 ```
 
-### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime LEVEL = 1
@@ -203,7 +203,7 @@ def main():
     print(NAMA)
 ```
 
-### code snipet 4
+**code snippet 4**
 
 ```mojo
 from std.sys import has_accelerator
@@ -251,7 +251,7 @@ def main():
     tipe[Int]()
 ```
 
-### code snipet 5
+**code snippet 5**
 
 ```mojo
 def main():
@@ -280,8 +280,7 @@ def main():
 ```
 
 ## Security and Privacy
-- Kode yang dijalankan saat kompilasi tidak bergantung pada lingkungan eksekusi, sehingga file I/O dan fungsi asing tidak dijalankan.
-- Jangan menaruh kata sandi atau API key di nilai `comptime`, karena nilainya dapat ikut tertanam dalam hasil kompilasi.
+Tidak ada dampak khusus
 
 ## Technical Summary
 | Fitur | Kegunaan |
@@ -290,19 +289,16 @@ def main():
 | `comptime if` | Memilih cabang yang dikompilasi |
 | `comptime for` | Membentangkan loop |
 
-## Spesifications
-
+## Specifications 
 - Fungsi yang bisa memunculkan error tidak dijalankan saat kompilasi.
 - Satu pengenal hanya boleh diberi nilai `comptime` sekali dalam satu scope.
 - Urutan `comptime for` harus diketahui saat kompilasi.
 
-## Compability
+## Compatibility
+**Technology / Platform:**  
+ Linux (Bare Metal / VM).
 
-| Teknologi | Kaitan |
-| --- | --- |
-| C++ | `constexpr` mirip dengan evaluasi compile-time Mojo |
-| CPU | Fungsi compile-time dijalankan di sini, termasuk yang ada dalam kode GPU |
-| GPU | Tidak bisa menjalankan fungsi compile-time |
-
+**Compatibility & Support Notes:**   
+Mendukung penuh fitur debugging Mojo, pelacakan crash, dan pelacakan error dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`).
 ## Reference
-- [Mojo Manual: Compile-time evaluation](https://mojolang.org/docs/manual/metaprogramming/comptime-evaluation/).
+- Mojo Manual: Compile-time evaluation (https://mojolang.org/docs/manual/metaprogramming/comptime-evaluation/).
