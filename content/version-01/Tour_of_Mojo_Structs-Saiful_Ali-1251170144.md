@@ -1,16 +1,17 @@
 ---
-Date: 28 Desember 2026
-Title: Remedial Algoritma dan Struktur Data
-Sorts: 12
-Terms: Tour of Mojo (Structs) - Mojo
-Owner: Saiful Ali
-Description: Pembahasan penggunaan structs dalam Mojo untuk membentuk tipe data sendiri dengan menggabungkan data dan operasi yang berkaitan
+date: 28 Desember 2026
+title: Remedial Algoritma dan Struktur Data
+group: Mojo
+sorts: 12
+terms: Tour of Mojo (Structs) - Mojo
+owner: Saiful Ali
+description: Pembahasan penggunaan structs dalam Mojo untuk membentuk tipe data sendiri dengan menggabungkan data dan operasi yang berkaitan
 ---
 
-## General ##
+## General
 Structs membahas cara membuat tipe data sendiri dengan menggabungkan data dan fungsi yang berkaitan dalam satu struktur. Dalam Mojo, struct merupakan cara utama untuk mendefinisikan tipe data khusus. Sebuah struct dapat memiliki fields untuk menyimpan informasi, methods untuk menjalankan operasi terhadap informasi tersebut, serta static methods dan dunder methods untuk mendefinisikan perilaku khusus.
 
-## Attribute ##
+## Attribute
 | Attribute | Penjelasan |
 |:---|:---:|
 | Structs | Struktur untuk mendefinisikan tipe data buatan sendiri |
@@ -28,9 +29,9 @@ Structs membahas cara membuat tipe data sendiri dengan menggabungkan data dan fu
 | Equatable | Trait yang memungkinkan objek dibandingkan menggunakan operator kesetaraan |
 | __deinit__() | Metode khusus untuk melakukan pembersihan tambahan ketika nilai dihancurkan |
 
-## Example ##
+## Example
 
-### Code Snipet 1 ###
+### Code Snipet 1
 ```
 struct Book:
     var title: String
@@ -46,7 +47,7 @@ def main():
     print(book.title)
     print(book.pages)
 ```
-### Code Snipet 2 ###
+### Code Snipet 2
 ```
 @fieldwise_init
 struct Student:
@@ -61,7 +62,7 @@ def main():
     print(student.semester)
     print(student.active)
 ```
-### Code Snipet 3 ###
+### Code Snipet 3
 ```
 @fieldwise_init
 struct Rectangle:
@@ -84,7 +85,7 @@ def main():
 
     print(shape.calculate_area())
 ```
-### Code Snipet 4 ###
+### Code Snipet 4
 ```
 @fieldwise init
 struct Product (Equatable, Writable):
@@ -100,7 +101,7 @@ def main():
     print(first == second)
     print(first == third)
 ```
-### Code Snipet 5 ###
+### Code Snipet 5
 ```
 @fieldwise_init
 struct Session:
@@ -119,13 +120,13 @@ def main():
 ## Security and Privacy
 Mekanisme ownership dan penghancuran nilai pada Mojo membantu mengatur masa hidup data dalam memori. Namun, struct sendiri bukan mekanisme enkripsi atau pengaturan hak akses. Perlindungan informasi tetap memerlukan penerapan kebijakan keamanan pada tingkat aplikasi.
 
-## Technical Summary ##
+## Technical Summary
 Tidak ada
 
-## Spesifications ##
+## Spesifications
 Tidak ada
 
-## Compatibility ##
+## Compatibility
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Memiliki konsep pengelompokan data melalui class, yang dapat memiliki atribut dan metode |
@@ -134,5 +135,5 @@ Tidak ada
 | Mojo Traits | Digunakan untuk menyatakan kemampuan yang dapat dipenuhi oleh struct, seperti Writable dan Equatable |
 | Mojo Ownership | Mengatur kepemilikan, masa hidup, dan penghancuran instance struct |
 
-## Reference ##
+## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
