@@ -1,14 +1,14 @@
 ---
 date: 2026-12-27 09:00:00 +0700
-title: Parameterisasi
-group: Metaprogramming
+title: parameterisasi
+group: metaprogramming
 sorts: 32
 terms: programming
-owner: Nayla Dwi Maharani
-description: Parameter compile-time pada fungsi, struct, dan nilai comptime di Mojo
+owner: nayla dwi maharani
+description: parameter compile-time pada fungsi, struct, dan nilai comptime di mojo
 ---
 
-# General
+## General
 Banyak bahasa pemrograman menyediakan cara menulis kode berparameter atau polimorfik, sehingga Anda menulis kode sekali dan menghasilkan kode khusus yang efisien saat kompilasi. Sistem parameter saat kompilasi di Mojo memungkinkan Anda mendefinisikan kode yang bisa dipakai ulang. *Parameter* adalah masukan compile-time untuk struct atau fungsi, ditulis dalam kurung siku setelah namanya. Parameter bisa menerima nilai biasa, seperti `Int` atau `String`:
 
 > Lihat Example, Kode 1.
@@ -23,7 +23,7 @@ Di Mojo, "parameter" selalu berarti nilai compile-time, dan "argumen" selalu ber
 
 Selain struct dan fungsi, Anda juga bisa membuat nilai `comptime` berparameter.
 
-## Fungsi berparameter
+**Fungsi berparameter**  
 Untuk membuat **fungsi berparameter**, tambahkan parameter dalam kurung siku sebelum daftar argumen. Formatnya seperti argumen: nama, titik dua, lalu tipe. Fungsi berikut punya satu parameter `count` bertipe `Int`:
 
 > Lihat Example, Kode 3.
@@ -42,11 +42,11 @@ Compiler membuat versi konkret `repeat[]()` untuk setiap nilai parameter unik. `
 
 Jika compiler tidak bisa menyelesaikan semua nilai parameter menjadi konstanta, kompilasi gagal.
 
-## Overload berdasarkan parameter
+**Overload berdasarkan parameter**  
 
 Fungsi dan method bisa di-overload berdasarkan signature parameternya. Lihat [fungsi overload](https://mojolang.org/docs/reference/function-overloads/).
 
-## Sekilas tentang parameter
+**Sekilas tentang parameter**   
 
 Parameter ditulis dalam kurung siku setelah nama fungsi atau struct dan wajib diberi anotasi tipe. Signature bisa memuat karakter khusus seperti `/` dan `*`:
 
@@ -60,7 +60,7 @@ Di sini `compare` adalah parameter bertipe fungsi. Karena pembandingnya nilai fu
 - `*` sendirian (tanpa parameter variadik): parameter berikutnya hanya keyword.
 - `=`: memberi nilai bawaan untuk [parameter opsional](#opsional).
 
-## Deklarasi berparameter
+**Deklarasi berparameter**  
 
 Parameterisasi membuat fungsi bekerja pada banyak tipe dan container menyimpan banyak jenis nilai. Misalnya [`List`](https://mojolang.org/docs/std/collections/list/List/) menerima parameter tipe: `List[Int]` menyimpan integer, `List[String]` menyimpan string.
 
@@ -70,7 +70,7 @@ Fungsi berikut memakai parameter tipe dan parameter nilai sekaligus:
 
 `MsgType` menerima tipe `Writable` apa pun, dan `count` menerima integer compile-time. `//` menandai `MsgType` sebagai infer-only: compiler menginferensinya dari `msg`, sehingga Anda hanya mengirim `count`. Lihat [deklarasi berparameter](https://mojolang.org/docs/manual/generics/).
 
-## Struct berparameter
+**Struct berparameter**
 
 Struct juga bisa diberi parameter, misalnya untuk membuat koleksi:
 
@@ -90,7 +90,7 @@ Struct berparameter bisa memakai `Self` untuk mewakili instans konkretnya (semua
 
 > Lihat Example, Kode 13.
 
-## Merujuk parameter struc
+**Merujuk parameter struc**
 
 Parameter struct dirujuk dengan notasi titik, misalnya `Self.T`. Ini berlaku di mana saja, bukan hanya di method. Lewat tipenya:
 
@@ -100,7 +100,7 @@ Atau lewat *instans*-nya:
 
 > Lihat Example, Kode 15.
 
-## Anggota `comptime`
+**Anggota `comptime`**
 
 Nilai `comptime` bisa menjadi anggota deklarasi `struct` atau `trait`:
 
@@ -110,13 +110,13 @@ Kegunaannya: konstanta khusus tipe, konstanta yang dihitung dari parameter struc
 
 *Required value* adalah anggota `comptime` tanpa initializer; tipe yang memenuhi trait wajib mengisinya. Misalnya trait `Measurable` bisa mewajibkan string `unit` dan boolean `always_positive`. Trait juga umum menyediakan konstanta (seperti *seed*) dan komposisi trait. Anggota `comptime` dirujuk dengan notasi titik, misalnya `Self.IteratorType`.
 
-## Anggota `comptime` sebagai enumerasi
+**Anggota `comptime` sebagai enumerasi**  
 
 > Lihat Example, Kode 17.
 
 Pola ini memberi enumerasi yang aman secara tipe. Struct [`DType`](https://mojolang.org/docs/std/builtin/dtype/DType/) memakai cara ini, sehingga `DType.float32` bisa dipakai di ekspresi parameter maupun runtime.
 
-## Anggota `comptime` sebagai tipe terkai
+**Anggota `comptime` sebagai tipe terkai**  
 
 `List[T]` menyimpan nilai bertipe `T`. Method `__iter__()` mengembalikan iterator, dan tipenya didefinisikan lewat anggota `comptime` `IteratorType`. Versi sederhananya:
 
@@ -124,7 +124,7 @@ Pola ini memberi enumerasi yang aman secara tipe. Struct [`DType`](https://mojol
 
 `IteratorType` diparameterisasi dengan origin, sehingga bisa mewakili iterator mutable maupun immutable.
 
-## Method struc
+**Method struc**  
 
 Method bisa punya parameter sendiri, misalnya `SIMD.slice()` menerima parameter `size`:
 
@@ -132,7 +132,7 @@ Method bisa punya parameter sendiri, misalnya `SIMD.slice()` menerima parameter 
 
 Pengecualiannya lifecycle method (`__init__()` dan `__deinit__()`), yang tidak boleh berparameter.
 
-## Studi kasus: tipe SIMD
+**Studi kasus: tipe SIMD**  
 
 [`SIMD`](https://mojolang.org/docs/std/simd/SIMD/) adalah contoh nyata tipe berparameter. [Single instruction, multiple data](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data) adalah teknologi pemrosesan paralel di banyak CPU, GPU, dan akselerator, yang menjalankan satu operasi pada banyak data sekaligus, misalnya menghitung akar kuadrat semua elemen array.
 
@@ -148,7 +148,7 @@ Cara memakainya:
 
 Operator `*` pada dua vektor `SIMD` bekerja per elemen. Parameter membuat satu tipe `SIMD` bisa menyatakan semua varian secara statis. Argumen `self` membawa parameter tersebut (nama lengkapnya `SIMD[dtype, length]`); karena panjang, disarankan memakai `Self` (dari [PEP673](https://peps.python.org/pep-0673/)) seperti pada `__add__()`.
 
-## Memakai tipe dan fungsi berparameter
+**Memakai tipe dan fungsi berparameter**  
 
 Berikan nilai parameter dalam kurung siku. Pada `SIMD`, `dtype` menentukan tipe data dan `length` jumlah elemen (harus pangkat 2):
 
@@ -162,7 +162,7 @@ Kekuatan utama parameter adalah algoritma dan tipe yang memakai nilai parametern
 
 Saat menulis tipe dengan kurung siku seperti `List[Int]`, semua parameter harus diikat, kecuali Anda sengaja [melepasnya](#terikat-sebagian) atau Mojo bisa menginferensinya.
 
-## Inferensi parameter
+**Inferensi parameter**
 
 Compiler sering bisa *menginferensi* nilai parameter:
 
@@ -188,13 +188,13 @@ Parameter juga bisa diinferensi dari tipe berparameter yang diteruskan:
 
 `Type` tidak perlu ditulis saat membuat `Two`, begitu juga pada `fire()`. Dua instans `One` dengan tipe berbeda tidak bisa dipakai. Di C++ ini dikenal sebagai *Class Template Argument Deduction* (CTAD).
 
-## Deklarasi parameter
+**Deklarasi parameter**
 
 Parameter punya opsi serupa argumen: opsional dengan nilai bawaan, keyword-only, dan variadik. Selain itu ada *parameter infer-only* untuk menyatakan ketergantungan antar tipe berparameter.
 
 <a id="opsional"></a>
 
-## Parameter opsional dan keyword
+**Parameter opsional dan keyword**
 
 Seperti [argumen opsional](https://mojolang.org/docs/reference/function-declarations/#default-values), parameter bisa diberi nilai bawaan, dan bisa dikirim lewat keyword seperti [argumen keyword](https://mojolang.org/docs/manual/tour/functions/#add-argument-defaults-and-pass-values-by-keyword):
 
@@ -212,7 +212,7 @@ Mojo juga mendukung parameter [posisional-saja dan keyword-saja](https://mojolan
 
 <a id="variadik"></a>
 
-## Parameter variadik
+**Parameter variadik**
 
 Mojo mendukung parameter variadik, mirip [argumen variadik](https://mojolang.org/docs/reference/function-declarations/#variadic-arguments):
 
@@ -222,7 +222,7 @@ Batasannya: nilainya harus homogen (satu tipe), tipenya harus *register-passable
 
 <a id="infer-only"></a>
 
-## Parameter infer-only
+**Parameter infer-only**
 
 Signature diproses dari kiri ke kanan, sehingga parameter hanya bisa *bergantung* pada parameter sebelumnya:
 
@@ -252,7 +252,7 @@ Kadang berguna mengikat parameter infer-only lewat keyword. Misalnya [`Span`](ht
 
 Jika parameter infer-only tidak bisa diinferensi dan tidak diberikan lewat keyword, kompilasi gagal.
 
-## Ekspresi parameter adalah kode Mojo biasa
+**Ekspresi parameter adalah kode Mojo biasa**
 
 Ekspresi parameter adalah ekspresi kode (misalnya `a+b`) di tempat parameter diharapkan. Ia mendukung operator dan pemanggilan fungsi, dan memakai sistem tipe yang sama dengan program runtime. Karena itu banyak fitur ["dependent type"](https://en.wikipedia.org/wiki/Dependent_type) bisa dipakai, misalnya menggabungkan dua vektor SIMD:
 
@@ -260,7 +260,7 @@ Ekspresi parameter adalah ekspresi kode (misalnya `a+b`) di tempat parameter dih
 
 Panjang hasil adalah jumlah panjang masukan, cukup dinyatakan dengan `+`.
 
-## Pemrograman compile-time yang kua
+**Pemrograman compile-time yang kua**
 
 Anda bisa menulis logika imperatif dengan alur kontrol, bahkan rekursi saat kompilasi. Contoh *tree reduction* yang menjumlahkan semua elemen vektor:
 
@@ -268,7 +268,7 @@ Anda bisa menulis logika imperatif dengan alur kontrol, bahkan rekursi saat komp
 
 [`comptime if`](https://mojolang.org/docs/manual/metaprogramming/comptime-evaluation/#comptime-if) berjalan saat kompilasi; kondisinya harus ekspresi parameter yang valid, dan hanya cabang aktif yang dikompilasi.
 
-## Nilai `comptime` berparameter
+**Nilai `comptime` berparameter**
 
 Ini adalah ekspresi compile-time yang menerima daftar parameter dan mengembalikan konstanta:
 
@@ -292,7 +292,7 @@ Fiturnya sama dengan struct dan fungsi berparameter: infer-only, keyword-only, o
 
 <a id="terikat-sebagian"></a>
 
-## Tipe terikat sebagian dan tak terika
+**Tipe terikat sebagian dan tak terika**
 
 Tipe yang semua parameternya sudah bernilai disebut *fully-bound* (tipe konkret), dan hanya tipe ini yang bisa diinstansiasi. Namun dalam konteks tertentu tipe bisa *unbound* atau *partially bound*, misalnya untuk membuat alias yang butuh lebih sedikit parameter:
 
@@ -330,7 +330,7 @@ Saat menulis seperti ini, setiap parameter harus diikat atau dilepas secara eksp
 
 Secara gaya, `SIMD[...]` atau `SIMD[_, _]` lebih disarankan daripada `SIMD` polos karena menunjukkan bahwa itu tipe berparameter.
 
-## Terikat sebagian vs `comptime` berparameter
+**Terikat sebagian vs `comptime` berparameter**
 
 > Lihat Example, Kode 58.
 
@@ -338,7 +338,7 @@ Untuk alias sederhana keduanya bisa dipakai. Untuk alias yang rumit, `comptime` 
 
 <a id="otomatis"></a>
 
-## Parameterisasi otomatis
+**Parameterisasi otomatis**
 
 API dengan banyak parameter menghasilkan signature panjang dan berulang:
 
@@ -365,14 +365,14 @@ Dua perbedaan dengan versi manual:
 
 Parameterisasi otomatis juga bisa dipakai di daftar parameter fungsi, struct, dan `comptime` berparameter.
 
-## Contoh penggunaan
-## Pada parameter
+**Contoh penggunaan**
+**Pada parameter**
 
 > Lihat Example, Kode 65.
 
 > Lihat Example, Kode 66.
 
-## Dengan ekspresi tipe
+**Dengan ekspresi tipe**
 
 Notasi titik (`arg.param`) juga bisa dipakai di dalam signature, misalnya untuk dua vektor SIMD bertipe dan berukuran sama:
 
@@ -382,7 +382,7 @@ Notasi titik (`arg.param`) juga bisa dipakai di dalam signature, misalnya untuk 
 
 `type_of(x)` adalah ekspresi ajaib untuk menyamakan tipe argumen, lebih ringkas daripada menulis `SIMD[v1.dtype, v1.length]`.
 
-## Dengan tipe terikat sebagian
+**Dengan tipe terikat sebagian**
 
 Misalkan struct `Fudge` dengan tiga parameter:
 
@@ -414,7 +414,7 @@ Kedua versi `devour()` bekerja dengan pemanggilan berikut:
 
 > Lihat Example, Kode 77.
 
-## Menegaskan kesamaan tipe berparameter dengan `rebind()`
+**Menegaskan kesamaan tipe berparameter dengan `rebind()`**
 
 Mojo tidak menginstansiasi fungsi di parser seperti C++, sehingga kadang tidak bisa memastikan dua tipe berparameter itu sama. Ini umum pada pola *static dispatch*. Kode berikut tidak bisa dikompilasi:
 
@@ -433,7 +433,7 @@ Compiler tetap memeriksa kecocokan tipe, hanya lebih belakangan.
 
 `rebind()` mengembalikan referensi. Jika perlu mengalihkan nilai atau menyimpannya ke variabel, gunakan [`rebind_var()`](https://mojolang.org/docs/std/builtin/rebind/rebind_var/).
 
-## Attribute
+## Atribut
 | Atribut | Nilai |
 |---|---|
 | Sumber asli | [Mojo Manual – Parameterization](https://mojolang.org/docs/manual/parameters/) |
@@ -444,8 +444,8 @@ Compiler tetap memeriksa kecocokan tipe, hanya lebih belakangan.
 | Contoh tambahan | Bukan dari dokumentasi asli |
 
 ## Example
-Example 1 : Parameter nilai
-Kode 1
+**Example 1: Parameter nilai**
+**Contoh utama (Kode 1)**
 ```mojo
 def multiplier[factor: Int](x: Int) -> Int:
   return x * factor
@@ -455,7 +455,7 @@ def main():
   var x10 = times_ten(3)
 ```
 
-Kode 2
+**Contoh utama (Kode 2)**
 ```mojo
 struct MyList[T: AnyType]:
   # ... type-parameterized
@@ -464,7 +464,7 @@ struct FixedBuffer[size: Int]:
   # ... value-parameterized
 ```
 
-## code snipet 1
+**code snippet 1**
 ```mojo
 def tambah[n: Int](x: Int) -> Int:
   return x + n
@@ -479,7 +479,7 @@ Output:
 6
 ```
 
-## code snipet 2
+**code snippet 2**
 ```mojo
 def pangkat[n: Int](x: Int) -> Int:
   return x ** n
@@ -494,7 +494,7 @@ Output:
 8
 ```
 
-## code snipet 3
+**code snippet 3**
 ```mojo
 def salam[sapa: String](nama: String):
   print(sapa, nama)
@@ -509,7 +509,7 @@ Output:
 Halo Ani
 ```
 
-## code snipet 4
+**code snippet 4**
 ```mojo
 def skala[f: Float64](x: Float64) -> Float64:
   return x * f
@@ -523,7 +523,7 @@ Output:
 ```output
 6.0
 ```
-## code snipet 5
+**code snippet 5**
 ```mojo
 def pilih[naik: Bool](x: Int) -> Int:
   comptime if naik:
@@ -541,27 +541,27 @@ Output:
 9
 ```
 
-Example 2 : Fungsi berparameter
-Kode 3
+**Example 2: Fungsi berparameter**
+**Contoh utama (Kode 3)**
 ```mojo
 def repeat[count: Int](msg: String):
   comptime for i in range(count):
   print(msg)
 ```
 
-Kode 4
+**Contoh utama (Kode 4)**
 ```mojo
 repeat[3]("Hello")
 ```
 
-Kode 5
+**Contoh utama (Kode 5)**
 ```output
 Hello
 Hello
 Hello
 ```
 
-Kode 6
+**Contoh utama (Kode 6)**
 ```mojo
 def repeat_3(msg: String):
   print(msg)
@@ -569,7 +569,7 @@ def repeat_3(msg: String):
   print(msg)
 ```
 
-## code snipet 1
+**code snippet 1**
 ```mojo
 def ulang[n: Int](s: String):
   comptime for _ in range(n):
@@ -586,7 +586,7 @@ hai
 hai
 ```
 
-## code snipet 2
+**code snippet 2**
 ```mojo
 def hitung_mundur[n: Int]():
   comptime for i in range(n, 0, -1):
@@ -604,7 +604,7 @@ Output:
 1
 ```
 
-## code snipet 3
+**code snippet 3**
 ```mojo
 def kuadrat[n: Int]():
   comptime for i in range(n):
@@ -622,8 +622,8 @@ Output:
 4
 ```
 
-## code snipet 4
-Overload berdasarkan parameter
+**code snippet 4**
+**Overload berdasarkan parameter**
 ```mojo
 def info[n: Int]():
   print("angka", n)
@@ -641,7 +641,7 @@ Output:
 angka 7
 ```
 
-## code snipet 5
+**code snippet 5**
 ```mojo
 def info[n: Int]():
   print("angka", n)
@@ -659,8 +659,8 @@ Output:
 teks tujuh
 ```
 
-Example 3 : Penanda parameter
-Kode 7
+**Example 3: Penanda parameter**
+**Contoh utama (Kode 7)**
 ```mojo
 def my_sort[
   # infer-only parameters
@@ -678,8 +678,8 @@ def my_sort[
 ]() -> SIMD[dtype, width]:
 ```
 
-## code snipet 1
-Posisional-saja dengan /
+**code snippet 1**
+**Posisional-saja dengan /**
 ```mojo
 def a[x: Int, /]():
   print(x)
@@ -694,8 +694,8 @@ Output:
 1
 ```
 
-## code snipet 2
-Keyword-saja dengan *
+**code snippet 2**
+**Keyword-saja dengan ***
 ```mojo
 def b[*, x: Int]():
   print(x)
@@ -710,8 +710,8 @@ Output:
 2
 ```
 
-## code snipet 3
-Nilai bawaan
+**code snippet 3**
+**Nilai bawaan**
 ```mojo
 def c[x: Int, *, balik: Bool = False]():
   print(x, balik)
@@ -726,8 +726,8 @@ Output:
 3 True
 ```
 
-## code snipet 4
-Infer-only dengan //
+**code snippet 4**
+**Infer-only dengan //**
 ```mojo
 def d[n: Int, //](v: Array[Int, n]):
   print(n)
@@ -742,8 +742,8 @@ Output:
 4
 ```
 
-## code snipet 5
-Gabungan //, /, dan *
+**code snippet 5**
+**Gabungan //, /, dan ***
 ```mojo
 def e[dt: DType, //, v: Scalar[dt], /, ulang: Int = 1, *, label: String = "v"]():
   for _ in range(ulang):
@@ -760,8 +760,8 @@ nilai 2.5
 nilai 2.5
 ```
 
-Example 4 : Tipe dan nilai
-Kode 8
+**Example 4: Tipe dan nilai**
+**Contoh utama (Kode 8)**
 ```mojo
 def repeat[
   MsgType: Writable, // infer-only
@@ -774,7 +774,7 @@ def main():
   repeat[2](42) # prints 42 on two lines
 ```
 
-## code snipet 1
+**code snippet 1**
 ```mojo
 def cetak[T: Writable, //, n: Int](x: T):
   comptime for _ in range(n):
@@ -791,7 +791,7 @@ Output:
 42
 ```
 
-## code snipet 2
+**code snippet 2**
 ```mojo
 def pasangan[T: Writable, //](a: T, b: T):
   print(a, b)
@@ -806,7 +806,7 @@ Output:
 a b
 ```
 
-## code snipet 3
+**code snippet 3**
 ```mojo
 def sama[T: Equatable, //](a: T, b: T) -> Bool:
   return a == b
@@ -821,7 +821,7 @@ Output:
 True
 ```
 
-## code snipet 4
+**code snippet 4**
 ```mojo
 def maks[T: Comparable & Copyable, //](a: T, b: T) -> T:
   return a.copy() if a > b else b.copy()
@@ -836,7 +836,7 @@ Output:
 9
 ```
 
-## code snipet 5
+**code snippet 5**
 ```mojo
 def isi[T: Copyable & Deinitable, //, n: Int](x: T) -> List[T]:
   var l = List[T]()
@@ -854,8 +854,8 @@ Output:
 4
 ```
 
-Example 5 : Struct berparameter
-Kode 9
+**Example 5: Struct berparameter**
+**Contoh utama (Kode 9)**
 ```mojo
 from std.memory.alloc import alloc, dealloc, ThinAllocation, Layout
 
@@ -907,18 +907,18 @@ struct ParameterizedArray[T: Copyable & Deinitable](
   writer.write("]")
 ```
 
-Kode 10
+**Contoh utama (Kode 10)**
 ```mojo
 var array = ParameterizedArray(1, 2, 3)
 print(array)
 ```
 
-Kode 11
+**Contoh utama (Kode 11)**
 ```output
 [1, 2, 3]
 ```
 
-Kode 12
+**Contoh utama (Kode 12)**
 ```mojo
 struct ParameterizedArray[ElementType: Copyable & Deinitable]:
   ...
@@ -929,12 +929,12 @@ struct ParameterizedArray[ElementType: Copyable & Deinitable]:
   return Self(count=count, value=value)
 ```
 
-Kode 13
+**Contoh utama (Kode 13)**
 ```mojo
 var float_array = ParameterizedArray[Float64].splat(8, 0)
 ```
 
-## code snipet 1
+**code snippet 1**
 ```mojo
 @fieldwise_init
 struct Kotak[T: Copyable & Deinitable]:
@@ -950,7 +950,7 @@ Output:
 5
 ```
 
-## code snipet 2
+**code snippet 2**
 ```mojo
 @fieldwise_init
 struct Pasangan[A: Copyable & Deinitable, B: Copyable & Deinitable]:
@@ -967,7 +967,7 @@ Output:
 dua
 ```
 
-## code snipet 3
+**code snippet 3**
 ```mojo
 struct Tumpukan[T: Copyable & Deinitable]:
   var data: List[Self.T]
@@ -990,7 +990,7 @@ Output:
 1
 ```
 
-## code snipet 4
+**code snippet 4**
 ```mojo
 struct Penghitung[langkah: Int]:
   var n: Int
@@ -1013,8 +1013,8 @@ Output:
 5
 ```
 
-## code snipet 5
-Static factory memakai Self
+**code snippet 5**
+**Static factory memakai Self**
 
 ```mojo
 @fieldwise_init
@@ -1035,29 +1035,28 @@ Output:
 8.0
 ```
 
-Example 6 : Anggota `comptime`
-Kode 14
-
+**Example 6: Anggota `comptime`**
+**Contoh utama (Kode 14)**
 ```mojo
 def on_type():
   print(SIMD[DType.float32, 2].length) # prints 2
 ```
 
-Kode 15
+**Contoh utama (Kode 15)**
 ```mojo
 def on_instance():
   var x = SIMD[DType.int32, 2](4, 8)
   print(x.dtype) # prints int32
 ```
 
-Kode 16
+**Contoh utama (Kode 16)**
 ```mojo
 struct Circle[radius: Float64]:
   comptime pi = 3.14159265359
   comptime circumference = 2 * Self.pi * Self.radius
 ```
 
-Kode 17
+**Contoh utama (Kode 17)**
 ```mojo
 @fieldwise_init
 struct Sentiment(Equatable, ImplicitlyCopyable):
@@ -1080,7 +1079,7 @@ def is_happy(s: Sentiment):
   print("No. ☹️")
 ```
 
-Kode 18
+**Contoh utama (Kode 18)**
 ```mojo
 @fieldwise_init
 struct _ListIter[
@@ -1112,8 +1111,8 @@ struct List[T: Copyable](
   # ... code omitted
 ```
 
-## code snipet 1
-Parameter diakses lewat tipe
+**code snippet 1**
+**Parameter diakses lewat tipe**
 
 ```mojo
 struct Grid[w: Int, h: Int]:
@@ -1130,8 +1129,8 @@ Output:
 3
 ```
 
-## code snipet 2
-Nilai turunan sebagai comptime member
+**code snippet 2**
+**Nilai turunan sebagai comptime member**
 
 ```mojo
 struct Grid[w: Int, h: Int]:
@@ -1148,8 +1147,8 @@ Output:
 12
 ```
 
-## code snipet 3
-Konstanta khusus tipe
+**code snippet 3**
+**Konstanta khusus tipe**
 ```mojo
 struct Batas:
   comptime MAKS = 100
@@ -1164,8 +1163,8 @@ Output:
 100
 ```
 
-## code snipet 4
-comptime member sebagai enumerasi
+**code snippet 4**
+**comptime member sebagai enumerasi**
 ```mojo
 @fieldwise_init
 struct Arah(Equatable, ImplicitlyCopyable):
@@ -1183,8 +1182,8 @@ Output:
 False
 ```
 
-## code snipet 5
-comptime member sebagai tipe terkai
+**code snippet 5**
+**comptime member sebagai tipe terkai**
 
 ```mojo
 struct Wadah[T: AnyType]:
@@ -1201,17 +1200,16 @@ Output:
 5
 ```
 
-## Method berparameter
+**Method berparameter**
 
-Kode 19
-
+**Contoh utama (Kode 19)**
 ```mojo
 var m = SIMD[DType.int32, 4](1, 3, 5, 7)
 var n = m.slice[2]()
 print(n) # prints [1, 3]
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 struct Alat:
@@ -1246,7 +1244,7 @@ Output:
 15
 ```
 
-## code snipet 2
+**code snippet 2**
 ```mojo
 struct Alat:
   var dasar: Int
@@ -1280,7 +1278,7 @@ Output:
 30
 ```
 
-## code snipet 3
+**code snippet 3**
 ```mojo
 struct Alat:
   var dasar: Int
@@ -1315,8 +1313,8 @@ Output:
 10
 ```
 
-## code snipet 4
-Static method berparameter
+**code snippet 4**
+**Static method berparameter**
 
 ```mojo
 struct Alat:
@@ -1350,8 +1348,8 @@ Output:
 42
 ```
 
-## code snipet 5
-Method slice milik SIMD
+**code snippet 5**
+**Method slice milik SIMD**
 
 ```mojo
 def main():
@@ -1365,9 +1363,8 @@ Output:
 [1, 2]
 ```
 
-Example 7 : SIMD
-Kode 20
-
+**Example 7: SIMD**
+**Contoh utama (Kode 20)**
 ```mojo
 struct SIMD[dtype: DType, length: Int]:
   var value: … # Some low-level MLIR stuff here
@@ -1386,8 +1383,7 @@ struct SIMD[dtype: DType, length: Int]:
   def __add__(self, rhs: Self) -> Self: ...
 ```
 
-Kode 21
-
+**Contoh utama (Kode 21)**
 ```mojo
 var vector = SIMD[DType.int16, 4](1, 2, 3, 4)
 vector = vector * vector
@@ -1395,15 +1391,14 @@ for i in range(4):
   print(vector[i], end=" ")
 ```
 
-Kode 22
-
+**Contoh utama (Kode 22)**
 ```output
 1 4 9 16
 ```
 
-## code snipet 1
+**code snippet 1**
 
-Operasi per elemen
+**Operasi per elemen**
 
 ```mojo
 def main():
@@ -1417,9 +1412,9 @@ Output:
 [1, 4, 9, 16]
 ```
 
-## code snipet 2
+**code snippet 2**
 
-Menyebar satu nilai
+**Menyebar satu nilai**
 
 ```mojo
 def main():
@@ -1432,9 +1427,9 @@ Output:
 [2.5, 2.5, 2.5, 2.5]
 ```
 
-## code snipet 3
+**code snippet 3**
 
-Konversi tipe elemen
+**Konversi tipe elemen**
 
 ```mojo
 def main():
@@ -1448,9 +1443,9 @@ Output:
 [1.0, 2.0, 3.0, 4.0]
 ```
 
-## code snipet 4
+**code snippet 4**
 
-Akar kuadra
+**Akar kuadra**
 
 ```mojo
 from std.math import sqrt
@@ -1465,9 +1460,9 @@ Output:
 [3.0, 4.0]
 ```
 
-## code snipet 5
+**code snippet 5**
 
-Fungsi generik atas dtype dan lebar
+**Fungsi generik atas dtype dan lebar**
 
 ```mojo
 def jumlah[dt: DType, n: SIMDLength, //](v: SIMD[dt, n]) -> Scalar[dt]:
@@ -1487,9 +1482,8 @@ Output:
 10
 ```
 
-Example 8 : Inferensi parameter
-Kode 23
-
+**Example 8: Inferensi parameter**
+**Contoh utama (Kode 23)**
 ```mojo
 # Make a vector of 4 floats.
 var small_vec = SIMD[DType.float32, 4](1.0, 2.0, 3.0, 4.0)
@@ -1501,8 +1495,7 @@ var big_vec = SIMD[DType.float16, 32](1.0)
 var bigger_vec = (big_vec + big_vec).cast[DType.float32]()
 ```
 
-Kode 24
-
+**Contoh utama (Kode 24)**
 ```mojo
 from std.math import sqrt
 
@@ -1514,21 +1507,18 @@ def main():
   print(rsqrt(v))
 ```
 
-Kode 25
-
+**Contoh utama (Kode 25)**
 ```output
 0.154296875
 ```
 
-Kode 26
-
+**Contoh utama (Kode 26)**
 ```mojo
 var v = Scalar[DType.float16](42)
 print(rsqrt(v))
 ```
 
-Kode 27
-
+**Contoh utama (Kode 27)**
 ```mojo
 struct One[Type: Writable & Copyable & Deinitable]:
   var value: Self.Type
@@ -1541,8 +1531,7 @@ def use_one():
   var s2 = One("Hello") # equivalent to One[String]("Hello")
 ```
 
-Kode 28
-
+**Contoh utama (Kode 28)**
 ```mojo
 struct Two[Type: Writable & Copyable & Deinitable]:
   var val1: Self.Type
@@ -1564,9 +1553,9 @@ def use_two() raises:
   # Error: parameter inferred to two different values
 ```
 
-## code snipet 1
+**code snippet 1**
 
-Inferensi ukuran
+**Inferensi ukuran**
 
 ```mojo
 def tampil[n: Int, //](v: Array[Int, n]):
@@ -1582,9 +1571,9 @@ Output:
 panjang 3
 ```
 
-## code snipet 2
+**code snippet 2**
 
-Inferensi dtype
+**Inferensi dtype**
 
 ```mojo
 def lebar[dt: DType, //](x: Scalar[dt]):
@@ -1600,9 +1589,9 @@ Output:
 float32
 ```
 
-## code snipet 3
+**code snippet 3**
 
-Inferensi parameter struct dari argumen
+**Inferensi parameter struct dari argumen**
 
 ```mojo
 @fieldwise_init
@@ -1620,9 +1609,9 @@ Output:
 123
 ```
 
-## code snipet 4
+**code snippet 4**
 
-Dari String
+**Dari String**
 
 ```mojo
 @fieldwise_init
@@ -1640,9 +1629,9 @@ Output:
 halo
 ```
 
-## code snipet 5
+**code snippet 5**
 
-Dari tipe berparameter yang diteruskan
+**Dari tipe berparameter yang diteruskan**
 
 ```mojo
 @fieldwise_init
@@ -1663,12 +1652,11 @@ Output:
 123
 ```
 
-## Parameter opsional
+**Parameter opsional**
 
-## Kode dari dokumentasi
+**Kode dari dokumentasi**
 
-Kode 29
-
+**Contoh utama (Kode 29)**
 ```mojo
 def speak[a: Int = 3, msg: String = "woof"]():
   print(msg, a)
@@ -1680,8 +1668,7 @@ def use_defaults():
   speak[msg="baaa"]() # prints 'baaa 3'
 ```
 
-Kode 30
-
+**Contoh utama (Kode 30)**
 ```mojo
 @fieldwise_init
 struct Bar[v: Int]:
@@ -1694,8 +1681,7 @@ def use_inferred():
   speak(Bar[9]()) # prints 'woof 9'
 ```
 
-Kode 31
-
+**Contoh utama (Kode 31)**
 ```mojo
 struct KwParamStruct[greeting: String = "Hello", name: String = "🔥mojo🔥"]:
   def __init__(out self):
@@ -1707,7 +1693,7 @@ def use_kw_params():
   var c = KwParamStruct[greeting="Hola"]() # prints 'Hola 🔥mojo🔥'
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 def pesan[n: Int = 1, teks: String = "hai"]():
@@ -1723,7 +1709,7 @@ Output:
 hai 1
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 def pesan[n: Int = 1, teks: String = "hai"]():
@@ -1739,9 +1725,9 @@ Output:
 halo 1
 ```
 
-## code snipet 3
+**code snippet 3**
 
-Nilai hasil inferensi mengalahkan defaul
+**Nilai hasil inferensi mengalahkan defaul**
 
 ```mojo
 @fieldwise_init
@@ -1761,7 +1747,7 @@ Output:
 9
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 struct Server[port: Int = 80, host: String = "localhost"]:
@@ -1778,9 +1764,9 @@ Output:
 localhost 8080
 ```
 
-## code snipet 5
+**code snippet 5**
 
-Semua defaul
+**Semua defaul**
 
 ```mojo
 struct Server[port: Int = 80, host: String = "localhost"]:
@@ -1797,15 +1783,14 @@ Output:
 localhost 80
 ```
 
-Example 9 : Parameter variadik
-Kode 32
-
+**Example 9: Parameter variadik**
+**Contoh utama (Kode 32)**
 ```mojo
 struct MyTensor[*dimensions: Int]:
   pass
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 def jumlah[*n: Int]() -> Int:
@@ -1824,7 +1809,7 @@ Output:
 6
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 def banyak[*n: Int]() -> Int:
@@ -1840,7 +1825,7 @@ Output:
 2
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 def cetak[*n: Int]():
@@ -1858,7 +1843,7 @@ Output:
 8
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 def pertama[*n: Int]() -> Int:
@@ -1874,9 +1859,9 @@ Output:
 9
 ```
 
-## code snipet 5
+**code snippet 5**
 
-Struct dengan parameter variadik
+**Struct dengan parameter variadik**
 
 ```mojo
 struct Bentuk[*d: Int]:
@@ -1894,9 +1879,8 @@ Output:
 ok
 ```
 
-Example 10 : Parameter infer-only
-Kode 33
-
+**Example 10: Parameter infer-only**
+**Contoh utama (Kode 33)**
 ```mojo
 def dependent_type[dtype: DType, value: Scalar[dtype]]():
   print("Value: ", value)
@@ -1905,55 +1889,47 @@ def dependent_type[dtype: DType, value: Scalar[dtype]]():
 dependent_type[DType.float64, Float64(2.2)]()
 ```
 
-Kode 34
-
+**Contoh utama (Kode 34)**
 ```output
 Value: 2.2000000000000002
 Value is floating-point: True
 ```
 
-Kode 35
-
+**Contoh utama (Kode 35)**
 ```mojo
 dependent_type[Float64(2.2)]() # Error!
 ```
 
-Kode 36
-
+**Contoh utama (Kode 36)**
 ```mojo
 def example[T: Copyable, //, list: List[T]]()
 ```
 
-Kode 37
-
+**Contoh utama (Kode 37)**
 ```mojo
 def dependent_type[dtype: DType, //, value: Scalar[dtype]]():
   print("Value: ", value)
   print("Value is floating-point: ", dtype.is_floating_point())
 ```
 
-Kode 38
-
+**Contoh utama (Kode 38)**
 ```mojo
 dependent_type[Float64(2.2)]()
 ```
 
-Kode 39
-
+**Contoh utama (Kode 39)**
 ```output
 Value: 2.2000000000000002
 Value is floating-point: True
 ```
 
-Kode 40
-
+**Contoh utama (Kode 40)**
 ```mojo
 struct Span[mut: Bool, //, T: Copyable, origin: Origin[mut]]:
   # ... implementation omitted
 ```
 
-Kode 41
-
+**Contoh utama (Kode 41)**
 ```mojo
 def mutate_span(span: Span[mut=True, Byte, _]):
   for i in range(0, len(span), 2):
@@ -1961,7 +1937,7 @@ def mutate_span(span: Span[mut=True, Byte, _]):
   span.swap_elements(i, i + 1)
 ```
 
-## code snipet 1
+**code snippet 1**
 ```mojo
 def a[dt: DType, //, v: Scalar[dt]]():
   print(dt, v)
@@ -1976,7 +1952,7 @@ Output:
 float64 2.5
 ```
 
-## code snipet 2
+**code snippet 2**
 ```mojo
 def b[T: ImplicitlyCopyable & Writable & Deinitable, //, x: T]():
   print(x)
@@ -1991,7 +1967,7 @@ Output:
 7
 ```
 
-## code snipet 3
+**code snippet 3**
 ```mojo
 def c[n: Int, //, v: Array[Int, n]]():
   print(n)
@@ -2006,7 +1982,7 @@ Output:
 2
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 def d[n: SIMDLength, //](x: SIMD[DType.int32, n]):
@@ -2022,9 +1998,9 @@ Output:
 2
 ```
 
-## code snipet 5
+**code snippet 5**
 
-Mengikat infer-only lewat keyword
+**Mengikat infer-only lewat keyword**
 
 ```mojo
 def e(s: Span[mut=True, Int, _]):
@@ -2042,9 +2018,8 @@ Output:
 100
 ```
 
-Example 11 : Ekspresi parameter
-Kode 42
-
+**Example 11: Ekspresi parameter**
+**Contoh utama (Kode 42)**
 ```mojo
 def concat[
   dtype: DType, ls_size: Int, rh_size: Int, //
@@ -2061,8 +2036,7 @@ def concat[
   return result
 ```
 
-Kode 43
-
+**Contoh utama (Kode 43)**
 ```mojo
 def slice[
   dtype: DType, size: Int, //
@@ -2091,16 +2065,15 @@ def main():
   print("Elements sum:", reduce_add(x))
 ```
 
-Kode 44
-
+**Contoh utama (Kode 44)**
 ```output
 [1, 2, 3, 4]
 Elements sum: 10
 ```
 
-## code snipet 1
+**code snippet 1**
 
-Penjumlahan ukuran pada tipe kembalian
+**Penjumlahan ukuran pada tipe kembalian**
 
 ```mojo
 def gandakan[n: SIMDLength, //](v: SIMD[DType.int32, n]) -> SIMD[DType.int32, n * 2]:
@@ -2120,9 +2093,9 @@ Output:
 [1, 2, 1, 2]
 ```
 
-## code snipet 2
+**code snippet 2**
 
-Pemanggilan fungsi sebagai parameter
+**Pemanggilan fungsi sebagai parameter**
 
 ```mojo
 def dua_pangkat(n: Int) -> Int:
@@ -2138,9 +2111,9 @@ Output:
 [5, 5, 5, 5]
 ```
 
-## code snipet 3
+**code snippet 3**
 
-Rekursi saat kompilasi
+**Rekursi saat kompilasi**
 
 ```mojo
 def faktorial[n: Int]() -> Int:
@@ -2159,7 +2132,7 @@ Output:
 120
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 def fibonacci[n: Int]() -> Int:
@@ -2178,7 +2151,7 @@ Output:
 55
 ```
 
-## code snipet 5
+**code snippet 5**
 
 ```mojo
 def jumlah_sampai[n: Int]() -> Int:
@@ -2197,17 +2170,15 @@ Output:
 10
 ```
 
-Example 12 :  `comptime` berparameter
-Kode 45
-
+**Example 12: `comptime` berparameter**
+**Contoh utama (Kode 45)**
 ```mojo
 comptime AddOne[a: Int] : Int = a + 1
 
 comptime nine = AddOne[8]
 ```
 
-Kode 46
-
+**Contoh utama (Kode 46)**
 ```mojo
 def add_one(a: Int) -> Int:
   return a + 1
@@ -2215,8 +2186,7 @@ def add_one(a: Int) -> Int:
 comptime ten = add_one(9)
 ```
 
-Kode 47
-
+**Contoh utama (Kode 47)**
 ```mojo
 # Does not work—-dynamic type values not permitted
 def int_type() -> AnyType:
@@ -2226,8 +2196,7 @@ def int_type() -> AnyType:
 comptime IntType = Int
 ```
 
-Kode 48
-
+**Contoh utama (Kode 48)**
 ```mojo
 comptime TwoOfAKind[dt: DType] = SIMD[dt, 2]
 var twoFloats = TwoOfAKind[DType.float32](1.0, 2.0)
@@ -2238,8 +2207,7 @@ comptime StringKeyDict[ValueType: Copyable & Deinitable] = Dict[
 var b: StringKeyDict[UInt8] = {"answer": 42}
 ```
 
-Kode 49
-
+**Contoh utama (Kode 49)**
 ```mojo
 comptime Floats[size: Int, half_width: Bool = False] = SIMD[
   (DType.float16 if half_width else DType.float32), size
@@ -2248,7 +2216,7 @@ var floats = Floats[2](6.0, 8.0)
 var half_floats = Floats[2, True](10.0, 12.0)
 ```
 
-## code snipet 1
+**code snippet 1**
 ```mojo
 comptime Kuadrat[a: Int]: Int = a * a
 
@@ -2262,7 +2230,7 @@ Output:
 36
 ```
 
-## code snipet 2
+**code snippet 2**
 ```mojo
 comptime Genap[a: Int]: Bool = a % 2 == 0
 
@@ -2276,7 +2244,7 @@ Output:
 False
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime Empat[dt: DType] = SIMD[dt, 4]
@@ -2291,7 +2259,7 @@ Output:
 [1, 1, 1, 1]
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime KamusInt[V: Copyable & Deinitable] = Dict[Int, V]
@@ -2307,9 +2275,9 @@ Output:
 {1: satu}
 ```
 
-## code snipet 5
+**code snippet 5**
 
-Dengan parameter opsional
+**Dengan parameter opsional**
 
 ```mojo
 comptime Vektor[n: Int, pendek: Bool = False] = SIMD[
@@ -2326,16 +2294,14 @@ Output:
 [7, 8]
 ```
 
-Example 13 : Tipe terikat sebagian
-Kode 50
-
+**Example 13: Tipe terikat sebagian**
+**Contoh utama (Kode 50)**
 ```mojo
 comptime StringKeyDict = Dict[String, _]
 var b: StringKeyDict[UInt8] = {"answer": 42}
 ```
 
-Kode 51
-
+**Contoh utama (Kode 51)**
 ```mojo
 @fieldwise_init
 struct HasDefault[x: Int, y: Int = 0]:
@@ -2344,14 +2310,12 @@ struct HasDefault[x: Int, y: Int = 0]:
 comptime UseDefault = HasDefault[10]
 ```
 
-Kode 52
-
+**Contoh utama (Kode 52)**
 ```mojo
 var instance1 = UseDefault() # instance of HasDefault[10, 0]
 ```
 
-Kode 53
-
+**Contoh utama (Kode 53)**
 ```mojo
 # standard declaration--explicit parameter declarations
 def take_simd[dtype: DType, size: Int](value: SIMD[dtype, size]): pass
@@ -2360,22 +2324,19 @@ def take_simd[dtype: DType, size: Int](value: SIMD[dtype, size]): pass
 def take_floats(value: SIMD[_, _]): pass
 ```
 
-Kode 54
-
+**Contoh utama (Kode 54)**
 ```mojo
 comptime StringKeyDict = Dict[String, _]
 
 def take_floats(floats: SIMD[DType.float32, _]): pass
 ```
 
-Kode 55
-
+**Contoh utama (Kode 55)**
 ```mojo
 comptime Bad = Dict[String] # error: 'Dict' failed to infer parameter 'V'
 ```
 
-Kode 56
-
+**Contoh utama (Kode 56)**
 ```mojo
 comptime PartiallyBound = SomeComplicatedType[String, ...]
 comptime Unbound = SomeComplicatedType[...]
@@ -2383,16 +2344,14 @@ comptime Unbound = SomeComplicatedType[...]
 def take_simd(v: SIMD[...]): pass
 ```
 
-Kode 57
-
+**Contoh utama (Kode 57)**
 ```mojo
 comptime SomeAlias = SomeComplicatedType
 
 def take_simd2(v: SIMD): pass
 ```
 
-Kode 58
-
+**Contoh utama (Kode 58)**
 ```mojo
 # partially-bound type
 comptime StringKeyDict = Dict[String, _]
@@ -2400,9 +2359,9 @@ comptime StringKeyDict = Dict[String, _]
 comptime StringKeyDict[V] = Dict[String, V]
 ```
 
-## code snipet 1
+**code snippet 1**
 
-Underscore melepas satu parameter
+**Underscore melepas satu parameter**
 
 ```mojo
 comptime KamusTeks = Dict[String, _]
@@ -2418,9 +2377,9 @@ Output:
 1
 ```
 
-## code snipet 2
+**code snippet 2**
 
-Default dipertahankan
+**Default dipertahankan**
 
 ```mojo
 @fieldwise_init
@@ -2440,9 +2399,9 @@ Output:
 P5
 ```
 
-## code snipet 3
+**code snippet 3**
 
-Elipsis melepas sisanya
+**Elipsis melepas sisanya**
 
 ```mojo
 @fieldwise_init
@@ -2462,9 +2421,9 @@ Output:
 P7
 ```
 
-## code snipet 4
+**code snippet 4**
 
-Tipe tak terikat dengan nama polos
+**Tipe tak terikat dengan nama polos**
 
 ```mojo
 @fieldwise_init
@@ -2484,8 +2443,8 @@ Output:
 Bebas
 ```
 
-## code snipet 5
-Terikat sebagian pada argumen
+**code snippet 5**
+**Terikat sebagian pada argumen**
 
 ```mojo
 def lebar_int(v: SIMD[DType.int32, _]):
@@ -2501,54 +2460,47 @@ Output:
 4
 ```
 
-Example 14 : Parameterisasi otomatis
-## Kode dari dokumentasi
+**Example 14: Parameterisasi otomatis**
+**Kode dari dokumentasi**
 
-Kode 59
-
+**Contoh utama (Kode 59)**
 ```mojo
 def take_simd[dtype: DType, size: Int, //](vec: SIMD[dtype, size]):
   pass
 ```
 
-Kode 60
-
+**Contoh utama (Kode 60)**
 ```mojo
 def take_simd(vec: SIMD[...]):
   print(vec.dtype)
   print(vec.length)
 ```
 
-Kode 61
-
+**Contoh utama (Kode 61)**
 ```mojo
 var v = SIMD[DType.float64, 4](1.0, 2.0, 3.0, 4.0)
 take_simd(v)
 ```
 
-Kode 62
-
+**Contoh utama (Kode 62)**
 ```output
 float64
 4
 ```
 
-Kode 63
-
+**Contoh utama (Kode 63)**
 ```mojo
 def take_simd[t: DType, s: Int, //](vec: SIMD[t, s]):
   print(t)
   print(s)
 ```
 
-Kode 64
-
+**Contoh utama (Kode 64)**
 ```mojo
 def take_floats(floats: SIMD[DType.float32, _]): pass
 ```
 
-Kode 65
-
+**Contoh utama (Kode 65)**
 ```mojo
 def simd_param[value: SIMD[...]]():
   pass
@@ -2558,8 +2510,7 @@ def simd_param[dtype: DType, size: Int, //, value: SIMD[dtype, size]]():
   pass
 ```
 
-Kode 66
-
+**Contoh utama (Kode 66)**
 ```mojo
 comptime SomeComptime[s: SIMD[...]] = SomeStruct[s]
 
@@ -2567,8 +2518,7 @@ comptime SomeComptime[s: SIMD[...]] = SomeStruct[s]
 comptime SomeComptime2[dtype: DType, size: Int, //, S: SIMD[dtype, size]] = SomeStruct[S]
 ```
 
-Kode 67
-
+**Contoh utama (Kode 67)**
 ```mojo
 def interleave(v1: SIMD[...], v2: type_of(v1)) -> SIMD[v1.dtype, v1.length * 2]:
   var result = SIMD[v1.dtype, v1.length * 2]()
@@ -2579,8 +2529,7 @@ def interleave(v1: SIMD[...], v2: type_of(v1)) -> SIMD[v1.dtype, v1.length * 2]:
   return result
 ```
 
-Kode 68
-
+**Contoh utama (Kode 68)**
 ```mojo
 var a = SIMD[DType.int16, 4](1, 2, 3, 4)
 var b = SIMD[DType.int16, 4](0, 0, 0, 0)
@@ -2588,13 +2537,12 @@ var c = interleave(a, b)
 print(c)
 ```
 
-Kode 69
-
+**Contoh utama (Kode 69)**
 ```output
 [1, 0, 2, 0, 3, 0, 4, 0]
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 def info(v: SIMD[...]):
@@ -2610,7 +2558,7 @@ Output:
 int8 2
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 def float32(v: SIMD[DType.float32, _]):
@@ -2626,7 +2574,7 @@ Output:
 [1.5, 2.5]
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 def ukuran(a: Array[Int, _]):
@@ -2642,9 +2590,9 @@ Output:
 5
 ```
 
-## code snipet 4
+**code snippet 4**
 
-Parameter otomatis di daftar parameter
+**Parameter otomatis di daftar parameter**
 
 ```mojo
 def tetap[v: SIMD[...]]():
@@ -2660,9 +2608,9 @@ Output:
 [3, 4]
 ```
 
-## code snipet 5
+**code snippet 5**
 
-type_of untuk menyamakan tipe
+**type_of untuk menyamakan tipe**
 
 ```mojo
 def tambah(a: SIMD[...], b: type_of(a)) -> type_of(a):
@@ -2678,75 +2626,66 @@ Output:
 [4, 6]
 ```
 
-Example 15 : Mengikat sebagian argumen
-Kode 70
-
+**Example 15: Mengikat sebagian argumen**
+**Contoh utama (Kode 70)**
 ```mojo
 @fieldwise_init
 struct Fudge[sugar: Int, cream: Int, chocolate: Int = 7](Writable):
   pass
 ```
 
-Kode 71
-
+**Contoh utama (Kode 71)**
 ```mojo
 def eat(f: Fudge[5, ...]):
   print("Ate", f)
 ```
 
-Kode 72
-
+**Contoh utama (Kode 72)**
 ```mojo
 def eat[cr: Int, ch: Int, //](f: Fudge[5, cr, ch]):
   print("Ate", String(f))
 ```
 
-Kode 73
-
+**Contoh utama (Kode 73)**
 ```mojo
 eat(Fudge[5, 5, 7]()) # Ate Fudge (5,5,7)
 eat(Fudge[5, 8, 9]()) # Ate Fudge (5,8,9)
 ```
 
-Kode 74
-
+**Contoh utama (Kode 74)**
 ```mojo
 eat(Fudge[12, 5, 7]())
 # This fails because `eat()` expects `Fudge[5, 5, 7]`, but this value is
 # `Fudge[12, 5, 7]`.
 ```
 
-Kode 75
-
+**Contoh utama (Kode 75)**
 ```mojo
 def devour(f: Fudge[_, 6, _]):
   print("Devoured", String(f))
 ```
 
-Kode 76
-
+**Contoh utama (Kode 76)**
 ```mojo
 def devour(f: Fudge[_, chocolate=_, cream=6]):
   print("Devoured", String(f))
 ```
 
-Kode 77
-
+**Contoh utama (Kode 77)**
 ```mojo
 devour(Fudge[3, 6, 9]())
 devour(Fudge[4, 6, 8]())
 ```
 
-Kode 78
-
+**Contoh utama (Kode 78)**
 ```output
 Devoured Fudge (3,6,9)
 Devoured Fudge (4,6,8)
 ```
 
-## code snipet 1
+**code snippet 1**
 
-Parameter pertama terika
+**Parameter pertama terika**
 
 ```mojo
 @fieldwise_init
@@ -2766,9 +2705,9 @@ Output:
 1 7
 ```
 
-## code snipet 2
+**code snippet 2**
 
-Parameter tengah terika
+**Parameter tengah terika**
 
 ```mojo
 @fieldwise_init
@@ -2788,9 +2727,9 @@ Output:
 3 9
 ```
 
-## code snipet 3
+**code snippet 3**
 
-Dengan keyword
+**Dengan keyword**
 
 ```mojo
 @fieldwise_init
@@ -2810,9 +2749,9 @@ Output:
 4 8
 ```
 
-## code snipet 4
+**code snippet 4**
 
-Parameter terakhir terika
+**Parameter terakhir terika**
 
 ```mojo
 @fieldwise_init
@@ -2832,9 +2771,9 @@ Output:
 1 2
 ```
 
-## code snipet 5
+**code snippet 5**
 
-Semua bebas
+**Semua bebas**
 
 ```mojo
 @fieldwise_init
@@ -2854,9 +2793,8 @@ Output:
 1 2 3
 ```
 
-Example 16 : `rebind()`
-Kode 79
-
+**Example 16: `rebind()`**
+**Contoh utama (Kode 79)**
 ```mojo
 def take_simd8(x: SIMD[DType.float32, 8]):
   pass
@@ -2866,8 +2804,7 @@ def parameterized_simd[nelts: Int](x: SIMD[DType.float32, nelts]):
   take_simd8(x)
 ```
 
-Kode 80
-
+**Contoh utama (Kode 80)**
 ```plaintext
 error: invalid call to 'take_simd8': argument #0 cannot be converted from
 'SIMD[f32, nelts]' to 'SIMD[f32, 8]'
@@ -2875,8 +2812,7 @@ error: invalid call to 'take_simd8': argument #0 cannot be converted from
   ~~~~~~~~~~^~~
 ```
 
-Kode 81
-
+**Contoh utama (Kode 81)**
 ```mojo
 def take_simd8(x: SIMD[DType.float32, 8]):
   pass
@@ -2886,7 +2822,7 @@ def parameterized_simd[nelts: Int](x: SIMD[DType.float32, nelts]):
   take_simd8(rebind[SIMD[DType.float32, 8]](x))
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 def butuh4(x: SIMD[DType.int32, 4]):
@@ -2906,7 +2842,7 @@ Output:
 4: [1, 1, 1, 1]
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 def butuh2(x: SIMD[DType.float32, 2]):
@@ -2926,7 +2862,7 @@ Output:
 2: [2.0, 2.0]
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 def butuh4(x: SIMD[DType.int32, 4]):
@@ -2953,9 +2889,9 @@ Output:
 array: 3
 ```
 
-## code snipet 4
+**code snippet 4**
 
-Berdasarkan dtype
+**Berdasarkan dtype**
 
 ```mojo
 def butuh4(x: SIMD[DType.int32, 4]):
@@ -2975,9 +2911,9 @@ Output:
 4: [4, 4, 4, 4]
 ```
 
-## code snipet 5
+**code snippet 5**
 
-rebind_var untuk menyimpan ke variabel
+**rebind_var untuk menyimpan ke variabel**
 
 ```mojo
 def e[n: SIMDLength](x: SIMD[DType.int32, n]):
@@ -2995,10 +2931,10 @@ Output:
 salinan: [5, 5, 5, 5]
 ```
 
-# Security and Privacy
-Tidak dibahas dalam materi
+## Security and Privacy
+Tidak ada dampak khusus
 
-# Technical Summary
+## Technical Summary
 
 | Penanda | Arti |
 |---|---|
@@ -3008,12 +2944,16 @@ Tidak dibahas dalam materi
 | `*Nama` | Parameter variadik |
 | `=` | Nilai bawaan |
 
-# Spesifications
+## Specifications
 - Parameter ditulis dalam `[]`, argumen dalam `()`.
 - Compiler membuat versi konkret untuk setiap nilai parameter unik.
 
-# Compability
-Tidak dibahas dalam materi
+## Compatibility
+Technology / Platform:  
+Linux (Bare Metal / VM).
 
-# Reference
+Compatibility & Support Notes:   
+Full support for Mojo debugging, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`).
+
+## Reference
 - [Parameterization](https://mojolang.org/docs/manual/parameters/)
