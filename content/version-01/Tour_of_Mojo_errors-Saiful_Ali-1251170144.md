@@ -1,16 +1,17 @@
 ---
-Date: 28 Desember 2026
-Title: Remedial Algoritma dan Struktur Data
-Sorts: 10
-Terms: Tour of Mojo (errors) - Mojo
-Owner: Saiful Ali
-Description: Pembahasan mekanisme penanganan kesalahan dlam Mojo untuk mengelola kondisi yang menyebabkan proses program tidak dapat berjalan sesuai harapan
+date: 28 Desember 2026
+title: Remedial Algoritma dan Struktur Data
+group: Mojo
+sorts: 10
+terms: Tour of Mojo (errors) - Mojo
+owner: Saiful Ali
+description: Pembahasan mekanisme penanganan kesalahan dlam Mojo untuk mengelola kondisi yang menyebabkan proses program tidak dapat berjalan sesuai harapan
 ---
 
-## General ##
+## General
 Errors membahas cara mengenali, menghasilkan, dan menangani kesalahan dalam program Mojo. Dalam Mojo, kesalahan direpresentasikan sebagai nilai yang menjadi bagian dari hasil fungsi, bukan hanya melalui mekanisme penghentian dan pembongkaran tumpukan pemanggilan seperti pada beberapa bahasa lain. Pengguna mempelajari cara memunculkan kesalahan menggunakan raise, menyatakan bahwa suatu fungsi dapat menghasilkan kesalahan melalui raises, serta menangani kesalahan menggunakan try, except, else, dan finally. Selain itu,  membahas pembuatan tipe kesalahan khusus, penggunaan enum atau union untuk mewakili beberapa jenis kesalahan, serta penggunaan tipe Never untuk fungsi yang tidak menghasilkan nilai normal karena selalu mengalami kesalahan atau tidak pernah mengembalikan hasil.
 
-## Attribute ##
+## Attribute
 | Attribute | Penjelasan |
 |:---|:---:|
 | Error | Kondisi kesalahn yang terjadi selama program berjalan |
@@ -24,9 +25,9 @@ Errors membahas cara mengenali, menghasilkan, dan menangani kesalahan dalam prog
 | finally | Blok yang selalu dijalankan seteah proses tryu, baik berhasil maupun gagal |
 | Optional | Tipe yang digunakan untuk merepresentasika nilai yang mungkin teredia atau kosong |
 
-## Example ##
+## Example
 
-### Code Snipet 1 ###
+### Code Snipet 1
 ```
 def check_stock(stock: Int, requested: Int) raises -> Int:
     if requested > stock:
@@ -36,7 +37,7 @@ def check_stock(stock: Int, requested: Int) raises -> Int:
 def main() raises:
     print(check_stock(20,25))
 ```
-### Code Snipet 2 ###
+### Code Snipet 2
 ```
 def divide_number(number: Int, divisor: Int) raises -> Int:
     if divisor == 0:
@@ -51,7 +52,7 @@ def main():
     except e:
         print(t"Calculation failed: {e}"]
 ```
-### Code Snipet 3 ###
+### Code Snipet 3
 ```
 def validate_age(age: Int) raises -> Int:
     if age < 0:
@@ -67,7 +68,7 @@ def main():
     else:
         print(t"Valid input: {valid-age}"]
 ```
-### Code Snipet 4 ###
+### Code Snipet 4
 ```
 def check_balance(balance: Int, withdrawal: Int) raises -> Int:
     if withdrawal > balance:
@@ -85,7 +86,7 @@ def main():
     finally:
         print(t"Transaction process completed")
 ```
-### Code Snipet 5 ###
+### Code Snipet 5
 ```
 def get_room_capacity(room_number: Int) -> Opsional[Int]:
     if room_number == 1:
@@ -105,13 +106,13 @@ def main():
 ## Security and Privacy
 Dengan menggunakan try dan except, program dapat menangani kesalahan tanpa harus langsung menghentikan seluruh proses. Hal ini dapat membantu mengurangi risiko proses aplikasi berjalan dalam kondisi yang tidak seuai dan error harus dikelola dengan hati-hati.
 
-## Technical Summary ##
+## Technical Summary
 Mojo merepresentasikan error sebagai nilai alternatif dari hasil fungsi, raise digunakan untuk menghasilkan error, raises menandai fungsi yang dapat menghasilkan error. Penanganan error dilakukan dengan try dan except, else dan finally dapat digunakan untuk mengatur alur setelah blok try. Mojo mendukung tipe error khusus menggunakan tipe data seperti struct, enum, dan union.
 
-## Spesifications ##
+## Spesifications
 Tidak ada
 
-## Compatibility ##
+## Compatibility
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Memiliki mekanisme penanganan kesalahan menggunakan raise, try, dan except, dengan aturan serta sintaks yang berbeda pada beberapa bagian |
@@ -119,5 +120,5 @@ Tidak ada
 | Java | Menggunakan mekanisme exception untuk melaporkan dan menangani kesalahan selama program berjalan |
 | Mojo Standard Library | Menyediakan tipe Error dan Optional untuk mendukung pelaporan serta pengelolaan kondisi kegagalan atau nilai yang tidak tersedia |
 
-## Reference ##
+## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
