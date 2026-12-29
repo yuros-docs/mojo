@@ -1,14 +1,14 @@
 ---
 date: 2026-12-27 09:00:00 +0700
-title: Traits
-group: Metaprogramming
+title: traits
+group: metaprogramming
 sorts: 33
 terms: programming
-owner: Nayla Dwi Maharani
-description: Kontrak tipe di mojo, implementasi bawaan, penyempurnaan, dan komposisi trait
+owner: nayla dwi maharani
+description: kontrak tipe di mojo, implementasi bawaan, penyempurnaan, dan komposisi trait
 ---
 
-# General
+## General
 Trait mendefinisikan kontrak antara tipe dan kode yang menggunakannya. Kontrak tersebut menjelaskan perilaku, misalnya metode yang wajib disediakan suatu tipe, serta tipe terkait (*associated type*) dan konstanta. Ketika sebuah tipe mematuhi (*conform*) suatu trait, kompiler memverifikasi bahwa tipe itu memenuhi semua persyaratan, sehingga kode dapat *mengandalkan* antarmuka trait tersebut.
 
 Trait adalah jalan Mojo menuju polimorfisme. Dengan trait, kamu dapat menulis kode yang bekerja pada banyak tipe tanpa bergantung pada detail implementasi di luar kontrak. Trait sangat penting untuk tipe dan fungsi berparameter. Dengan membatasi tipe berparameter pada satu trait atau lebih, kamu memberi kompiler informasi yang dibutuhkan untuk menalar tipe tersebut dan memastikan kodenya aman dan benar.
@@ -21,14 +21,14 @@ Trait menyatakan persyaratan itu sebagai satu kontrak. Kamu tidak perlu menulis 
 
 Trait merupakan salah satu fondasi penggunaan ulang kode di Mojo. Kamu menulis kode berdasarkan apa yang diwajibkan trait, bukan dengan menyebutkan tipe konkret satu per satu. Kode menjadi fleksibel sekaligus tetap benar saat kompilasi.
 
-## Mendefinisikan trait
+**Mendefinisikan trait**
 Trait memungkinkan kompiler menalar bentuk dan kemampuan suatu tipe: metode, tipe terkait, dan nilai compile-time. Deklarasikan trait dengan kata kunci `trait`, diikuti nama dan blok persyaratan:
 
 > Lihat Example, Kode 1.
 
 Tiga titik menandai bahwa `fetch_reading()` wajib diimplementasikan. `DeflectionSensing` tidak mengatur bagaimana tipe menghasilkan nilai, hanya bahwa tipe yang mematuhinya harus mampu melakukannya.
 
-## Perilaku khusus domain
+**Perilaku khusus domain**
 Trait dapat menyediakan implementasi bawaan (*default*) berdasarkan informasi yang diketahuinya tentang tipe yang mematuhinya. Implementasi bawaan boleh memanggil metode wajib lain, tetapi tidak boleh memanggil metode di luar kontrak trait.
 
 Metode bawaan cocok untuk perilaku khusus domain yang dapat dinyatakan dengan persyaratan trait. Contohnya, `within_tolerance()` memvalidasi pembacaan sensor saat ini:
@@ -39,7 +39,7 @@ Tipe yang mematuhi trait mewarisi implementasi bawaan dan boleh menimpanya (*ove
 
 Mojo tidak menyediakan cara memanggil implementasi bawaan dari metode yang menimpanya.
 
-## Menyempurnakan trait lain
+**Menyempurnakan trait lain**
 
 Sebuah trait dapat menyempurnakan (*refine*) trait lain, artinya mewarisi semua persyaratannya sambil menambahkan yang baru. Contohnya, `CalibratableDeflectionSensing` melakukan semua yang dilakukan `DeflectionSensing`, tetapi juga mewajibkan metode `calibrate()`:
 
@@ -47,7 +47,7 @@ Sebuah trait dapat menyempurnakan (*refine*) trait lain, artinya mewarisi semua 
 
 `EddyCurrentSensor` harus mengimplementasikan `calibrate()` dan juga memenuhi semua persyaratan `DeflectionSensing`. Ia mewarisi `within_tolerance()`, yang memanggil `fetch_reading()` dan memakai konstanta `absolute_tolerance`.
 
-## Kontrak trait
+**Kontrak trait**
 
 Kontrak trait terdiri atas metode dan tiga jenis anggota compile-time: tipe terkait, nilai compile-time wajib, dan konstanta compile-time bersama.
 
@@ -79,7 +79,7 @@ Anggota compile-time bisa mewajibkan setiap tipe menyediakan nilainya sendiri, a
 
 Trait yang tidak mendeklarasikan satu pun elemen di atas disebut **trait penanda** (*marker trait*). Ia tidak mewajibkan apa pun, melainkan menandai bahwa suatu tipe memiliki sifat atau kemampuan tertentu.
 
-## Mematuhi trait
+**Mematuhi trait**
 
 Struct mematuhi trait dengan mencantumkannya dalam tanda kurung setelah nama struct dan mengimplementasikan metode wajibnya:
 
@@ -89,13 +89,13 @@ Jika struct mengaku mematuhi `DeflectionSensing` tetapi tidak mengimplementasika
 
 Trait tidak memakai *duck typing*. Struct yang punya `fetch_reading()` tetapi tidak mendeklarasikan `DeflectionSensing` tidak dianggap mematuhinya.
 
-## Anggota comptime wajib
+**Anggota comptime wajib**
 
 Definisikan nilai comptime wajib langsung pada tipe dengan `comptime nama = nilai`. Misalnya, jika `Pausable` mewajibkan `max_pause_seconds`, deklarasinya seperti ini:
 
 > Lihat Example, Kode 10.
 
-## Memberi parameter pada fungsi dan tipe dengan trait
+**Memberi parameter pada fungsi dan tipe dengan trait**
 
 Dengan trait `DeflectionSensing`, kamu dapat membuat tipe untuk sensor tertentu, seperti `CapacitiveSensor` atau `EddyCurrentSensor`.
 
@@ -117,7 +117,7 @@ Gunakan bentuk bernama jika tipe itu perlu dirujuk lagi, misalnya untuk mewajibk
 
 > Lihat Example, Kode 14.
 
-## Menggabungkan trait
+**Menggabungkan trait**
 
 Sebuah parameter dapat mewajibkan lebih dari satu trait. Gunakan ampersand (`&`) untuk menggabungkannya. Tipe yang diberikan harus mematuhi semua trait dalam gabungan tersebut.
 
@@ -127,7 +127,7 @@ Misalnya, definisikan trait `Loggable` lalu wajibkan sensor mematuhi `Deflection
 
 Penyempurnaan dan komposisi menyelesaikan masalah yang berbeda. Gunakan penyempurnaan ketika satu trait secara alami memperluas trait lain dan hubungan itu selalu berlaku. Gunakan komposisi ketika fungsi atau tipe memerlukan beberapa kemampuan yang berdiri sendiri.
 
-#### Menggunakan ulang komposisi trait
+**Menggunakan ulang komposisi trait**
 
 Jika kombinasi yang sama dipakai di beberapa tempat, beri nama dengan deklarasi `comptime`:
 
@@ -135,7 +135,7 @@ Jika kombinasi yang sama dipakai di beberapa tempat, beri nama dengan deklarasi 
 
 `SensorLike` bukan trait baru, melainkan singkatan dari `DeflectionSensing & Loggable`. Tipe yang mematuhi keduanya otomatis memenuhi `SensorLike` tanpa deklarasi tambahan.
 
-## Implementasi bawaan
+**Implementasi bawaan**
 
 Trait dapat menyediakan implementasi yang langsung berfungsi, bukan hanya mewajibkannya:
 
@@ -149,7 +149,7 @@ Implementasi bawaan dapat berkonflik. Jika sebuah tipe mematuhi dua trait yang m
 
 Selesaikan konflik dengan mengimplementasikan `restart()` pada `Gateway`. Implementasimu menimpa kedua bawaan.
 
-## Hal yang perlu diketahui
+**Hal yang perlu diketahui**
 
 **Trait tidak bisa ditambahkan ke tipe yang sudah ada.** Kepatuhan dideklarasikan di tempat tipe didefinisikan. Kamu tidak bisa membuat `Float64`, `Int`, atau tipe lain yang bukan milikmu mematuhi trait baru belakangan.
 
@@ -157,7 +157,7 @@ Selesaikan konflik dengan mengimplementasikan `restart()` pada `Gateway`. Implem
 
 **Trait bersifat semua atau tidak sama sekali.** Tipe harus memenuhi setiap persyaratan, baik dengan mengimplementasikannya langsung maupun mewarisi implementasi bawaan. Tidak ada kepatuhan sebagian.
 
-# Attribute
+## Atribut
 
 | Atribut | Nilai |
 |---|---|
@@ -168,17 +168,16 @@ Selesaikan konflik dengan mengimplementasikan `restart()` pada `Gateway`. Implem
 | Bahasa pemrograman | Mojo |
 | Contoh tambahan | Bukan dari dokumentasi asli |
 
-# Example
-Example 1 : Mendefinisikan trait
-Kode 1
-
+## Example
+**Example 1: Mendefinisikan trait**
+**Contoh utama (Kode 1)**
 ```mojo
 trait DeflectionSensing:
     def fetch_reading(self) -> Float64:
         ...
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 trait Greeting:
@@ -200,7 +199,7 @@ Output:
 Halo!
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 trait Shape:
@@ -224,7 +223,7 @@ Output:
 16.0
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 trait Animal:
@@ -246,7 +245,7 @@ Output:
 Meong
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 trait Borrowable:
@@ -270,7 +269,7 @@ Output:
 True
 ```
 
-## code snipet 5
+**code snippet 5**
 
 ```mojo
 trait Counter:
@@ -296,9 +295,8 @@ Output:
 1
 ```
 
-Example 2 : Perilaku khusus domain
-Kode 2
-
+**Example 2: Perilaku khusus domain**
+**Contoh utama (Kode 2)**
 ```mojo
 trait DeflectionSensing:
     def fetch_reading(self) -> Float64:
@@ -310,7 +308,7 @@ trait DeflectionSensing:
         return abs(self.fetch_reading()) <= Self.absolute_tolerance
 ```
 
-## code snipet 1
+**code snippet 1**
 ```mojo
 trait Scored:
     def score(self) -> Int:
@@ -336,7 +334,7 @@ Output:
 True
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 trait Stocked:
@@ -363,7 +361,7 @@ Output:
 True
 ```
 
-## code snipet 3
+**code snippet 3**
 ```mojo
 trait Thermometer:
     comptime limit: Float64 = 37.5
@@ -389,7 +387,7 @@ Output:
 True
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 trait Priced:
@@ -414,7 +412,7 @@ Output:
 6000
 ```
 
-### code snipet 5
+**code snippet 5**
 
 ```mojo
 trait Titled:
@@ -439,10 +437,9 @@ Output:
 Judul: Ilmu Informasi
 ```
 
-Example 3 :  Menyempurnakan trait lain
+**Example 3: Menyempurnakan trait lain**
 
-Kode 3
-
+**Contoh utama (Kode 3)**
 ```mojo
 trait CalibratableDeflectionSensing(DeflectionSensing):
     def calibrate(mut self):
@@ -456,7 +453,7 @@ struct EddyCurrentSensor(CalibratableDeflectionSensing):
         # implementasinya
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 trait Readable:
@@ -488,7 +485,7 @@ Membaca
 Menulis
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 trait Vehicle:
@@ -516,7 +513,7 @@ Bergerak
 Tin tin!
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 trait Named:
@@ -546,7 +543,7 @@ Output:
 Sari 101
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 trait Device:
@@ -578,7 +575,7 @@ Menyala
 Mencetak
 ```
 
-## code snipet 5
+**code snippet 5**
 
 ```mojo
 trait Area:
@@ -610,45 +607,40 @@ Output:
 60
 ```
 
-Example 4 : Kontrak trait
-Kode 4
-
+**Example 4: Kontrak trait**
+**Contoh utama (Kode 4)**
 ```mojo
 trait Loggable:
     def log(self, message: String):
         ...
 ```
 
-Kode 5
-
+**Contoh utama (Kode 5)**
 ```mojo
 trait Pausable:
     def pause(self):
         pass
 ```
 
-Kode 6
-
+**Contoh utama (Kode 6)**
 ```mojo
 trait Container:
     associatedtype Element: Movable
 ```
 
-Kode 7
-
+**Contoh utama (Kode 7)**
 ```mojo
 trait Pausable:
     comptime max_pause_seconds: Float64
 ```
 
-Kode 8
-
+**Contoh utama (Kode 8)**
 ```mojo
 trait DeflectionSensing:
     comptime absolute_tolerance: Float64 = 0.05
 ```
 
-## code snipet 1
+**code snippet 1**
 ```mojo
 # Metode wajib
 trait Payable:
@@ -670,7 +662,7 @@ Output:
 Bayar tunai: 5000
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 # Metode yang disediakan (boleh ditimpa)
@@ -693,7 +685,7 @@ Output:
 Selamat datang di perpustakaan
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 # Tipe terkait, dideklarasikan dengan comptime
@@ -715,7 +707,7 @@ Output:
 7
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 # Nilai compile-time wajib
@@ -736,7 +728,7 @@ Output:
 3
 ```
 
-## code snipet 5
+**code snippet 5**
 
 ```mojo
 # Konstanta bersama
@@ -760,12 +752,11 @@ Output:
 4000
 ```
 
-Example 5 : Mematuhi trait
+**Example 5: Mematuhi trait**
 
-#### Kode dari dokumentasi
+**Kode dari dokumentasi**
 
-Kode 9
-
+**Contoh utama (Kode 9)**
 ```mojo
 @fieldwise_init
 struct CapacitiveSensor(Copyable, DeflectionSensing):
@@ -774,7 +765,7 @@ struct CapacitiveSensor(Copyable, DeflectionSensing):
         return Float64(21.5)
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 trait Speaker:
@@ -796,7 +787,7 @@ Output:
 Mari belajar
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 trait Measurable:
@@ -818,7 +809,7 @@ Output:
 30
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 trait Identified:
@@ -842,7 +833,7 @@ Output:
 ARS-12
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 trait Openable:
@@ -868,7 +859,7 @@ Output:
 True
 ```
 
-## code snipet 5
+**code snippet 5**
 
 ```mojo
 trait Doubler:
@@ -892,9 +883,8 @@ Output:
 42
 ```
 
-Example 6 :Anggota comptime wajib
-Kode 10
-
+**Example 6: Anggota comptime wajib**
+**Contoh utama (Kode 10)**
 ```mojo
 @fieldwise_init
 struct Timer(Copyable, Pausable):
@@ -904,7 +894,7 @@ struct Timer(Copyable, Pausable):
         print("Paused")
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 trait Seated:
@@ -924,7 +914,7 @@ Output:
 2
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 trait Coded:
@@ -944,7 +934,7 @@ Output:
 SKR
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 trait Rated:
@@ -967,7 +957,7 @@ Output:
 11.0
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 trait Shelved:
@@ -990,7 +980,7 @@ Output:
 True
 ```
 
-## code snipet 5
+**code snippet 5**
 
 ```mojo
 trait Toggle:
@@ -1010,9 +1000,8 @@ Output:
 True
 ```
 
-example 7 :  Memberi parameter pada fungsi dan tipe dengan trait
-Kode 11
-
+**Example 7: Memberi parameter pada fungsi dan tipe dengan trait**
+**Contoh utama (Kode 11)**
 ```mojo
 def averaged_poll[
     SensorType: DeflectionSensing, //  # hanya disimpulkan
@@ -1023,16 +1012,14 @@ def averaged_poll[
     return total / Float64(samples)
 ```
 
-Kode 12
-
+**Contoh utama (Kode 12)**
 ```mojo
 var sensor = CapacitiveSensor()
 var average_reading = averaged_poll(sensor, 10)
 print("Average reading:", average_reading)  # Selalu 21.5 pada contoh ini
 ```
 
-Kode 13
-
+**Contoh utama (Kode 13)**
 ```mojo
 def averaged_poll_2(sensor: Some[DeflectionSensing], samples: Int) -> Float64:
     var total: Float64 = 0.0
@@ -1041,8 +1028,7 @@ def averaged_poll_2(sensor: Some[DeflectionSensing], samples: Int) -> Float64:
     return total / Float64(samples)
 ```
 
-Kode 14
-
+**Contoh utama (Kode 14)**
 ```mojo
 def compare_readings[
     SensorType: DeflectionSensing
@@ -1050,7 +1036,7 @@ def compare_readings[
     return a.fetch_reading() - b.fetch_reading()
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 trait Named:
@@ -1075,7 +1061,7 @@ Output:
 Bogor
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 trait Valued:
@@ -1102,7 +1088,7 @@ Output:
 1500
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 trait Ringer:
@@ -1130,7 +1116,7 @@ Kring
 Kring
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 trait Describable:
@@ -1155,7 +1141,7 @@ Output:
 Peta Jawa
 ```
 
-## code snipet 5
+**code snippet 5**
 
 ```mojo
 trait Weighted:
@@ -1182,9 +1168,8 @@ Output:
 350
 ```
 
-Example 8 : Menggabungkan trait
-Kode 15
-
+**Example 8: Menggabungkan trait**
+**Contoh utama (Kode 15)**
 ```mojo
 trait Loggable:
     def log(self, message: String):
@@ -1195,7 +1180,7 @@ def poll_and_log[T: DeflectionSensing & Loggable](sensor: T):
     sensor.log("Polling sensor")
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 trait Flyable:
@@ -1229,7 +1214,7 @@ Terbang
 Berenang
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 trait Titled:
@@ -1261,7 +1246,7 @@ Output:
 Laporan Arsip 2026
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 trait Opens:
@@ -1295,7 +1280,7 @@ Dibuka
 Ditutup
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 trait Priced:
@@ -1327,7 +1312,7 @@ Output:
 75000
 ```
 
-## code snipet 5
+**code snippet 5**
 
 ```mojo
 trait Scannable:
@@ -1352,9 +1337,8 @@ Output:
 ```output
 Memindai naskah
 ```
-Example 9 : Menggunakan ulang komposisi trait
-Kode 16
-
+**Example 9: Menggunakan ulang komposisi trait**
+**Contoh utama (Kode 16)**
 ```mojo
 comptime SensorLike = DeflectionSensing & Loggable
 
@@ -1366,7 +1350,7 @@ struct SmartSensor(Copyable, SensorLike):
         print("reading logged")
 ```
 
-## code snipet 1
+**code snippet 1**
 
 ```mojo
 trait Walks:
@@ -1399,7 +1383,7 @@ Berjalan
 Bip
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 trait Saves:
@@ -1435,7 +1419,7 @@ Muat
 Simpan
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 trait Lends:
@@ -1471,7 +1455,7 @@ Dipinjam
 Dikembalikan
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime Basic = Copyable & Deinitable
@@ -1489,7 +1473,7 @@ Output:
 10
 ```
 
-## code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime Element = Writable & Copyable & Deinitable
@@ -1510,9 +1494,8 @@ Output:
 3
 ```
 
-Example 10 :  Implementasi bawaan
-Kode 17
-
+**Example 10: Implementasi bawaan**
+**Contoh utama (Kode 17)**
 ```mojo
 trait DefaultLoggable:
     def log(self, message: String):
@@ -1523,8 +1506,7 @@ struct BasicSensor(Copyable, DefaultLoggable):
     pass
 ```
 
-Kode 18
-
+**Contoh utama (Kode 18)**
 ```mojo
 trait PowerCycle:
     def restart(self):
@@ -1539,7 +1521,7 @@ struct Gateway(PowerCycle, Rebootable):
     # Error: implementasi bawaan restart() berkonflik.
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 trait Greets:
@@ -1560,7 +1542,7 @@ Output:
 Halo
 ```
 
-## code snipet 2
+**code snippet 2**
 
 ```mojo
 trait Greets:
@@ -1582,7 +1564,7 @@ Output:
 Assalamualaikum
 ```
 
-## code snipet 3
+**code snippet 3**
 
 ```mojo
 trait Loud:
@@ -1603,7 +1585,7 @@ Output:
 10
 ```
 
-## code snipet 4
+**code snippet 4**
 
 ```mojo
 trait Morning:
@@ -1629,7 +1611,7 @@ Output:
 Selamat mendengarkan
 ```
 
-## code snipet 5
+**code snippet 5**
 
 ```mojo
 trait Resettable:
@@ -1652,10 +1634,10 @@ Output:
 90
 ```
 
-# Security and Privacy
-Tidak dibahas dalam materi
+## Security and Privacy
+Tidak ada dampak khusus
 
-# Technical Summary
+## Technical Summary
 | Konsep | Ringkasan |
 |---|---|
 | `trait` | Mendefinisikan kontrak |
@@ -1663,13 +1645,16 @@ Tidak dibahas dalam materi
 | `trait B(A)` | Penyempurnaan |
 | `A & B` | Komposisi |
 
-# Spesifications
-
+## Specifications
 - Kepatuhan harus eksplisit dan lengkap.
 - Trait tidak bisa ditambahkan ke tipe yang sudah ada.
 
-# Compability
-tidak dibahas dalam materi 
+## Compatibility
+Technology / Platform:   
+Linux (Bare Metal / VM).
 
-# Reference
-- Traits (https://mojolang.org/docs/manual/traits/)
+Compatibility & Support Notes:   
+Mendukung penuh debugging Mojo, crash traces, dan error traces dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`).
+
+## Reference
+Mojo Manual: Traits (https://mojolang.org/docs/manual/traits/)
