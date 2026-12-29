@@ -1,16 +1,17 @@
 ---
-Date: 28 Desember 2026
-Title: Remedial Algoritma dan Struktur Data
-Sorts: 13
+date: 28 Desember 2026
+title: Remedial Algoritma dan Struktur Data
+group: Mojo
+sorts: 13
 Terms: Tour of Mojo (Ownership) - Mojo
-Owner: Saiful Ali
-Description: Pembahasan sistem kepemilikan nilai dalam Mojo, termasuk proses penyalinan pemindahan kepemilikan, penggunaan reference, dan pengelolaan masa hidup nilai
+owner: Saiful Ali
+description: Pembahasan sistem kepemilikan nilai dalam Mojo, termasuk proses penyalinan pemindahan kepemilikan, penggunaan reference, dan pengelolaan masa hidup nilai
 ---
 
-## General ##
+## General
 Ownership membahas sistem kepemilikan nilai yang menjadi salah satu fitur penting dalam bahasa pemrograman Mojo. Setiap nilai dalam Mojo mempunyai satu pemilik, meskipun nilai tersebut dapat diakses melalui beberapa referensi. Sistem ini mengatur bagaimana nilai disalin, dipindahkan, diberikan kepada fungsi, dan dikembalikan dari fungsi. Pengguna mempelajari penyalinan nilai secara otomatis untuk tipe tertentu, penggunaan copy() untuk membuat salinan secara eksplisit, serta pemindahan kepemilikan menggunakan simbol. Selain itu, fungsi dapat menerima nilai melalui referensi atau mengambil alih kepemilikannya. Pengaturan tersebut membantu Mojo mengelola masa penggunaan nilai dan mengurangi risiko kesalahan memori.
 
-## Attribute ##
+## Attribute
 | Attribute | Penjelasan |
 |:---|:---:|
 | Ownership | Kepemilikan suatu nilai oleh variabel, field, atau argumen fungsi |
@@ -28,9 +29,9 @@ Ownership membahas sistem kepemilikan nilai yang menjadi salah satu fitur pentin
 | Uninitialized | Kondisi variabel yang belum memiliki nilai atau telah memindahkan nilainya kepada pemilik lain |
 | ImplicitlyCopyable | Trait yang menunjukkan bahwa suatu tipe dapat disalin secara otomatis |
 
-## Example ##
+## Example
 
-### Code Snipet 1 ###
+### Code Snipet 1
 ```
 def main():
     var original = 12
@@ -41,7 +42,7 @@ def main():
     print(original)
     print(duplicate)
 ```
-### Code Snipet 2 ###
+### Code Snipet 2
 ```
 def main():
     var original: List [String] = ["catalog", "archive"]
@@ -52,7 +53,7 @@ def main():
     print(original)
     print(backup)
 ```
-### Code Snipet 3 ###
+### Code Snipet 3
 ```
 def main():
     var tasks: List [String] ["scan" "index"]
@@ -63,7 +64,7 @@ def main():
 
     print(processing_queue)
 ```
-### Code Snipet 4 ###
+### Code Snipet 4
 ```
 def show_items (items: List[Int]):
     print(items)
@@ -79,7 +80,7 @@ def main():
 
     print(numbers)
 ```
-### Code Snipet 5 ###
+### Code Snipet 5
 ```
 def process_orders (var orders: List [String]):
     orders.append("delivery")
@@ -94,13 +95,13 @@ def main():
 ## Security and Privacy
 Dengan memastikan setiap nilai memiliki satu pemilik pada satu waktu, sistem ini dapat mengurangi risiko penggunaan nilai yang sudah tidak valid atau perubahan data yang tidak terkendali. Penggunaan immutable reference dan mutable reference juga membantu mengatur bagaimana fungsi dapat mengakses suatu nilai. Mojo menerapkan aturan mutable argument exclusivity, yaitu fungsi yang menerima mutable reference tidak dapat menerima reference lain terhadap nilai yang sama pada saat yang sama. Aturan ini membantu mencegah perubahan data yang saling bertentangan akibat beberapa akses terhadap nilai yang sama.
 
-## Technical Summary ##
+## Technical Summary
 Tidak ada
 
-## Spesifications ##
+## Spesifications
 Tidak ada
 
-## Compatibility ##
+## Compatibility
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Rust | Memiliki konsep ownership dan borrowing untuk mengatur kepemilikan serta akses terhadap nilai |
@@ -109,5 +110,5 @@ Tidak ada
 | Mojo Standard Library | Tipe seperti List, Dict, dan String mengikuti aturan ownership dan kemampuan copy masing-masing |
 | Compiler Mojo | Menganalisis penggunaan variabel, reference, dan transfer untuk mendeteksi kesalahan sebelum program dijalankan |
 
-## Reference ##
+## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
