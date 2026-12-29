@@ -1,16 +1,17 @@
 ---
-Date: 27 Desember 2026
-Title: Remedial Algoritma dan Struktur Data
-Sorts: 1
-Terms: Get Started (Quickstart) - Mojo
-Owner: Saiful Ali
-Description: Penjelasan dasar bahasa pemrograman Mojo melalui pembuatan program Temperature Analyzer
+date: 27 Desember 2026
+title: Remedial Algoritma dan Struktur Data
+group: Mojo  
+sorts: 1
+terms: Get Started (Quickstart) - Mojo
+owner: Saiful Ali
+description: Penjelasan dasar bahasa pemrograman Mojo melalui pembuatan program Temperature Analyzer
 ---
 
-## General ##
+## General
 Quickstart adalah tahap awal untuk mengenal bahasa pemrograman mojo. Pada bagian ini, ditampilkan cara untuk membuat program sederhana, menjalankannya melalui terminal, menggunakan variabel, menyimpan data, melakukan perhitungan, dan menampilkan hasil program. Mojo menggubakan fungsi main() sebagai titik awal ketika program dijalankan. Selain itu, pengguna juga nantinya akan mempelajari cara membuat fungsi untuk menghitung rata-rata suhu, menggunakan kondisi untuk mengelompokkan hasil, dan menangani kesalahan apabila data yang diproses kosong.
 
-## Attribute ##
+## Attribute
 | Attribute | Penjelasan |
 |:---|:---:|
 | Main Function | Fungsi main() menjadi titik awal ketika program Mojo dijalankan |
@@ -22,19 +23,20 @@ Quickstart adalah tahap awal untuk mengenal bahasa pemrograman mojo. Pada bagian
 | Conditional | Percabangan if, elif, dan else digunakan untuk menentukan tindakan berdasarkan kondisi |
 | Error Handling | Digunakan untuk menangani kesalahan ketika program dijalankan |
 
-## Example ##
-### Code Snipet 1 ###
+## Example
+
+### Code Snipet 1
 ```
 def main():
     print("Hello Ali")
 ```
-### Code Snipet 2 ###
+### Code Snipet 2
 ```
 def main():
     var temperature: Float64 = 28.5
     print(temperature)
 ```
-### Code Snipet 3 ###
+### Code Snipet 3
 ```
 def main():
     var temperatures: List[Float64] = [25.5, 27.0, 29.5]
@@ -42,7 +44,7 @@ def main():
     for temperature in temperatures:
         print(temperature)
 ```
-### Code Snipet 4 ###
+### Code Snipet 4
 ```
 def calculate_average(data: List[Float64]) -> Float64:
     var total: Float64 = 0.0
@@ -58,7 +60,7 @@ def main():
     var average = calculate_average(temperatures)
     print(average)
 ```
-### Code Snipet 5 ###
+### Code Snipet 5
 ```
 def calculate_average(data: List[Float64]) raises -> Float64:
     if len(data) == 0
@@ -90,13 +92,13 @@ def main():
 ## Security and Privacy
 Materi quickstart berfokus pada pengenalan sintaks, pengolahan data, dan penanganan kesalahan. Tidak membahas keamanan atau privasi khusus, namun mekanisme error handling dapat membantu program menghadapi kondisi masukan yang tidak sesuai sehingga kesalahan dapat bisa teratasi.
 
-## Technical Summary ##
+## Technical Summary
 Tidak ada
 
-## Spesifications ##
+## Spesifications
 Tidak ada
 
-## Compatibility ##
+## Compatibility
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Phyton | Mojo dapat berinteraksi dengan ekosistem phyton dan menggunakan pustaka yang tersedia di dalamnya |
@@ -104,5 +106,5 @@ Tidak ada
 | Pixi | Dapat digunakan untuk mengelola lingkungan dan dependensi proyek |
 | uv | Alternatif pengelola paket yang dapat digunakan untuk memasang dependensi phyton |
 
-## Reference ##
+## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
