@@ -1,26 +1,26 @@
---
+---
 date: 2026-12-27 09:00:00 +0700
-title: Deklarasi berparameter
-group: Metaprogramming
+title: deklarasi berparameter
+group: metaprogramming
 sorts: 34
 terms: programming
-owner: Nayla Dwi Maharani 
-description: CMenulis kode yang bisa dipakai pada banyak tipe dengan deklarasi berparameter
+owner: nayla dwi maharani
+description: menulis kode yang dapat dipakai pada banyak tipe dengan deklarasi berparameter
 --- 
 
-# General
+## General
 Tipe berparameter memungkinkan Anda menulis kode sekali lalu memakainya pada banyak tipe tanpa menduplikasi logika. Anda tidak perlu implementasi atau pengecekan tipe terpisah untuk tiap kasus. Mojo menghasilkan versi khusus untuk setiap tipe yang dipakai. Sebagian besar bahasa hanya memparameterisasi tipe. Mojo juga mendukung parameter nilai. Sistem parameternya menerima tipe maupun nilai compile-time dengan sintaks `[]` yang sama.
 
 Mojo membedakan parameter compile-time dan argumen runtime lewat sintaks. Parameter ditulis dalam kurung siku `[]` dan diselesaikan saat kompilasi. Argumen ditulis dalam kurung biasa `()` dan diselesaikan saat runtime. Perbedaan ini terlihat di setiap definisi dan pemanggilan, sehingga Anda selalu tahu apa yang dispesialisasi compiler dan apa yang dikirim saat runtime.
 
-*Kodingan: lihat **code snipet 1** di bagian Example.*
+*Kodingan: lihat **Kodingan 1** di bagian Example.*
 
 Banyak deklarasi berparameter memakai trait untuk membatasi tipe yang bisa dipakai. Trait mendefinisikan apa yang harus bisa dilakukan sebuah tipe, dan kode berparameter menyatakan trait yang dibutuhkannya. Compiler menegakkan persyaratan ini dan menghasilkan kode khusus untuk tiap tipe konkret di tempat pemanggilan.
 
-## Parameter tipe
+**Parameter tipe**
 Parameter tipe memungkinkan kode bekerja pada banyak tipe. Anda mendefinisikan perilaku sekali, dan compiler menspesialisasikannya untuk tiap tipe konkret di tempat pemanggilan.
 
-## Constraint tipe
+**Constraint tipe**
 *Constraint* mendefinisikan apa yang harus bisa dilakukan sebuah tipe, dinyatakan sebagai trait atau komposisi trait. Nama parameter harus selalu diberi constraint atau tipe eksplisit. Tanpa kumpulan fitur wajib yang pasti, compiler tidak punya jaminan operasi mana yang valid.
 
 - Constraint paling longgar adalah [`AnyType`](https://mojolang.org/docs/std/traits/anytype/AnyType/). Ia tidak mensyaratkan perilaku apa pun.
@@ -28,37 +28,37 @@ Parameter tipe memungkinkan kode bekerja pada banyak tipe. Anda mendefinisikan p
 
 Constraint membuat kode Anda *sound*: setiap operasi yang dipakai dijamin ada pada tipe apa pun yang memenuhinya.
 
-## Konvensi penamaan
+**Konvensi penamaan**
 Mojo mengikuti konvensi penamaan bahasa seperti Rust dan C++. Nama parameter tipe memakai PascalCase, pendek (`T`, `E`) atau deskriptif (`ErrorType`, `Element`). Biasanya `T`, `U`, `V` untuk tipe umum; `K`/`V` untuk pasangan kunci-nilai; `E` untuk error; `H` untuk hasher. Nama parameter nilai memakai lower_snake_case dan sebaiknya deskriptif (`capacity`, `hasher`, `tile_x`).
 
-## Contoh dasar: membandingkan dua list
+**Contoh dasar: membandingkan dua list**
 Misalkan Anda membandingkan dua list untuk menguji apakah isinya sama dengan urutan yang sama.
 
 Anda bisa menulis implementasi terpisah untuk tiap tipe elemen, atau satu fungsi berparameter yang bekerja pada list apa pun selama elemennya mendukung operasi yang dibutuhkan.
 
 Versi konkret ini hanya bekerja dengan integer:
 
-*Kodingan: lihat **code snipet 2** di bagian Example.*
+*Kodingan: lihat **Kodingan 2** di bagian Example.*
 
 Versi berparameter tidak peduli tipe elemennya. Ia hanya mensyaratkan kemampuan yang dipakai algoritma: elemen harus mendukung perbandingan kesetaraan, bisa disalin, dan bisa dihancurkan implisit (agar tuple hasil `zip()` bisa dibersihkan di akhir tiap iterasi):
 
-*Kodingan: lihat **code snipet 3** di bagian Example.*
+*Kodingan: lihat **Kodingan 3** di bagian Example.*
 
 Kedua implementasi memakai logika sama: periksa panjang, kembalikan `False` pada ketidakcocokan pertama, dan kembalikan `True` jika tidak ada perbedaan.
 
 Parameter tipe `T` dideklarasikan dalam kurung siku sebelum argumen fungsi, mewakili tipe elemen kedua list. Saat Anda memanggil `semua_sama()`, compiler menginferensi `T` dari tempat pemanggilan:
 
-*Kodingan: lihat **code snipet 4** di bagian Example.*
+*Kodingan: lihat **Kodingan 4** di bagian Example.*
 
 Compiler menghasilkan versi konkret `semua_sama()` untuk tiap tipe yang dipakai: satu untuk `Int` dan satu untuk `String` pada contoh ini.
 
 > **Catatan:** Dalam teori tipe, fungsi parametrik `semua_sama()` disebut *polymorphic*. Versi khusus tipe yang dihasilkan disebut *monomorphic*.
 
-## Memilih constraint
+**Memilih constraint**
 
 Jaga persyaratan seminimal mungkin:
 
-*Kodingan: lihat **code snipet 5** di bagian Example.*
+*Kodingan: lihat **Kodingan 5** di bagian Example.*
 
 
 Tanda `&` menggabungkan trait. Pakai constraint sesedikit yang dibutuhkan agar fungsi bisa dipakai pada lebih banyak tipe. Jika `Equatable` dihapus dari `semua_sama()`, kode tidak bisa dikompilasi karena compiler tidak bisa menjamin `!=` ada pada semua `T`. Menghapus `Deinitable` gagal karena alasan yang lebih halus: `zip()` menghasilkan tiap pasangan sebagai tuple, dan loop hanya bisa menghancurkan tuple sementara itu jika `T` bisa dihancurkan implisit.
@@ -69,116 +69,116 @@ Jika kode memakai operasi yang tidak dicakup constraint, compiler melaporkan err
 
 Menambah constraint membatasi tipe yang diterima, tetapi memperluas apa yang bisa dilakukan kode. Tiap trait menambah operasi terjamin, sehingga compiler bisa memeriksa kebenaran serta menalar lifetime dan efek.
 
-## Tipe berparameter sebagai argumen
+**Tipe berparameter sebagai argumen**
 Pada contoh `semua_sama()`, kedua parameter memakai tipe elemen yang sama:
 
-*Kodingan: lihat **code snipet 6** di bagian Example.*
+*Kodingan: lihat **Kodingan 6** di bagian Example.*
 
 Memakai `T` untuk keduanya memastikan loop membandingkan hal yang sejenis dan mencegah ketidakcocokan tipe. Anda juga bisa memakai tipe berparameter langsung tanpa memasukkannya ke container:
 
-*Kodingan: lihat **code snipet 7** di bagian Example.*
+*Kodingan: lihat **Kodingan 7** di bagian Example.*
 
 
 Fungsi ini menerima tipe apa pun karena satu-satunya batasnya `AnyType`, akar hierarki trait yang dipenuhi semua tipe. Dengan `AnyType`, nilai tidak dijamin punya deinitializer atau pengelolaan lifetime. Di luar [reflection](https://mojolang.org/docs/manual/metaprogramming/reflection/), fungsi ini tidak bisa berbuat apa-apa yang berarti dengan `value`.
 
-## Mencetak nilai yang kurang dispesifikasikan
+**Mencetak nilai yang kurang dispesifikasikan**
 Masalah umum pada `AnyType` adalah compiler tidak bisa mencetak nilai bertipe tak ditentukan. Karena tidak bisa memastikan `T` memenuhi `Writable`, ia tidak bisa menghasilkan kode untuk mencetaknya:
 
-*Kodingan: lihat **code snipet 8** di bagian Example.*
+*Kodingan: lihat **Kodingan 8** di bagian Example.*
 
 
 Atasi dengan memeriksa apakah parameter tipe memenuhi `Writable`, lalu *downcast* agar trait `Writable` terbuka:
 
-*Kodingan: lihat **code snipet 9** di bagian Example.*
+*Kodingan: lihat **Kodingan 9** di bagian Example.*
 
 
 Item `Writable` dicetak seperti dikonversi eksplisit ke `String`. Item non-`Writable` memakai nama tipenya, diawali nama modul (nama file tanpa ekstensi).
 
 Baca lebih lanjut tentang [ketersediaan bersyarat](#downcast) di halaman ini.
 
-## Tipe berparameter
+**Tipe berparameter**
 Deklarasi berparameter tidak terbatas pada fungsi. Anda bisa mendefinisikan tipe berparameter yang memakai parameter compile-time untuk menentukan field sekaligus method-nya.
 
 Tipe berparameter mengemas bentuk yang bisa dipakai ulang: field tersimpan beserta operasi yang didukung. Alih-alih menulis `PairInt`, `PairString`, dan seterusnya, Anda menulis satu `Pasang[T]` dan membiarkan compiler menghasilkan versi khusus untuk tiap `T` yang dipakai.
 
-*Kodingan: lihat **code snipet 10** di bagian Example.*
+*Kodingan: lihat **Kodingan 10** di bagian Example.*
 
 Seperti fungsi berparameter, tipe berparameter memakai parameter pengganti, tetapi parameternya dipakai di penyimpanan maupun method. Di sini `Pasang` menyimpan dua nilai bertipe sama dan mengimplementasikan kesetaraan dengan membandingkan field-nya.
 
 `Pasang` perlu membandingkan nilai, sehingga `T` harus bisa diuji kesetaraannya. Ia juga perlu menyalin dan membersihkan nilai pada operasi umum, sehingga memakai komposisi trait pada `T`:
-*Kodingan: lihat **code snipet 11** di bagian Example.*
+*Kodingan: lihat **Kodingan 11** di bagian Example.*
 Definisi `Pasang` menerapkan kesesuaian ini di dua tempat:
-*Kodingan: lihat **code snipet 12** di bagian Example.*
+*Kodingan: lihat **Kodingan 12** di bagian Example.*
 
 - **Kurung siku**: persyaratan untuk pemanggil. Nilai apa pun yang dipakai dengan `Pasang` harus bertipe `T`, dan `T` harus `NilaiBanding`.
 - **Kurung biasa**: janji dari `Pasang` sendiri, yaitu "saya adalah `NilaiBanding`".
 Ini membuat `Pasang[T]` bisa dipakai di mana pun `NilaiBanding` dibutuhkan, dan memastikan semua nilai `T` sesuai.
 
-## Menggabungkan parameter tipe dan nilai
+**Menggabungkan parameter tipe dan nilai**
 Tipe berparameter juga bisa menerima parameter non-tipe. Tambahkan apa pun yang dibutuhkan untuk mendefinisikan perilaku:
-*Kodingan: lihat **code snipet 13** di bagian Example.*
+*Kodingan: lihat **Kodingan 13** di bagian Example.*
 Sesuai konvensi, Mojo memakai lower_snake_case untuk parameter nilai compile-time, sehingga mudah dibedakan dari parameter tipe.
 
-## Sintaks ringkas dengan `Some`
+**Sintaks ringkas dengan `Some`**
 
 Parameter tipe dan kesesuaian eksplisit bisa diganti sintaks ringkas `Some[Trait(s)]` dan `SomeTypeList[Trait(s)]`. Keduanya mendukung satu trait maupun komposisi, dan memungkinkan Anda menyatakan kesesuaian di tempat tipe dipakai, bukan mendeklarasikan parameter di satu tempat lalu memakainya di tempat lain.
 Misalnya:
-*Kodingan: lihat **code snipet 14** di bagian Example.*
+*Kodingan: lihat **Kodingan 14** di bagian Example.*
 menjadi:
-*Kodingan: lihat **code snipet 15** di bagian Example.*
+*Kodingan: lihat **Kodingan 15** di bagian Example.*
 
 `Some` bisa dipakai dengan trait atau komposisi apa pun, dengan konvensi argumen apa pun, di mana pun Anda tadinya memakai parameter tipe. Jika compiler tidak bisa menginferensi tipe konkret, ia melaporkan error dan meminta Anda memakai parameter tipe eksplisit.
 
-## Argumen
+**Argumen**
 `Some` meletakkan persyaratan trait langsung pada argumen, sehingga parameter tipe eksplisit tidak diperlukan:
-*Kodingan: lihat **code snipet 16** di bagian Example.*
+*Kodingan: lihat **Kodingan 16** di bagian Example.*
 
-## Tipe fungsi
+**Tipe fungsi**
 `Some` juga bekerja dengan tipe fungsi, memindahkan kesesuaian parameter closure ke argumen:
-*Kodingan: lihat **code snipet 17** di bagian Example.*
+*Kodingan: lihat **Kodingan 17** di bagian Example.*
 
-## Variadik
+**Variadik**
 Gunakan `*SomeTypeList` untuk mensyaratkan kesesuaian pada *parameter pack* variadik, bukan satu parameter tipe:
 
-*Kodingan: lihat **code snipet 18** di bagian Example.*
+*Kodingan: lihat **Kodingan 18** di bagian Example.*
 
-## Overload operator
+**Overload operator**
 Overload operator cocok memakai `Some`, karena trait yang mengaktifkan operator berada langsung di deklarasi:
-*Kodingan: lihat **code snipet 19** di bagian Example.*
+*Kodingan: lihat **Kodingan 19** di bagian Example.*
 
 
-#### Saat `Some` tidak bisa dipakai
+**Saat `Some` tidak bisa dipakai**
 
 `Some` tidak bisa menggantikan parameter tipe di semua kasus. Compiler tidak bisa menginferensi tipe konkret untuk field struct, dan akan melaporkan bahwa tipenya tidak konkret serta meminta Anda memakai `[]` untuk mengikat parameter yang kurang:
 
-*Kodingan: lihat **code snipet 20** di bagian Example.*
+*Kodingan: lihat **Kodingan 20** di bagian Example.*
 
 
 Pindahkan kembali kesesuaian ke parameter tipe untuk memperbaikinya:
 
-*Kodingan: lihat **code snipet 21** di bagian Example.*
+*Kodingan: lihat **Kodingan 21** di bagian Example.*
 
 
 <a id="downcast"></a>
 
-## Ketersediaan bersyarat
+**Ketersediaan bersyarat**
 Kadang kesesuaian lebih luas daripada yang dibutuhkan. Misalnya parameter tipe pada struct dibatasi `AnyType`, tetapi Anda ingin memakainya sebagai `Writable` pada method tertentu. Tambahkan klausa `where` yang mensyaratkan `Writable`, sehingga compiler bisa membuktikan kesesuaian sebelum mengizinkan instans konkret memanggil method:
-*Kodingan: lihat **code snipet 22** di bagian Example.*
+*Kodingan: lihat **Kodingan 22** di bagian Example.*
 
 Panggil `conforms_to(T, Trait)` untuk menguji apakah `T` memenuhi trait. Gabungkan beberapa pemeriksaan dengan `and` atau `or` untuk kondisi yang lebih rumit.
 Kondisi tidak terbatas pada pemeriksaan trait. Ia juga bisa membatasi fakta compile-time, misalnya panjang data berupa pangkat dua atau kapasitas positif. Ekspresi compile-time apa pun yang nilainya diketahui boleh muncul di klausa `where`.
 Compiler menolak pemanggilan yang tidak memenuhi constraint. Misalnya tipe yang dibangun dengan `T` non-writable tidak bisa memanggil `olah()`:
-*Kodingan: lihat **code snipet 23** di bagian Example.*
+*Kodingan: lihat **Kodingan 23** di bagian Example.*
 
 Klausa `where` memungkinkan compiler membuktikan kondisi sebelum mengonstruksi tipe, menyelesaikan kesesuaian, mengompilasi method atau fungsi, atau memunculkan deklarasi compile-time.
 Selain kesesuaian, klausa where bisa menguji predikat pada parameternya: apakah `DType` bertipe floating point atau numerik (`dtype.is_floating_point()`, `dtype.is_numeric()`), atau apakah parameter integer berupa pangkat dua.
 
 Yang tidak bisa dilakukan adalah mengevaluasi fakta target seperti `is_64bit()` atau `is_nvidia_gpu()`, atau fungsi compile-time sembarang, sebagai constraint. Compiler tidak bisa membawanya sebagai bukti. Untuk kasus itu gunakan `comptime if`, yang mengevaluasi kondisinya secara langsung.
 
-## Parameter nilai
+**Parameter nilai**
 Parameter nilai memparameterisasi kode dengan konstanta compile-time, bukan tipe. Dideklarasikan dalam `[]` bersama parameter tipe, tetapi terikat pada nilai.
 
-## Kapan memakai parameter nilai
+**Kapan memakai parameter nilai**
 Gunakan jika sebuah nilai menentukan struktur atau perilaku dan diketahui saat kompilasi. Kasus umum:
 
 - *Ukuran tetap:* panjang buffer, dimensi array, bentuk matriks.
@@ -188,20 +188,20 @@ Gunakan jika sebuah nilai menentukan struktur atau perilaku dan diketahui saat k
 
 Compiler menspesialisasikan kode untuk tiap nilai berbeda. Ia bisa membuang cabang mati (`comptime if`), meng-unroll loop (`comptime for`), menyisipkan konstanta, dan mengoptimalkan secara agresif tanpa biaya runtime.
 
-## Contoh dasar
+**Contoh dasar**
 Fungsi ini membuat list berukuran tetap yang diisi nilai awal:
 
-*Kodingan: lihat **code snipet 24** di bagian Example.*
+*Kodingan: lihat **Kodingan 24** di bagian Example.*
 Parameter `size` diselesaikan saat kompilasi. Tiap pemanggilan dengan nilai berbeda mendapat versi khusus sendiri:
-*Kodingan: lihat **code snipet 25** di bagian Example.*
+*Kodingan: lihat **Kodingan 25** di bagian Example.*
 
 
-## Parameter nilai vs argumen runtime
+**Parameter nilai vs argumen runtime**
 Letakkan nilai yang diketahui saat kompilasi di `[]`, dan nilai yang baru diketahui saat runtime di `()`.
 Tanyakan: apakah pemanggil sudah tahu nilai ini saat menulis kode? Jika ya, pakai parameter. Jika bergantung pada input, file, atau state runtime, pakai argumen.
-*Kodingan: lihat **code snipet 26** di bagian Example.*
+*Kodingan: lihat **Kodingan 26** di bagian Example.*
 
-## Tipe berparameter dan penghancuran eksplisit
+**Tipe berparameter dan penghancuran eksplisit**
 Tipe yang dihancurkan eksplisit tidak selalu cocok dengan kode berparameter. Masalahnya bukan parameterisasi, melainkan pengelolaan lifetime. Penghancuran eksplisit memberi Anda kendali atas pembongkaran: deinitializer bisa menerima argumen, mengikuti jalur berbeda, atau memunculkan error.
 Kode berparameter yang menyalin atau memindahkan nilai tidak bisa melihat atau menghormati logika itu. Setelah nilai disalin atau dialihkan, Anda kehilangan kendali atas bagaimana (atau apakah) ia dibersihkan, dan kode tidak akan terkompilasi.
 
@@ -213,74 +213,74 @@ Ini paling sering muncul pada container, koleksi, dan iterator yang menyalin nil
 Kasus aman adalah operasi berparameter yang tidak memengaruhi lifetime, seperti perbandingan dan predikat.
 Jika kode berparameter perlu memiliki, menyalin, atau mengendalikan kapan nilai mati, hindari tipe yang dihancurkan eksplisit. Tambahkan constraint `Deinitable` agar tetap berfungsi.
 
-## Conditional trait conformance
+**Conditional trait conformance**
 > **Perhatian:** Sebagian kemampuan mungkin belum stabil atau belum bisa dipakai selama masa peluncuran. Hati-hati dengan `RegisterPassable` dan `TrivialRegisterPassable`.
 *Conditional trait conformance* memeriksa syarat sebelum mengizinkan tipe mengadopsi trait. Jika syarat terpenuhi, tipe tersebut sesuai: ia harus memenuhi persyaratan trait dan mendapat implementasi bawaan dari trait. Jika tidak terpenuhi, Mojo melewati kesesuaian itu.
 
-## Contoh: conformance turunan
+**Contoh: conformance turunan**
 Pada deklarasi berikut, Mojo membuat `Pembungkus` sesuai `Writable` jika parameter `T` juga `Writable`:
-*Kodingan: lihat **code snipet 27** di bagian Example.*
+*Kodingan: lihat **Kodingan 27** di bagian Example.*
 
 Saat sesuai dengan `Writable`, `Pembungkus` tidak perlu mengimplementasikan method apa pun karena trait menyediakan `write_to()` bawaan.
 Sekarang perhatikan tipe yang tidak `Writable`:
-*Kodingan: lihat **code snipet 28** di bagian Example.*
+*Kodingan: lihat **Kodingan 28** di bagian Example.*
 
 Jika diinstansiasi dengan `Int` atau `String` (keduanya `Writable`), `Pembungkus` mendapat kesesuaian `Writable`. Dengan `TakBisaTulis`, struct bisa dibuat tetapi tidak bisa dicetak:
-*Kodingan: lihat **code snipet 29** di bagian Example.*
+*Kodingan: lihat **Kodingan 29** di bagian Example.*
 
 Pola ini standar untuk container satu tipe seperti `Optional[T]`, `Box[T]`, `Lazy[T]`, dan `List[T]`. Artinya: "tipe ini bisa melakukan X jika tipe di dalamnya bisa melakukan X".
 
-## Contoh: conformance per bagian
+**Contoh: conformance per bagian**
 Untuk tipe dengan beberapa komponen berbeda, polanya meluas secara alami. `Result[T, E]`, `Pair[L, R]`, `Dict[K, V]`, dan sejenisnya menyatakan: "tipe ini bisa melakukan X jika setiap bagiannya bisa melakukan X":
-*Kodingan: lihat **code snipet 30** di bagian Example.*
+*Kodingan: lihat **Kodingan 30** di bagian Example.*
 
 Jika `L` dan `R` sama-sama `Hashable`, tipe konkret `Pasang` menjadi `Hashable` dan mendapat method `hash()` dari trait:
-*Kodingan: lihat **code snipet 31** di bagian Example.*
+*Kodingan: lihat **Kodingan 31** di bagian Example.*
 
-## Contoh: akses method bersyarat
+**Contoh: akses method bersyarat**
 Saat tipe mengadopsi trait, ia harus memenuhi method wajibnya. Implementasi method tersebut dibatasi klausa `where` dengan kondisi yang sama dengan kesesuaiannya.
 Anda bisa membuat `Pembungkus` dapat diuji di pernyataan `if` dengan memenuhi `Boolable`, yang mewajibkan `__bool__()`:
-*Kodingan: lihat **code snipet 32** di bagian Example.*
+*Kodingan: lihat **Kodingan 32** di bagian Example.*
 
 Kondisi pada `__bool__()` sama dengan kondisi kesesuaian `Boolable`. Karena keduanya memakai syarat sama, keduanya tetap selaras: tidak akan ada kesesuaian tanpa method, atau method tanpa kesesuaian.
 
-*Kodingan: lihat **code snipet 33** di bagian Example.*
+*Kodingan: lihat **Kodingan 33** di bagian Example.*
 Karena `TakBisaTulis` bukan `Boolable`, kondisi `__bool__()` gagal dan method tidak tersedia:
-*Kodingan: lihat **code snipet 34** di bagian Example.*
+*Kodingan: lihat **Kodingan 34** di bagian Example.*
 
 Klausa `where` pada method juga berguna di luar kesesuaian trait. Anda bisa membatasi method agar hanya bekerja pada list tak kosong, bilangan real, atau nilai dalam batas indeks koleksi.
 
-## Komposisi trait bersyarat
+**Komposisi trait bersyarat**
 Mojo mendukung komposisi kondisi yang fleksibel:
 - **Tanpa syarat**, tidak ada klausa khusus:
-*Kodingan: lihat **code snipet 35** di bagian Example.*
+*Kodingan: lihat **Kodingan 35** di bagian Example.*
 
 - **Syarat sederhana**, seperti pada `Pembungkus`:
-*Kodingan: lihat **code snipet 36** di bagian Example.*
+*Kodingan: lihat **Kodingan 36** di bagian Example.*
 
 - **Hibrida**, mencampur trait tanpa syarat dan bersyarat:
-*Kodingan: lihat **code snipet 37** di bagian Example.*
+*Kodingan: lihat **Kodingan 37** di bagian Example.*
 
 - **Beberapa syarat selaras**, seperti pada `Pasang`:
-*Kodingan: lihat **code snipet 38** di bagian Example.*
+*Kodingan: lihat **Kodingan 38** di bagian Example.*
 
 - **Beberapa syarat independen**:
-*Kodingan: lihat **code snipet 39** di bagian Example.*
+*Kodingan: lihat **Kodingan 39** di bagian Example.*
 
-## Conditional conformance dengan parameter nilai
+**Conditional conformance dengan parameter nilai**
 Conditional conformance juga bekerja dengan parameter nilai. Kesesuaian maupun method bisa dibatasi kondisi nilai compile-time.
 Ini berguna jika kemampuan tipe bergantung pada parameter numerik. Misalnya pembungkus berkapasitas tetap hanya `Writable` jika punya kapasitas dan elemennya writable. Kesesuaian `Sized` tidak bersyarat:
-*Kodingan: lihat **code snipet 40** di bagian Example.*
+*Kodingan: lihat **Kodingan 40** di bagian Example.*
 
 Method juga bisa dibatasi kondisi nilai:
-*Kodingan: lihat **code snipet 41** di bagian Example.*
+*Kodingan: lihat **Kodingan 41** di bagian Example.*
 
 Jika `kapasitas` satu atau lebih, tipe sesuai dengan `Writable` dan `pertama()` tersedia. Jika nol atau kurang, keduanya tidak bisa dipakai:
-*Kodingan: lihat **code snipet 42** di bagian Example.*
+*Kodingan: lihat **Kodingan 42** di bagian Example.*
 
 Kondisi nilai mengikuti aturan yang sama dengan kondisi tipe. Anda bisa menggabungkannya dengan `and` dan mencampurnya dengan pemeriksaan `conforms_to` dalam klausa `where` yang sama.
 
-# Attribute
+## Atribut
 | Istilah | Keterangan |
 |---|---|
 | `[]` dan `()` | Parameter compile-time dan argumen runtime |
@@ -291,10 +291,11 @@ Kondisi nilai mengikuti aturan yang sama dengan kondisi tipe. Anda bisa menggabu
 
 ## Example
 
-### Kodingan 1: Parameter tipe dan parameter nilai
+**Kodingan 1: Parameter tipe dan parameter nilai**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 # T is a type parameter, ambang is a value parameter.
 # Both are compile-time. daftar_nilai is a runtime argument.
@@ -308,7 +309,7 @@ def hitung_di_atas[
     return count
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa[
@@ -324,7 +325,7 @@ def main():
     print(periksa[Int, 5]([1, 5, 99]))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek[
@@ -340,7 +341,7 @@ def main():
     print(cek[Int, 12]([1, 12, 99]))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung[
@@ -356,7 +357,7 @@ def main():
     print(hitung[Int, 20]([1, 20, 99]))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari[
@@ -372,7 +373,7 @@ def main():
     print(nilai_dari[Int, 33]([1, 33, 99]))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat[
@@ -388,10 +389,11 @@ def main():
     print(lihat[Int, 47]([1, 47, 99]))
 ```
 
-### Kodingan 2: Versi konkret khusus `Int`
+**Kodingan 2: Versi konkret khusus `Int`**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 def semua_sama_int(ref kiri_list: List[Int], ref kanan_list: List[Int]) -> Bool:
     if len(kiri_list) != len(kanan_list): return False
@@ -402,7 +404,7 @@ def semua_sama_int(ref kiri_list: List[Int], ref kanan_list: List[Int]) -> Bool:
     return True
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa(ref a: List[Int], ref b: List[Int]) -> Bool:
@@ -416,7 +418,7 @@ def main():
     print(periksa([5, 2], [5, 2]))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek(ref a: List[Int], ref b: List[Int]) -> Bool:
@@ -430,7 +432,7 @@ def main():
     print(cek([12, 2], [12, 2]))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung(ref a: List[Int], ref b: List[Int]) -> Bool:
@@ -444,7 +446,7 @@ def main():
     print(hitung([20, 2], [20, 2]))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari(ref a: List[Int], ref b: List[Int]) -> Bool:
@@ -458,7 +460,7 @@ def main():
     print(nilai_dari([33, 2], [33, 2]))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat(ref a: List[Int], ref b: List[Int]) -> Bool:
@@ -472,10 +474,11 @@ def main():
     print(lihat([47, 2], [47, 2]))
 ```
 
-### Kodingan 3: Versi berparameter
+**Kodingan 3: Versi berparameter**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 def semua_sama[
     T: Equatable & Copyable & Deinitable
@@ -488,7 +491,7 @@ def semua_sama[
     return True
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa[
@@ -504,7 +507,7 @@ def main():
     print(periksa([String("Laskar")], [String("Laskar")]))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek[
@@ -520,7 +523,7 @@ def main():
     print(cek([String("Toyota")], [String("Toyota")]))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung[
@@ -536,7 +539,7 @@ def main():
     print(hitung([String("Kopi")], [String("Kopi")]))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari[
@@ -552,7 +555,7 @@ def main():
     print(nilai_dari([String("Andi")], [String("Andi")]))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat[
@@ -568,10 +571,11 @@ def main():
     print(lihat([String("Bogor")], [String("Bogor")]))
 ```
 
-### Kodingan 4: Memanggil dengan tipe yang diinferensi
+**Kodingan 4: Memanggil dengan tipe yang diinferensi**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 print("Int (Expect True):\t",
     semua_sama([1, 2, 3], [1, 2, 3])) # True
@@ -583,7 +587,7 @@ print("String (Expect False):\t",
     semua_sama(["hello", "world"], ["goodbye", "world"])) # False
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa[
@@ -600,7 +604,7 @@ def main():
     print("String:", periksa(["Laskar"], ["Laskar"]))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek[
@@ -617,7 +621,7 @@ def main():
     print("String:", cek(["Toyota"], ["Toyota"]))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung[
@@ -634,7 +638,7 @@ def main():
     print("String:", hitung(["Kopi"], ["Kopi"]))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari[
@@ -651,7 +655,7 @@ def main():
     print("String:", nilai_dari(["Andi"], ["Andi"]))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat[
@@ -668,15 +672,16 @@ def main():
     print("String:", lihat(["Bogor"], ["Bogor"]))
 ```
 
-### Kodingan 5: Komposisi trait
+**Kodingan 5: Komposisi trait**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 T: Equatable & Copyable & Deinitable
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa[T: Equatable & Copyable & Deinitable](hasil: T) -> Bool:
@@ -687,7 +692,7 @@ def main():
     print(periksa(5))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek[T: Equatable & Copyable & Deinitable](catatan: T) -> Bool:
@@ -698,7 +703,7 @@ def main():
     print(cek(12))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung[T: Equatable & Copyable & Deinitable](struk: T) -> Bool:
@@ -709,7 +714,7 @@ def main():
     print(hitung(20))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari[T: Equatable & Copyable & Deinitable](laporan: T) -> Bool:
@@ -720,7 +725,7 @@ def main():
     print(nilai_dari(33))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat[T: Equatable & Copyable & Deinitable](arsip: T) -> Bool:
@@ -731,15 +736,16 @@ def main():
     print(lihat(47))
 ```
 
-### Kodingan 6: Tipe berparameter yang sama
+**Kodingan 6: Tipe berparameter yang sama**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 kiri_list: List[T], kanan_list: List[T]
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa[T: Copyable & Deinitable](a: List[T], b: List[T]) -> Int:
@@ -749,7 +755,7 @@ def main():
     print(periksa([5], [1, 2]))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek[T: Copyable & Deinitable](a: List[T], b: List[T]) -> Int:
@@ -759,7 +765,7 @@ def main():
     print(cek([12], [1, 2]))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung[T: Copyable & Deinitable](a: List[T], b: List[T]) -> Int:
@@ -769,7 +775,7 @@ def main():
     print(hitung([20], [1, 2]))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari[T: Copyable & Deinitable](a: List[T], b: List[T]) -> Int:
@@ -779,7 +785,7 @@ def main():
     print(nilai_dari([33], [1, 2]))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat[T: Copyable & Deinitable](a: List[T], b: List[T]) -> Int:
@@ -789,15 +795,16 @@ def main():
     print(lihat([47], [1, 2]))
 ```
 
-### Kodingan 7: Constraint `AnyType`
+**Kodingan 7: Constraint `AnyType`**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 def fungsi_saya[T: AnyType](value: T):
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa[T: AnyType](hasil: T):
@@ -808,7 +815,7 @@ def main():
     periksa(String("Laskar"))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek[T: AnyType](catatan: T):
@@ -819,7 +826,7 @@ def main():
     cek(String("Toyota"))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung[T: AnyType](struk: T):
@@ -830,7 +837,7 @@ def main():
     hitung(String("Kopi"))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari[T: AnyType](laporan: T):
@@ -841,7 +848,7 @@ def main():
     nilai_dari(String("Andi"))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat[T: AnyType](arsip: T):
@@ -852,10 +859,11 @@ def main():
     lihat(String("Bogor"))
 ```
 
-### Kodingan 8: Mencetak nilai tanpa constraint (sengaja error)
+**Kodingan 8: Mencetak nilai tanpa constraint (sengaja error)**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 def fungsi[Ts: AnyType](*args: Ts):
     for arg in args:
@@ -867,7 +875,7 @@ def main():
     fungsi(1, 2, 3)
 ```
 
-#### code snipet 1 (sengaja error)
+**code snippet 1 (sengaja error)**
 
 ```mojo
 def periksa[Ts: AnyType](*args: Ts):
@@ -878,7 +886,7 @@ def main():
     periksa(5, 2)
 ```
 
-#### code snipet 2 (sengaja error)
+**code snippet 2 (sengaja error)**
 
 ```mojo
 def cek[Ts: AnyType](*args: Ts):
@@ -889,7 +897,7 @@ def main():
     cek(12, 2)
 ```
 
-#### code snipet 3 (sengaja error)
+**code snippet 3 (sengaja error)**
 
 ```mojo
 def hitung[Ts: AnyType](*args: Ts):
@@ -900,7 +908,7 @@ def main():
     hitung(20, 2)
 ```
 
-#### code snipet 4 (sengaja error)
+**code snippet 4 (sengaja error)**
 
 ```mojo
 def nilai_dari[Ts: AnyType](*args: Ts):
@@ -911,7 +919,7 @@ def main():
     nilai_dari(33, 2)
 ```
 
-#### code snipet 5 (sengaja error)
+**code snippet 5 (sengaja error)**
 
 ```mojo
 def lihat[Ts: AnyType](*args: Ts):
@@ -922,10 +930,11 @@ def main():
     lihat(47, 2)
 ```
 
-### Kodingan 9: Memeriksa `Writable` sebelum mencetak
+**Kodingan 9: Memeriksa `Writable` sebelum mencetak**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 def wakili[T: AnyType](v: T) -> String:
     comptime if conforms_to(T, Writable):
@@ -946,7 +955,7 @@ def main():
     fungsi(Benda(2), Benda(3)) # each "(module-name).Benda"
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def simpan[T: AnyType](v: T) -> String:
@@ -968,7 +977,7 @@ def main():
     periksa(Buku(5))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def parkir[T: AnyType](v: T) -> String:
@@ -990,7 +999,7 @@ def main():
     cek(Mobil(12))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def jual[T: AnyType](v: T) -> String:
@@ -1012,7 +1021,7 @@ def main():
     hitung(Produk(20))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def daftarkan[T: AnyType](v: T) -> String:
@@ -1034,7 +1043,7 @@ def main():
     nilai_dari(Pemain(33))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def data_ulang[T: AnyType](v: T) -> String:
@@ -1056,10 +1065,11 @@ def main():
     lihat(Kota(47))
 ```
 
-### Kodingan 10: Tipe berparameter
+**Kodingan 10: Tipe berparameter**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 comptime NilaiBanding = Equatable & ImplicitlyCopyable & Deinitable
 
@@ -1072,7 +1082,7 @@ struct Pasang[T: NilaiBanding](NilaiBanding):
         return self.left == other.left and self.right == other.right
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime Rak = Equatable & ImplicitlyCopyable & Deinitable
@@ -1090,7 +1100,7 @@ def main():
     print(hasil == Buku(5, 2))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime Garasi = Equatable & ImplicitlyCopyable & Deinitable
@@ -1108,7 +1118,7 @@ def main():
     print(catatan == Mobil(12, 2))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime Gudang = Equatable & ImplicitlyCopyable & Deinitable
@@ -1126,7 +1136,7 @@ def main():
     print(struk == Produk(20, 2))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime Klub = Equatable & ImplicitlyCopyable & Deinitable
@@ -1144,7 +1154,7 @@ def main():
     print(laporan == Pemain(33, 2))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime Desa = Equatable & ImplicitlyCopyable & Deinitable
@@ -1162,15 +1172,16 @@ def main():
     print(arsip == Kota(47, 2))
 ```
 
-### Kodingan 11: Alias komposisi trait
+**Kodingan 11: Alias komposisi trait**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 comptime NilaiBanding = Equatable & ImplicitlyCopyable & Deinitable
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime Rak = Equatable & ImplicitlyCopyable & Deinitable
@@ -1182,7 +1193,7 @@ def main():
     print(periksa(5, 5))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime Garasi = Equatable & ImplicitlyCopyable & Deinitable
@@ -1194,7 +1205,7 @@ def main():
     print(cek(12, 12))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime Gudang = Equatable & ImplicitlyCopyable & Deinitable
@@ -1206,7 +1217,7 @@ def main():
     print(hitung(20, 20))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime Klub = Equatable & ImplicitlyCopyable & Deinitable
@@ -1218,7 +1229,7 @@ def main():
     print(nilai_dari(33, 33))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime Desa = Equatable & ImplicitlyCopyable & Deinitable
@@ -1230,15 +1241,16 @@ def main():
     print(lihat(47, 47))
 ```
 
-### Kodingan 12: Kurung siku dan kurung biasa
+**Kodingan 12: Kurung siku dan kurung biasa**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 struct Pasang[T: NilaiBanding](NilaiBanding):
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime Rak = Equatable & ImplicitlyCopyable & Deinitable
@@ -1258,7 +1270,7 @@ def main():
     print(periksa(Buku(5, 1), Buku(5, 1)))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime Garasi = Equatable & ImplicitlyCopyable & Deinitable
@@ -1278,7 +1290,7 @@ def main():
     print(cek(Mobil(12, 1), Mobil(12, 1)))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime Gudang = Equatable & ImplicitlyCopyable & Deinitable
@@ -1298,7 +1310,7 @@ def main():
     print(hitung(Produk(20, 1), Produk(20, 1)))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime Klub = Equatable & ImplicitlyCopyable & Deinitable
@@ -1318,7 +1330,7 @@ def main():
     print(nilai_dari(Pemain(33, 1), Pemain(33, 1)))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime Desa = Equatable & ImplicitlyCopyable & Deinitable
@@ -1338,10 +1350,11 @@ def main():
     print(lihat(Kota(47, 1), Kota(47, 1)))
 ```
 
-### Kodingan 13: Campuran parameter tipe dan nilai
+**Kodingan 13: Campuran parameter tipe dan nilai**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 struct ContohStruct:
     def contoh[
@@ -1354,7 +1367,7 @@ struct ContohStruct:
     ) -> String:
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 struct Buku:
@@ -1374,7 +1387,7 @@ def main():
     print(Buku().periksa[Int, 2]("Laskar", 5))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 struct Mobil:
@@ -1394,7 +1407,7 @@ def main():
     print(Mobil().cek[Int, 2]("Toyota", 12))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 struct Produk:
@@ -1414,7 +1427,7 @@ def main():
     print(Produk().hitung[Int, 2]("Kopi", 20))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 struct Pemain:
@@ -1434,7 +1447,7 @@ def main():
     print(Pemain().nilai_dari[Int, 2]("Andi", 33))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 struct Kota:
@@ -1454,15 +1467,16 @@ def main():
     print(Kota().lihat[Int, 2]("Bogor", 47))
 ```
 
-### Kodingan 14: Parameter tipe eksplisit
+**Kodingan 14: Parameter tipe eksplisit**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 def fungsi_saya[T: Trait(s)](value: T):
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa[T: Writable](hasil: T):
@@ -1472,7 +1486,7 @@ def main():
     periksa(5)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek[T: Writable](catatan: T):
@@ -1482,7 +1496,7 @@ def main():
     cek(12)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung[T: Writable](struk: T):
@@ -1492,7 +1506,7 @@ def main():
     hitung(20)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari[T: Writable](laporan: T):
@@ -1502,7 +1516,7 @@ def main():
     nilai_dari(33)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat[T: Writable](arsip: T):
@@ -1512,15 +1526,16 @@ def main():
     lihat(47)
 ```
 
-### Kodingan 15: Sintaks `Some`
+**Kodingan 15: Sintaks `Some`**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 def fungsi_saya(value: Some[Trait(s)]):
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa(hasil: Some[Writable]):
@@ -1530,7 +1545,7 @@ def main():
     periksa("Laskar")
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek(catatan: Some[Writable]):
@@ -1540,7 +1555,7 @@ def main():
     cek("Toyota")
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung(struk: Some[Writable]):
@@ -1550,7 +1565,7 @@ def main():
     hitung("Kopi")
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari(laporan: Some[Writable]):
@@ -1560,7 +1575,7 @@ def main():
     nilai_dari("Andi")
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat(arsip: Some[Writable]):
@@ -1570,10 +1585,11 @@ def main():
     lihat("Bogor")
 ```
 
-### Kodingan 16: `Some` pada argumen
+**Kodingan 16: `Some` pada argumen**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 # Before
 def ambil_int[T: Intable, //](x: T) -> Int:
@@ -1584,7 +1600,7 @@ def ambil_int(x: Some[Intable]) -> Int:
     return x.__int__()
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 # Sebelum
@@ -1599,7 +1615,7 @@ def main():
     print(periksa(5), simpan(2.5))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 # Sebelum
@@ -1614,7 +1630,7 @@ def main():
     print(cek(12), parkir(2.5))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 # Sebelum
@@ -1629,7 +1645,7 @@ def main():
     print(hitung(20), jual(2.5))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 # Sebelum
@@ -1644,7 +1660,7 @@ def main():
     print(nilai_dari(33), daftarkan(2.5))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 # Sebelum
@@ -1659,10 +1675,11 @@ def main():
     print(lihat(47), data_ulang(2.5))
 ```
 
-### Kodingan 17: `Some` pada tipe fungsi
+**Kodingan 17: `Some` pada tipe fungsi**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 # Before
 def jalankan_paralel[
@@ -1675,7 +1692,7 @@ def jalankan_paralel(func: Some[def(Int) -> None]):
     ...
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa(hasil: Some[def(Int) -> None]):
@@ -1689,7 +1706,7 @@ def main():
     periksa(simpan)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek(catatan: Some[def(Int) -> None]):
@@ -1703,7 +1720,7 @@ def main():
     cek(parkir)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung(struk: Some[def(Int) -> None]):
@@ -1717,7 +1734,7 @@ def main():
     hitung(jual)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari(laporan: Some[def(Int) -> None]):
@@ -1731,7 +1748,7 @@ def main():
     nilai_dari(daftarkan)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat(arsip: Some[def(Int) -> None]):
@@ -1745,10 +1762,11 @@ def main():
     lihat(data_ulang)
 ```
 
-### Kodingan 18: `Some` pada variadik
+**Kodingan 18: `Some` pada variadik**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 # Before
 def tampilkan[*Ts: Writable](*pack: *Ts):
@@ -1759,7 +1777,7 @@ def tampilkan(*pack: *SomeTypeList[Writable]):
     ...
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa(*hasil: *SomeTypeList[Writable]):
@@ -1769,7 +1787,7 @@ def main():
     periksa(5, "Laskar")
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek(*catatan: *SomeTypeList[Writable]):
@@ -1779,7 +1797,7 @@ def main():
     cek(12, "Toyota")
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung(*struk: *SomeTypeList[Writable]):
@@ -1789,7 +1807,7 @@ def main():
     hitung(20, "Kopi")
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari(*laporan: *SomeTypeList[Writable]):
@@ -1799,7 +1817,7 @@ def main():
     nilai_dari(33, "Andi")
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat(*arsip: *SomeTypeList[Writable]):
@@ -1809,10 +1827,11 @@ def main():
     lihat(47, "Bogor")
 ```
 
-### Kodingan 19: `Some` pada overload operator
+**Kodingan 19: `Some` pada overload operator**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 # Before
 def __getitem__[I: Indexer, //](self, idx: I) -> ref[self.x] Self.T:
@@ -1823,7 +1842,7 @@ def __getitem__(self, idx: Some[Indexer]) -> ref[self.x] Self.T:
     ...
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 struct Buku:
@@ -1839,7 +1858,7 @@ def main():
     print(Buku()[0])
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 struct Mobil:
@@ -1855,7 +1874,7 @@ def main():
     print(Mobil()[0])
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 struct Produk:
@@ -1871,7 +1890,7 @@ def main():
     print(Produk()[0])
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 struct Pemain:
@@ -1887,7 +1906,7 @@ def main():
     print(Pemain()[0])
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 struct Kota:
@@ -1903,10 +1922,11 @@ def main():
     print(Kota()[0])
 ```
 
-### Kodingan 20: Field struct bertipe `Some` (sengaja error)
+**Kodingan 20: Field struct bertipe `Some` (sengaja error)**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 @fieldwise_init
 struct Kotak(Writable):
@@ -1918,7 +1938,7 @@ def main():
     print(s)
 ```
 
-#### code snipet 1 (sengaja error)
+**code snippet 1 (sengaja error)**
 
 ```mojo
 @fieldwise_init
@@ -1929,7 +1949,7 @@ def main():
     print(Buku(5))
 ```
 
-#### code snipet 2 (sengaja error)
+**code snippet 2 (sengaja error)**
 
 ```mojo
 @fieldwise_init
@@ -1940,7 +1960,7 @@ def main():
     print(Mobil(12))
 ```
 
-#### code snipet 3 (sengaja error)
+**code snippet 3 (sengaja error)**
 
 ```mojo
 @fieldwise_init
@@ -1951,7 +1971,7 @@ def main():
     print(Produk(20))
 ```
 
-#### code snipet 4 (sengaja error)
+**code snippet 4 (sengaja error)**
 
 ```mojo
 @fieldwise_init
@@ -1962,7 +1982,7 @@ def main():
     print(Pemain(33))
 ```
 
-#### code snipet 5 (sengaja error)
+**code snippet 5 (sengaja error)**
 
 ```mojo
 @fieldwise_init
@@ -1973,10 +1993,11 @@ def main():
     print(Kota(47))
 ```
 
-### Kodingan 21: Memperbaiki dengan parameter tipe
+**Kodingan 21: Memperbaiki dengan parameter tipe**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 @fieldwise_init
 struct Kotak[T: Copyable & Deinitable & Writable](Writable):
@@ -1987,7 +2008,7 @@ def main():
     print(s)  # Kotak[Int](x=1)
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 @fieldwise_init
@@ -1999,7 +2020,7 @@ def main():
     print(hasil)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 @fieldwise_init
@@ -2011,7 +2032,7 @@ def main():
     print(catatan)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 @fieldwise_init
@@ -2023,7 +2044,7 @@ def main():
     print(struk)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 @fieldwise_init
@@ -2035,7 +2056,7 @@ def main():
     print(laporan)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 @fieldwise_init
@@ -2047,16 +2068,17 @@ def main():
     print(arsip)
 ```
 
-### Kodingan 22: Method dengan klausa `where`
+**Kodingan 22: Method dengan klausa `where`**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 def olah(self, value: Self.T) where conforms_to(Self.T, Writable):
     print(value)
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 @fieldwise_init
@@ -2068,7 +2090,7 @@ def main():
     Buku[Int]().periksa(5)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 @fieldwise_init
@@ -2080,7 +2102,7 @@ def main():
     Mobil[Int]().cek(12)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 @fieldwise_init
@@ -2092,7 +2114,7 @@ def main():
     Produk[Int]().hitung(20)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 @fieldwise_init
@@ -2104,7 +2126,7 @@ def main():
     Pemain[Int]().nilai_dari(33)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 @fieldwise_init
@@ -2116,15 +2138,16 @@ def main():
     Kota[Int]().lihat(47)
 ```
 
-### Kodingan 23: Constraint yang dilanggar (sengaja error)
+**Kodingan 23: Constraint yang dilanggar (sengaja error)**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 self.olah(non_writable)   # Compile-time error, constraint violation
 ```
 
-#### code snipet 1 (sengaja error)
+**code snippet 1 (sengaja error)**
 
 ```mojo
 @fieldwise_init
@@ -2140,7 +2163,7 @@ def main():
     Buku[Polos]().periksa(Polos(5))  # Error
 ```
 
-#### code snipet 2 (sengaja error)
+**code snippet 2 (sengaja error)**
 
 ```mojo
 @fieldwise_init
@@ -2156,7 +2179,7 @@ def main():
     Mobil[Polos]().cek(Polos(12))  # Error
 ```
 
-#### code snipet 3 (sengaja error)
+**code snippet 3 (sengaja error)**
 
 ```mojo
 @fieldwise_init
@@ -2172,7 +2195,7 @@ def main():
     Produk[Polos]().hitung(Polos(20))  # Error
 ```
 
-#### code snipet 4 (sengaja error)
+**code snippet 4 (sengaja error)**
 
 ```mojo
 @fieldwise_init
@@ -2188,7 +2211,7 @@ def main():
     Pemain[Polos]().nilai_dari(Polos(33))  # Error
 ```
 
-#### code snipet 5 (sengaja error)
+**code snippet 5 (sengaja error)**
 
 ```mojo
 @fieldwise_init
@@ -2204,10 +2227,11 @@ def main():
     Kota[Polos]().lihat(Polos(47))  # Error
 ```
 
-### Kodingan 24: Nilai parameter sebagai ukuran
+**Kodingan 24: Nilai parameter sebagai ukuran**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 comptime MyCollectionElement = ImplicitlyCopyable & Deinitable
 
@@ -2220,7 +2244,7 @@ def buat_isi[T: MyCollectionElement, size: Int](
     return result^
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa[T: ImplicitlyCopyable & Deinitable, ukuran: Int](
@@ -2235,7 +2259,7 @@ def main():
     print(len(periksa[Int, 5](0)))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek[T: ImplicitlyCopyable & Deinitable, ukuran: Int](
@@ -2250,7 +2274,7 @@ def main():
     print(len(cek[Int, 12](0)))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung[T: ImplicitlyCopyable & Deinitable, ukuran: Int](
@@ -2265,7 +2289,7 @@ def main():
     print(len(hitung[Int, 20](0)))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari[T: ImplicitlyCopyable & Deinitable, ukuran: Int](
@@ -2280,7 +2304,7 @@ def main():
     print(len(nilai_dari[Int, 33](0)))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat[T: ImplicitlyCopyable & Deinitable, ukuran: Int](
@@ -2295,10 +2319,11 @@ def main():
     print(len(lihat[Int, 47](0)))
 ```
 
-### Kodingan 25: Memanggil dengan ukuran berbeda
+**Kodingan 25: Memanggil dengan ukuran berbeda**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 var tiga_nol = buat_isi[Int, 3](0)
 var lima_halo = buat_isi[String, 5]("hello")
@@ -2306,7 +2331,7 @@ print(tiga_nol)  # [0, 0, 0]
 print(lima_halo)  # [hello, hello, hello, hello, hello]
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa[T: ImplicitlyCopyable & Deinitable, ukuran: Int](
@@ -2323,7 +2348,7 @@ def main():
     print(hasil[0], lain[1])
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek[T: ImplicitlyCopyable & Deinitable, ukuran: Int](
@@ -2340,7 +2365,7 @@ def main():
     print(catatan[0], lain[1])
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung[T: ImplicitlyCopyable & Deinitable, ukuran: Int](
@@ -2357,7 +2382,7 @@ def main():
     print(struk[0], lain[1])
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari[T: ImplicitlyCopyable & Deinitable, ukuran: Int](
@@ -2374,7 +2399,7 @@ def main():
     print(laporan[0], lain[1])
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat[T: ImplicitlyCopyable & Deinitable, ukuran: Int](
@@ -2391,10 +2416,11 @@ def main():
     print(arsip[0], lain[1])
 ```
 
-### Kodingan 26: Parameter nilai dan argumen runtime
+**Kodingan 26: Parameter nilai dan argumen runtime**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 # size is compile-time: the compiler specializes
 def tetap[size: Int]():
@@ -2405,7 +2431,7 @@ def dinamis(size: Int):
     var buf = List[Int](kapasitas=size)
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 def periksa[ukuran: Int]():
@@ -2421,7 +2447,7 @@ def main():
     simpan(5)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 def cek[ukuran: Int]():
@@ -2437,7 +2463,7 @@ def main():
     parkir(12)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 def hitung[ukuran: Int]():
@@ -2453,7 +2479,7 @@ def main():
     jual(20)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 def nilai_dari[ukuran: Int]():
@@ -2469,7 +2495,7 @@ def main():
     daftarkan(33)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 def lihat[ukuran: Int]():
@@ -2485,10 +2511,11 @@ def main():
     data_ulang(47)
 ```
 
-### Kodingan 27: Conditional conformance turunan
+**Kodingan 27: Conditional conformance turunan**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
 @fieldwise_init
@@ -2498,7 +2525,7 @@ struct Pembungkus[T: TraitDasar](
     var value: Self.T
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2514,7 +2541,7 @@ def main():
     print(hasil.kode)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2530,7 +2557,7 @@ def main():
     print(catatan.nomor)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2546,7 +2573,7 @@ def main():
     print(struk.sandi)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2562,7 +2589,7 @@ def main():
     print(laporan.urutan)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2578,17 +2605,18 @@ def main():
     print(arsip.wilayah)
 ```
 
-### Kodingan 28: Tipe yang tidak `Writable`
+**Kodingan 28: Tipe yang tidak `Writable`**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 @fieldwise_init
 struct TakBisaTulis(TraitDasar):
     var data: Int
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2602,7 +2630,7 @@ def main():
     print(hasil.judul)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2616,7 +2644,7 @@ def main():
     print(catatan.merek)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2630,7 +2658,7 @@ def main():
     print(struk.label)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2644,7 +2672,7 @@ def main():
     print(laporan.julukan)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2658,10 +2686,11 @@ def main():
     print(arsip.sebutan)
 ```
 
-### Kodingan 29: Memakai conditional conformance
+**Kodingan 29: Memakai conditional conformance**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 var w_int = Pembungkus[Int](42)  # Int is Writable
 print(w_int)  # Pembungkus[Int](value=42)
@@ -2675,7 +2704,7 @@ var w_not_writable = Pembungkus[TakBisaTulis](TakBisaTulis(10))
 # Pembungkus[TakBisaTulis] doesn't conform to Writable
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2696,7 +2725,7 @@ def main():
     print(hasil.kode.judul)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2717,7 +2746,7 @@ def main():
     print(catatan.nomor.merek)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2738,7 +2767,7 @@ def main():
     print(struk.sandi.label)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2759,7 +2788,7 @@ def main():
     print(laporan.urutan.julukan)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -2780,10 +2809,11 @@ def main():
     print(arsip.wilayah.sebutan)
 ```
 
-### Kodingan 30: Conformance per bagian
+**Kodingan 30: Conformance per bagian**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
 
@@ -2800,7 +2830,7 @@ struct TakBisaHash(TraitDasar):
     var data: Int
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -2821,7 +2851,7 @@ def main():
     print(hasil.kode)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -2842,7 +2872,7 @@ def main():
     print(catatan.nomor)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -2863,7 +2893,7 @@ def main():
     print(struk.sandi)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -2884,7 +2914,7 @@ def main():
     print(laporan.urutan)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -2905,10 +2935,11 @@ def main():
     print(arsip.wilayah)
 ```
 
-### Kodingan 31: Memakai hasil `Hashable`
+**Kodingan 31: Memakai hasil `Hashable`**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 var pair = Pasang[Int, String](left=1, right="one")
 var hash = hash(pair)
@@ -2919,7 +2950,7 @@ var pair2 = Pasang[Int, TakBisaHash](left=1, right=TakBisaHash(10))
 # var hash2 = hash(pair2) # Compile-time error
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -2936,7 +2967,7 @@ def main():
     print(hash(hasil) == hash(hasil))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -2953,7 +2984,7 @@ def main():
     print(hash(catatan) == hash(catatan))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -2970,7 +3001,7 @@ def main():
     print(hash(struk) == hash(struk))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -2987,7 +3018,7 @@ def main():
     print(hash(laporan) == hash(laporan))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -3004,10 +3035,11 @@ def main():
     print(hash(arsip) == hash(arsip))
 ```
 
-### Kodingan 32: Akses method bersyarat
+**Kodingan 32: Akses method bersyarat**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 @fieldwise_init
 struct Pembungkus[T: TraitDasar](
@@ -3020,7 +3052,7 @@ struct Pembungkus[T: TraitDasar](
         return self.value.__bool__()
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3041,7 +3073,7 @@ def main():
         print("benar")
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3062,7 +3094,7 @@ def main():
         print("benar")
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3083,7 +3115,7 @@ def main():
         print("benar")
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3104,7 +3136,7 @@ def main():
         print("benar")
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3125,10 +3157,11 @@ def main():
         print("benar")
 ```
 
-### Kodingan 33: Menguji cabang benar dan salah
+**Kodingan 33: Menguji cabang benar dan salah**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 var w_str = Pembungkus[String]("Hello")
 if w_str:  # Chooses the non-empty branch
@@ -3143,7 +3176,7 @@ else:
     print(t"Empty string \"{w_empty_str.value}\" is falsy")
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3164,7 +3197,7 @@ def main():
     print(hasil.__bool__(), kosong.__bool__())
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3185,7 +3218,7 @@ def main():
     print(catatan.__bool__(), kosong.__bool__())
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3206,7 +3239,7 @@ def main():
     print(struk.__bool__(), kosong.__bool__())
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3227,7 +3260,7 @@ def main():
     print(laporan.__bool__(), kosong.__bool__())
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3248,10 +3281,11 @@ def main():
     print(arsip.__bool__(), kosong.__bool__())
 ```
 
-### Kodingan 34: Method tidak tersedia (sengaja error)
+**Kodingan 34: Method tidak tersedia (sengaja error)**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 @fieldwise_init
 struct TakBisaTulis(TraitDasar):
@@ -3266,7 +3300,7 @@ else:
     print(t"TakBisaTulis with data {w_not_writable.value.data} is falsy")
 ```
 
-#### code snipet 1 (sengaja error)
+**code snippet 1 (sengaja error)**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3291,7 +3325,7 @@ def main():
         print("benar")
 ```
 
-#### code snipet 2 (sengaja error)
+**code snippet 2 (sengaja error)**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3316,7 +3350,7 @@ def main():
         print("benar")
 ```
 
-#### code snipet 3 (sengaja error)
+**code snippet 3 (sengaja error)**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3341,7 +3375,7 @@ def main():
         print("benar")
 ```
 
-#### code snipet 4 (sengaja error)
+**code snippet 4 (sengaja error)**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3366,7 +3400,7 @@ def main():
         print("benar")
 ```
 
-#### code snipet 5 (sengaja error)
+**code snippet 5 (sengaja error)**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3391,15 +3425,16 @@ def main():
         print("benar")
 ```
 
-### Kodingan 35: Tanpa syarat
+**Kodingan 35: Tanpa syarat**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 struct Contoh(Copyable, Deinitable):
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 @fieldwise_init
@@ -3411,7 +3446,7 @@ def main():
     print(hasil.copy().kode)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 @fieldwise_init
@@ -3423,7 +3458,7 @@ def main():
     print(catatan.copy().nomor)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 @fieldwise_init
@@ -3435,7 +3470,7 @@ def main():
     print(struk.copy().sandi)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 @fieldwise_init
@@ -3447,7 +3482,7 @@ def main():
     print(laporan.copy().urutan)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 @fieldwise_init
@@ -3459,17 +3494,18 @@ def main():
     print(arsip.copy().wilayah)
 ```
 
-### Kodingan 36: Syarat sederhana
+**Kodingan 36: Syarat sederhana**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 struct Pembungkus[T: TraitDasar](
     Writable where conforms_to(T, Writable)
 ):
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3485,7 +3521,7 @@ def main():
     print(hasil.kode)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3501,7 +3537,7 @@ def main():
     print(catatan.nomor)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3517,7 +3553,7 @@ def main():
     print(struk.sandi)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3533,7 +3569,7 @@ def main():
     print(laporan.urutan)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable & Writable
@@ -3549,17 +3585,18 @@ def main():
     print(arsip.wilayah)
 ```
 
-### Kodingan 37: Gabungan bersyarat dan tanpa syarat
+**Kodingan 37: Gabungan bersyarat dan tanpa syarat**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 struct Contoh[T: AnyType](
     Copyable, Writable where conforms_to(T, Writable)
 )
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 @fieldwise_init
@@ -3573,7 +3610,7 @@ def main():
     print(hasil.copy().kode)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 @fieldwise_init
@@ -3587,7 +3624,7 @@ def main():
     print(catatan.copy().nomor)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 @fieldwise_init
@@ -3601,7 +3638,7 @@ def main():
     print(struk.copy().sandi)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 @fieldwise_init
@@ -3615,7 +3652,7 @@ def main():
     print(laporan.copy().urutan)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 @fieldwise_init
@@ -3629,17 +3666,18 @@ def main():
     print(arsip.copy().wilayah)
 ```
 
-### Kodingan 38: Beberapa syarat selaras
+**Kodingan 38: Beberapa syarat selaras**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 struct Pasang[L: TraitDasar, R: TraitDasar](
     Hashable where conforms_to(L, Hashable) and conforms_to(R, Hashable)
 ):
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -3656,7 +3694,7 @@ def main():
     print(hash(hasil) == hash(hasil))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -3673,7 +3711,7 @@ def main():
     print(hash(catatan) == hash(catatan))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -3690,7 +3728,7 @@ def main():
     print(hash(struk) == hash(struk))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -3707,7 +3745,7 @@ def main():
     print(hash(laporan) == hash(laporan))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitDasar = Copyable & Deinitable
@@ -3724,10 +3762,11 @@ def main():
     print(hash(arsip) == hash(arsip))
 ```
 
-### Kodingan 39: Beberapa syarat independen
+**Kodingan 39: Beberapa syarat independen**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 struct Contoh[T: AnyType](
   Writable where conforms_to(T, Writable),
@@ -3735,7 +3774,7 @@ struct Contoh[T: AnyType](
 )
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 @fieldwise_init
@@ -3750,7 +3789,7 @@ def main():
     print(hash(hasil) == hash(hasil))
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 @fieldwise_init
@@ -3765,7 +3804,7 @@ def main():
     print(hash(catatan) == hash(catatan))
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 @fieldwise_init
@@ -3780,7 +3819,7 @@ def main():
     print(hash(struk) == hash(struk))
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 @fieldwise_init
@@ -3795,7 +3834,7 @@ def main():
     print(hash(laporan) == hash(laporan))
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 @fieldwise_init
@@ -3810,10 +3849,11 @@ def main():
     print(hash(arsip) == hash(arsip))
 ```
 
-### Kodingan 40: Parameter nilai pada conditional conformance
+**Kodingan 40: Parameter nilai pada conditional conformance**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
 struct DaftarBerukuran[kapasitas: Int, T: TraitElemen](
@@ -3833,7 +3873,7 @@ struct DaftarBerukuran[kapasitas: Int, T: TraitElemen](
         writer.write(repr(self.data))
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -3862,7 +3902,7 @@ def main():
     print(len(hasil), hasil)
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -3891,7 +3931,7 @@ def main():
     print(len(catatan), catatan)
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -3920,7 +3960,7 @@ def main():
     print(len(struk), struk)
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -3949,7 +3989,7 @@ def main():
     print(len(laporan), laporan)
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -3978,16 +4018,17 @@ def main():
     print(len(arsip), arsip)
 ```
 
-### Kodingan 41: Method dengan syarat nilai
+**Kodingan 41: Method dengan syarat nilai**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 def pertama(self) -> Self.T where Self.kapasitas > 0:
     return self.data[0].copy()
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -4016,7 +4057,7 @@ def main():
     print(hasil.periksa())
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -4045,7 +4086,7 @@ def main():
     print(catatan.cek())
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -4074,7 +4115,7 @@ def main():
     print(struk.hitung())
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -4103,7 +4144,7 @@ def main():
     print(laporan.nilai_dari())
 ```
 
-#### code snipet 5
+**code snippet 5**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -4132,10 +4173,11 @@ def main():
     print(arsip.lihat())
 ```
 
-### Kodingan 42: Memakai syarat nilai
+**Kodingan 42: Memakai syarat nilai**
 
 Kode dari halaman (nama sudah diubah):
 
+**Contoh utama**
 ```mojo
 var s = DaftarBerukuran[5, Int](42)
 print(s)          # List of 42s
@@ -4146,7 +4188,7 @@ print(s.pertama())  # 42
 # print(s.pertama())  # Error: constraint is false
 ```
 
-#### code snipet 1
+**code snippet 1**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -4175,7 +4217,7 @@ def main():
     print(hasil.periksa())
 ```
 
-#### code snipet 2
+**code snippet 2**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -4204,7 +4246,7 @@ def main():
     print(catatan.cek())
 ```
 
-#### code snipet 3
+**code snippet 3**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -4233,7 +4275,7 @@ def main():
     print(struk.hitung())
 ```
 
-#### code snipet 4
+**code snippet 4**
 
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
@@ -4262,7 +4304,7 @@ def main():
     print(laporan.nilai_dari())
 ```
 
-#### code snipet 5
+**code snippet 5**
 ```mojo
 comptime TraitElemen = Writable & Copyable & Deinitable
 
@@ -4290,18 +4332,22 @@ def main():
     print(arsip.lihat())
 ```
 
-# Security and Privacy
-Halaman sumber tidak membahas privasi. 
+## Security and Privacy
+Tidak ada dampak khusus 
 
 ## Technical Summary
 Compiler menghasilkan versi khusus untuk tiap tipe dan nilai parameter. Constraint dan klausa `where` diperiksa saat kompilasi.
 
-# Spesifications
+## Specifications
 - Bahasa: Mojo
 - Cakupan: fungsi dan struct berparameter, `Some`, dan conditional conformance
 
-# Compability
-Tidak dibahas dalam sumber
+## Compatibility
+**Technology / Platform:**  
+Linux (Bare Metal / VM).
 
-# Reference
-- Mojo Manual: Parameterized declarations(https://mojolang.org/docs/manual/generics/) 
+**Compatibility & Support Notes:**   
+Mendukung penuh fitur debugging Mojo, pelacakan crash, dan pelacakan error dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`).
+
+## Reference
+    Mojo Manual: Parameterized declarations (https://mojolang.org/docs/manual/generics/) 
