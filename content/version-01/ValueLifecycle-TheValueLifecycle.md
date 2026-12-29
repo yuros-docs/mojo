@@ -26,7 +26,7 @@ Lifecycle method memungkinkan Anda mengatur bagaimana tipe buatan Anda membuat n
 Tidak terdapat source code didalam materi siklus hidup nilai.
 
 ## Security and Privacy
-Materi ini tidak membahas pemrosesan data pribadi atau kredensial. Pengelolaan copy, move, transfer, dan penghancuran nilai yang benar penting untuk mencegah kebocoran sumber daya atau penggunaan nilai yang sudah tidak valid.
+Tidak ada dampak khusus
 
 ## Technical Summary
 Nilai dibuat, diinisialisasi, dipakai, lalu dihancurkan. Di antaranya nilai bisa disalin, dipindahkan, atau diahlikan.
