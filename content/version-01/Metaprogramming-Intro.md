@@ -5,7 +5,7 @@ group: metaprogramming
 sorts: 30
 terms: programming
 owner: nayla dwi maharani
-description: pengantar metaprogramming di mojo: comptime, parameter, dan trait
+description: "pengantar metaprogramming di mojo: comptime, parameter, dan trait"
 --- 
 
 ## General
