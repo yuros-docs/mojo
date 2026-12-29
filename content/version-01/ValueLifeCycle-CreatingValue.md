@@ -13,45 +13,45 @@ Kehidupan suatu nilai di Mojo dimulai saat anda membuatnya, secara langsung atau
 Setiap tipe yang dapat dibuat menyediakan satu atau lebih kelebihan inisialisasi. Inisialisasi mengatur bidang nilai dan melakukan persiapan lain yang diperlukan.
 Anda juga dapat membuat nilai baru dengan menyalin atau memindahkan nilai yang sudah ada, tergantung pada kemampuan tipe datanya. Halaman ini membahas berbagai cara Mojo membuat nilai baru.
 
-**Initializer**
+**Initializer**  
 Untuk tipe sederhana, gunakan @fieldwise_init agar Mojo membuatkan initializer. Kodingan: lihat Kodingan 1 di bagian Contoh.
 Untuk tipe yang lebih kompleks, atau jika butuh kendali lebih, tulis initializer sendiri. Kodingan: lihat Kodingan 2 di bagian Contoh.
 Initializer harus mengisi setiap field. Jika ada field yang belum terinisialisasi saat initializer selesai, compiler melaporkan error. Semua initializer memakai konvensi argumen out self. Initializer mengonstruksi self, bukan mendeklarasikan atau mengembalikan hasil secara eksplisit. Kodingan: lihat Kodingan 3 di bagian Contoh.
 Initializer kustom bisa memberi nilai bawaan, menghitung field, memvalidasi argumen, atau menginisialisasi sumber daya.
 Jika memungkinkan, Mojo otomatis menyediakan initializer khusus untuk tipe yang memenuhi Copyable atau Movable.
 
-**Overload initializer**
+**Overload initializer**  
 Seperti method lain, Anda bisa meng-overload __init__() untuk menyediakan beberapa cara inisialisasi.  Overload initializer bisa saling mendelegasikan dan memakai argumen default. Kodingan: lihat Kodingan 4 di bagian Contoh.
 Ini memberi beberapa cara mengonstruksi tipe yang sama. Kodingan: lihat Kodingan 5 di bagian Contoh. 
 
-**Initializer dan konversi implisit**
+**Initializer dan konversi implisit**  
 Mojo bisa mengonversi nilai secara implisit ketika tipe lain dibutuhkan saat penetapan, atau saat meneruskan maupun mengembalikan nilai. Misalnya, Optional[T] mendukung konversi implisit dari T dan None. Kodingan: lihat Kodingan 6 di bagian Contoh.
 Aktifkan konversi implisit dengan menandai initializer dengan @implicit. Kodingan: lihat Kodingan 7 di bagian Contoh. Gunakan konversi implisit secukupnya. Ia paling tepat jika konversinya aman, berwaktu konstan, dan maknanya hanya satu. Kodingan: lihat Kodingan 8 di bagian Contoh.
 
-**Initializer list**
+**Initializer list**  
 Tanpa initializer @implicit, Kompleks akan kehilangan konversi implisitnya. Initializer list memberi kemudahan lain: konstruksi dengan kurung kurawal untuk tipe yang sudah diharapkan, tanpa menulis namanya. Sintaks ini berlaku baik tipe menyediakan inisialisasi implisit maupun tidak. Kodingan: lihat Kodingan 9 di bagian Contoh. Ini berguna untuk tipe berparameter yang diinferensi compiler, yang nama lengkapnya bisa panjang.
 
-**Tipe tanpa initializer**
+**Tipe tanpa initializer**    
 Mojo memungkinkan Anda menulis tipe yang tidak bisa dikonstruksi. Jika tipe tidak mendeklarasikan initializer, Anda tidak bisa membuat instansnya, sehingga tidak ada siklus hidup yang perlu dikelola. Gunakan untuk menampung konten dan perilaku statis tanpa state. Kodingan: lihat Kodingan 10 di bagian Contoh.
 Contoh pemakaian, Kodingan: lihat Kodingan 11 di bagian Contoh.
 
-**Copy initializer dan move initializer**
+**Copy initializer dan move initializer**    
 Keduanya memakai nilai lain bertipe sama. Copy initializer dipanggil saat nilai disalin secara eksplisit atau implisit. Kodingan: lihat Kodingan 12 di bagian Contoh.
 Anda jarang perlu memanggil move initializer secara langsung. Kodingan: lihat Kodingan 13 di bagian Contoh.
 
-**Copy initializer**
+**Copy initializer**  
 Copyable menandai nilai yang bisa disalin. Trait ini menyediakan method copy() dan, jika memungkinkan, Mojo mensintesis copy initializer yang dibutuhkan. Kodingan: lihat Kodingan 14 di bagian Contoh.
 Constraint Copyable memungkinkan kode generik menyalin nilai secara eksplisit. Kodingan: lihat Kodingan 15 di bagian Contoh.
 Semua tipe Copyable juga Movable.
 
-**Tipe yang bisa disalin secara implisit**
+**Tipe yang bisa disalin secara implisit**  
 ImplicitlyCopyable mengizinkan compiler menyisipkan salinan di tempat yang tadinya membutuhkan salinan eksplisit. Trait ini memperluas Copyable, sehingga tipe yang memenuhinya juga mendukung copy() dan copy initializer. Gunakan ImplicitlyCopyable hanya jika penyalinan implisit dibutuhkan compiler atau kontrak API. Penyalinan implisit bisa menyembunyikan pekerjaan yang mahal. Utamakan pemanggilan copy() eksplisit, terutama jika penyalinan mengalokasikan memori atau berbiaya besar, agar operasinya terlihat di tempat pemanggilan.
 
-**Move Initializer**
+**Move Initializer**  
 Perhatikan tipe AturanUlang sebelumnya, dan contoh berikut yang mengalihkan kepemilikan sebuah nilai ke variabel baru. Kodingan: lihat Kodingan 16 di bagian Contoh.
 Walaupun AturanUlang tidak mendeklarasikan kesesuaian trait apa pun, operator transfer (^) tetap berfungsi karena Mojo mensintesis move initializer untuknya. Definisikan move initializer kustom jika transfer membutuhkan perilaku khusus. Kodingan: lihat Kodingan 17 di bagian Contoh.
 
-**Tipe move-only dan immovable**
+**Tipe move-only dan immovable**  
 Tipe yang memenuhi Movable tetapi bukan Copyable disebut move-only. Contohnya, OwnedPointer bisa mengalihkan kepemilikan nilainya tetapi tidak bisa menyalinnya. Atomic juga move-only, untuk mencegah salinan yang menduplikasi nilainya. Tipe secara bawaan bisa dipindahkan. Tipe yang menolaknya dengan not Movable tidak bisa berpindah di memori. Pada contoh ini, Terpaku mewakili nilai yang harus tetap berada di satu alamat sepanjang hidupnya. Kodingan: lihat Kodingan 18 di bagian Contoh. Mojo menolak transfer apa pun yang akan merelokasi nilai Terpaku: ke binding baru, ke binding yang sudah ada, atau keluar dari fungsi dengan return p^. Anda tetap bisa meneruskannya ke parameter var dengan p^, merujuknya lewat ref, atau mengisinya ulang dengan nilai yang baru dikonstruksi.      
 
 Tipe immovable berguna jika nilai harus tetap di alamat memori yang stabil, misalnya: Nilai lain menyimpan pointer kepadanya, sehingga alamatnya menjadi bagian dari identitasnya. Memindahkannya membuat pointer tersebut menggantung (dangling). Nilai berisi pointer ke dirinya sendiri. Memindahkan bit-nya membuat pointer internal tetap menunjuk alamat lama yang tidak valid. Sistem eksternal melacak nilai berdasarkan alamat selama suatu operasi berlangsung. Memindahkannya merusak asosiasi itu. Transfer tanpa memindahkan.  
