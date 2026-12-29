@@ -1,16 +1,17 @@
 ---
-Date: 28 Desember 2026
-Title: Remedial Algoritma dan Struktur Data
-Sorts: 9
-Terms: Tour of Mojo (Fucntions) - Mojo
-Owner: Saiful Ali
-Description:  Dokumentasi mengenai fungsi dalam bahasa pemrograman Mojo, meliputi pembuatan fungsi, penggunaan argumen, nilai kembalian, argumen default, dan parameter yang diproses pada waktu kompilasi
+date: 28 Desember 2026
+title: Remedial Algoritma dan Struktur Data
+group: Mojo
+sorts: 9
+terms: Tour of Mojo (Fucntions) - Mojo
+owner: Saiful Ali
+description:  Dokumentasi mengenai fungsi dalam bahasa pemrograman Mojo, meliputi pembuatan fungsi, penggunaan argumen, nilai kembalian, argumen default, dan parameter yang diproses pada waktu kompilasi
 ---
 
-## General ##
+## General
 Functions menjelaskan cara membuat dan menggunakan fungsi untuk menyusun perintah program ke dalam bagian-bagian yang lebih terorganisasi. Mojo menggunakan kata kunci def untuk mendefinisikan fungsi. Fungsi dapat memiliki parameter, argumen, tipe data masukan, serta nilai keluaran yang ditentukan menggunakan tanda ->. Pembahasan pada bagian ini meliputi cara membuat fungsi sederhana, menentukan tipe data parameter, mengembalikan nilai menggunakan return, menggunakan parameter default, dan memberikan argumen berdasarkan nama parameter atau keyword arguments. Selain itu, pengguna mempelajari penggunaan Optional untuk hasil yang mungkin tidak tersedia, argumen mutable menggunakan mut, serta parameter kompilasi yang digunakan untuk menghasilkan fungsi dengan karakteristik tertentu pada waktu kompilasi.
 
-## Attribute ##
+## Attribute
 | Attribute | Penjelasan |
 |:---|:---:|
 | def | kata kunci untuk mendefinisikan fungsi |
@@ -23,9 +24,9 @@ Functions menjelaskan cara membuat dan menggunakan fungsi untuk menyusun perinta
 | [] | Digunakan utuk menuliskan parameter yang ditentukan pada waktu konpilasi |
 | () | Digunakan untuk menuliskan argumen ketika fungsi dipanggil |
 
-## Example ##
+## Example
 
-### Code Snipet 1 ###
+### Code Snipet 1
 ```
 def calculate_total(price: Int, quantity: Int) -> Int:
     return price * quantity
@@ -34,7 +35,7 @@ def main():
     total = calculate_total(5000, 3)
     print(total)
 ```
-### Code Snipet 2 ###
+### Code Snipet 2
 ```
 def calculate_discount(price: Int, discount: Int = 10) -> Int:
     return price - (price * calculate discount // 100)
@@ -44,7 +45,7 @@ def main():
     print(calculate_discount(100000, discount=20))
     print(calculate_discount(discount=25, price=80000)
 ```
-### Code Snipet 3 ###
+### Code Snipet 3
 ```
 def find_score(score: Int) -> Optional[Int}:
     if score < 0:
@@ -59,7 +60,7 @@ def main():
     else:
         print("Nilai tidak tersedia")
 ```
-### Code Snipet 4 ###
+### Code Snipet 4
 ```
 def increase_stock(mut stock: Int, amount: Int):
     stock += amount
@@ -71,7 +72,7 @@ def main():
 
     print(available_stock)
 ```
-### Code Snipet 5 ###
+### Code Snipet 5
 ```
 def create_values[size: Int](value: Int) -> Array[Int, size]:
     return Array[Int, size](fill=value)
@@ -83,10 +84,10 @@ def main():
 ## Security and Privacy
 Penggunaan fungsi dengan tipe data yang jelas dapat membantu mengurangi kesalahan dalam pengolahan nilai, pemgembangan tetap perlu memastikan bahwa data yang diterima fungsi telah divalidasi, terutama apabila berasal dari masukan pengguna atau sumber eksternal.
 
-## Technical Summary ##
+## Technical Summary
 Fungsi dalam Mojo mendukung pemrograman yang terstruktur melalui deklarasi fungsi, parameter bertipe, nilai kembalian, argumen bawaan, keyword arguments, mutable arguments, serta parameter waktu kompilasi. Fitur-fitur tersebut membantu pengembang membuat kode yang dapat digunakan kembali, lebih terorganisasi, dan diperiksa oleh compiler.
 
-## Spesifications ##
+## Spesifications
 |  Spesifikasi | Keterangan |
 | :--- | :---: |
 | Kata kunci deklarasi | def |
@@ -98,7 +99,7 @@ Fungsi dalam Mojo mendukung pemrograman yang terstruktur melalui deklarasi fungs
 | Argumen yang dapat diubah | Menggunakan kata kunci |
 | Nilai opsional | Menggunakan Opsional[T] dan None |
 
-## Compatibility ##
+## Compatibility
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Sama-sama menggunakan konsep fungsi dan mendukung parameter, argumen, serta nilai kembalian |
@@ -107,5 +108,5 @@ Fungsi dalam Mojo mendukung pemrograman yang terstruktur melalui deklarasi fungs
 | Static Type System | Informasi tipe pada parameter dan return value digunakan compiler untuk memeriksa kesesuaian operasi |
 | Generic Programming | Type parameter memungkinkan fungsi digunakan dengan berba tipe data yang memenuhi batasan tertentu |
 
-## Reference ##
+## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
