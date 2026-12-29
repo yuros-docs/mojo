@@ -2956,4 +2956,4 @@ Compatibility & Support Notes:
 Full support for Mojo debugging, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`).
 
 ## Reference
-- [Parameterization](https://mojolang.org/docs/manual/parameters/)
+- Mono Manual: Parameterization (https://mojolang.org/docs/manual/parameters/)
