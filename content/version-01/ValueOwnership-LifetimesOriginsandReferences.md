@@ -1,7 +1,7 @@
 ---
 date: 2026-12-28 09:00:00 +0700
 title: masa hidup, asal usul, dan referensi
-group: value Ownership
+group: value ownership
 sorts: 18
 terms: programming
 owner: nayla dwi maharani 
