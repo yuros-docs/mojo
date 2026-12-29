@@ -1,57 +1,64 @@
 ---
 date: 2026-12-27 09:00:00 +0700
-title: Membuat nilai
-group: Value lifecycle
+title: membuat nilai
+group: value lifecycle
 sorts: 21
-terms: Programming
-owner: Nayla Dwi Maharani
-description: Cara Mojo membuat nilai lewat initializer, penyalinan, dan pemindahan
+terms: programming
+owner: nayla dwi maharani
+description: cara Mojo membuat nilai lewat initializer, penyalinan, dan pemindahan
 ---
 
-# **General**
+## General
 Kehidupan suatu nilai di Mojo dimulai saat anda membuatnya, secara langsung atau tidak langsung. Tipe tersebut menggunakan inisialisator untuk mempersiapkan nilai agar dapat digunakan.
 Setiap tipe yang dapat dibuat menyediakan satu atau lebih kelebihan inisialisasi. Inisialisasi mengatur bidang nilai dan melakukan persiapan lain yang diperlukan.
 Anda juga dapat membuat nilai baru dengan menyalin atau memindahkan nilai yang sudah ada, tergantung pada kemampuan tipe datanya. Halaman ini membahas berbagai cara Mojo membuat nilai baru.
-## Initializer
+
+**Initializer**
 Untuk tipe sederhana, gunakan @fieldwise_init agar Mojo membuatkan initializer. Kodingan: lihat Kodingan 1 di bagian Contoh.
 Untuk tipe yang lebih kompleks, atau jika butuh kendali lebih, tulis initializer sendiri. Kodingan: lihat Kodingan 2 di bagian Contoh.
 Initializer harus mengisi setiap field. Jika ada field yang belum terinisialisasi saat initializer selesai, compiler melaporkan error. Semua initializer memakai konvensi argumen out self. Initializer mengonstruksi self, bukan mendeklarasikan atau mengembalikan hasil secara eksplisit. Kodingan: lihat Kodingan 3 di bagian Contoh.
 Initializer kustom bisa memberi nilai bawaan, menghitung field, memvalidasi argumen, atau menginisialisasi sumber daya.
 Jika memungkinkan, Mojo otomatis menyediakan initializer khusus untuk tipe yang memenuhi Copyable atau Movable.
-## Overload initializer
+
+**Overload initializer**
 Seperti method lain, Anda bisa meng-overload __init__() untuk menyediakan beberapa cara inisialisasi.  Overload initializer bisa saling mendelegasikan dan memakai argumen default. Kodingan: lihat Kodingan 4 di bagian Contoh.
-Ini memberi beberapa cara mengonstruksi tipe yang sama. Kodingan: lihat Kodingan 5 di bagian Contoh.
-## Initializer dan konversi implisit
+Ini memberi beberapa cara mengonstruksi tipe yang sama. Kodingan: lihat Kodingan 5 di bagian Contoh. 
+
+**Initializer dan konversi implisit**
 Mojo bisa mengonversi nilai secara implisit ketika tipe lain dibutuhkan saat penetapan, atau saat meneruskan maupun mengembalikan nilai. Misalnya, Optional[T] mendukung konversi implisit dari T dan None. Kodingan: lihat Kodingan 6 di bagian Contoh.
 Aktifkan konversi implisit dengan menandai initializer dengan @implicit. Kodingan: lihat Kodingan 7 di bagian Contoh. Gunakan konversi implisit secukupnya. Ia paling tepat jika konversinya aman, berwaktu konstan, dan maknanya hanya satu. Kodingan: lihat Kodingan 8 di bagian Contoh.
-## Initializer list
+
+**Initializer list**
 Tanpa initializer @implicit, Kompleks akan kehilangan konversi implisitnya. Initializer list memberi kemudahan lain: konstruksi dengan kurung kurawal untuk tipe yang sudah diharapkan, tanpa menulis namanya. Sintaks ini berlaku baik tipe menyediakan inisialisasi implisit maupun tidak. Kodingan: lihat Kodingan 9 di bagian Contoh. Ini berguna untuk tipe berparameter yang diinferensi compiler, yang nama lengkapnya bisa panjang.
-## Tipe tanpa initializer
+
+**Tipe tanpa initializer**
 Mojo memungkinkan Anda menulis tipe yang tidak bisa dikonstruksi. Jika tipe tidak mendeklarasikan initializer, Anda tidak bisa membuat instansnya, sehingga tidak ada siklus hidup yang perlu dikelola. Gunakan untuk menampung konten dan perilaku statis tanpa state. Kodingan: lihat Kodingan 10 di bagian Contoh.
 Contoh pemakaian, Kodingan: lihat Kodingan 11 di bagian Contoh.
-## Copy initializer dan move initializer
+
+**Copy initializer dan move initializer**
 Keduanya memakai nilai lain bertipe sama. Copy initializer dipanggil saat nilai disalin secara eksplisit atau implisit. Kodingan: lihat Kodingan 12 di bagian Contoh.
 Anda jarang perlu memanggil move initializer secara langsung. Kodingan: lihat Kodingan 13 di bagian Contoh.
-## Copy initializer
+
+**Copy initializer**
 Copyable menandai nilai yang bisa disalin. Trait ini menyediakan method copy() dan, jika memungkinkan, Mojo mensintesis copy initializer yang dibutuhkan. Kodingan: lihat Kodingan 14 di bagian Contoh.
 Constraint Copyable memungkinkan kode generik menyalin nilai secara eksplisit. Kodingan: lihat Kodingan 15 di bagian Contoh.
 Semua tipe Copyable juga Movable.
-## Tipe yang bisa disalin secara implisit
+
+**Tipe yang bisa disalin secara implisit**
 ImplicitlyCopyable mengizinkan compiler menyisipkan salinan di tempat yang tadinya membutuhkan salinan eksplisit. Trait ini memperluas Copyable, sehingga tipe yang memenuhinya juga mendukung copy() dan copy initializer. Gunakan ImplicitlyCopyable hanya jika penyalinan implisit dibutuhkan compiler atau kontrak API. Penyalinan implisit bisa menyembunyikan pekerjaan yang mahal. Utamakan pemanggilan copy() eksplisit, terutama jika penyalinan mengalokasikan memori atau berbiaya besar, agar operasinya terlihat di tempat pemanggilan.
-## Move Initializer
+
+**Move Initializer**
 Perhatikan tipe AturanUlang sebelumnya, dan contoh berikut yang mengalihkan kepemilikan sebuah nilai ke variabel baru. Kodingan: lihat Kodingan 16 di bagian Contoh.
 Walaupun AturanUlang tidak mendeklarasikan kesesuaian trait apa pun, operator transfer (^) tetap berfungsi karena Mojo mensintesis move initializer untuknya. Definisikan move initializer kustom jika transfer membutuhkan perilaku khusus. Kodingan: lihat Kodingan 17 di bagian Contoh.
-## Tipe move-only dan immovable
-Tipe yang memenuhi Movable tetapi bukan Copyable disebut move-only. Contohnya, OwnedPointer bisa mengalihkan kepemilikan nilainya tetapi tidak bisa menyalinnya. Atomic juga move-only, untuk mencegah salinan yang menduplikasi nilainya. Tipe secara bawaan bisa dipindahkan. Tipe yang menolaknya dengan not Movable tidak bisa berpindah di memori. Pada contoh ini, Terpaku mewakili nilai yang harus tetap berada di satu alamat sepanjang hidupnya. Kodingan: lihat Kodingan 18 di bagian Contoh. 
 
-Mojo menolak transfer apa pun yang akan merelokasi nilai Terpaku: ke binding baru, ke binding yang sudah ada, atau keluar dari fungsi dengan return p^. Anda tetap bisa meneruskannya ke parameter var dengan p^, merujuknya lewat ref, atau mengisinya ulang dengan nilai yang baru dikonstruksi.    
+**Tipe move-only dan immovable**
+Tipe yang memenuhi Movable tetapi bukan Copyable disebut move-only. Contohnya, OwnedPointer bisa mengalihkan kepemilikan nilainya tetapi tidak bisa menyalinnya. Atomic juga move-only, untuk mencegah salinan yang menduplikasi nilainya. Tipe secara bawaan bisa dipindahkan. Tipe yang menolaknya dengan not Movable tidak bisa berpindah di memori. Pada contoh ini, Terpaku mewakili nilai yang harus tetap berada di satu alamat sepanjang hidupnya. Kodingan: lihat Kodingan 18 di bagian Contoh. Mojo menolak transfer apa pun yang akan merelokasi nilai Terpaku: ke binding baru, ke binding yang sudah ada, atau keluar dari fungsi dengan return p^. Anda tetap bisa meneruskannya ke parameter var dengan p^, merujuknya lewat ref, atau mengisinya ulang dengan nilai yang baru dikonstruksi.      
 
 Tipe immovable berguna jika nilai harus tetap di alamat memori yang stabil, misalnya: Nilai lain menyimpan pointer kepadanya, sehingga alamatnya menjadi bagian dari identitasnya. Memindahkannya membuat pointer tersebut menggantung (dangling). Nilai berisi pointer ke dirinya sendiri. Memindahkan bit-nya membuat pointer internal tetap menunjuk alamat lama yang tidak valid. Sistem eksternal melacak nilai berdasarkan alamat selama suatu operasi berlangsung. Memindahkannya merusak asosiasi itu. Transfer tanpa memindahkan.  
 
-Saat bekerja dengan tipe immovable, Anda mungkin ingin mendeinisialisasi nilai tanpa memindahkannya. Mengalihkan kepemilikan langsung ke argumen var tidak membutuhkan Movable.  
-Berikut cara aman membawa nilai ke konteks deinisialisasi. Kodingan: lihat Kodingan 19 di bagian Contoh.
+Saat bekerja dengan tipe immovable, Anda mungkin ingin mendeinisialisasi nilai tanpa memindahkannya. Mengalihkan kepemilikan langsung ke argumen var tidak membutuhkan Movable. Berikut cara aman membawa nilai ke konteks deinisialisasi. Kodingan: lihat Kodingan 19 di bagian Contoh.
  
-# **Atribut**
+## Atribut
 | Istilah | Keterangan |
 |:---|:---|
 | `__init__()` | Initializer yang menyiapkan nilai |
@@ -61,8 +68,8 @@ Berikut cara aman membawa nilai ke konteks deinisialisasi. Kodingan: lihat Kodin
 | `Movable` | Trait untuk nilai yang bisa dipindahkan |
 | `^` | Operator transfer kepemilikan |
 
-# **Example**
-## Kodingan 1: Initializer otomatis dengan @fieldwise_init
+## Example
+**Kodingan 1: Initializer otomatis dengan @fieldwise_init**
 Contoh:
 ```mojo
 @fieldwise_init
@@ -125,7 +132,7 @@ def main():
     var ibukota = Kota(47, "Bogor")
     print(ibukota.penduduk, ibukota.sebutan)
 ```
-## Kodingan 2: Initializer buatan sendiri
+**Kodingan 2: Initializer buatan sendiri**
 Contoh:
 ```mojo
 struct Siswa:
@@ -200,7 +207,7 @@ def main():
     var ibukota = Kota(47, "Bogor")
     print(ibukota.penduduk, ibukota.sebutan)
 ```
-## Kodingan 3: Mengonstruksi instans
+**Kodingan 3: Mengonstruksi instans**
 Contoh:
 ```mojo
 ```
@@ -262,7 +269,7 @@ def main():
     var ibukota = Kota(47, "Bogor")
     print(ibukota.sebutan)
 ```
-## Kodingan 4: Overload initializer
+**Kodingan 4: Overload initializer**
 Contoh:
 ```mojo
 struct AturanUlang:
@@ -351,7 +358,7 @@ def main():
     var ibukota = Kota()
     print(ibukota.penduduk, ibukota.sebutan)
 ```
-## Kodingan 5: Beberapa cara konstruksi
+**Kodingan 5: Beberapa cara konstruksi**
 Contoh:
 ```mojo
 var biasa = AturanUlang()
@@ -443,7 +450,7 @@ def main():
     var tiga = Kota(47, 250)
     print(satu.penduduk, dua.penduduk, tiga.sebutan)
 ```
-## Kodingan 6: Konversi implisit ke Optional
+**Kodingan 6: Konversi implisit ke Optional**
 Contoh:
 ```mojo
 var salam: Optional[String] = None
@@ -489,7 +496,7 @@ def main():
     ibukota = String("Bogor")
     print(ibukota.value())
 ```
-## Kodingan 7: Initializer bertanda @implicit
+**Kodingan 7: Initializer bertanda @implicit**
 Contoh:
 ```mojo
 struct Tujuan:
@@ -557,7 +564,7 @@ def main():
     var ibukota: Kota = 47
     print(ibukota.penduduk)
 ```
-## Kodingan 8: Konversi implisit pada bilangan kompleks
+**Kodingan 8: Konversi implisit pada bilangan kompleks**
 Contoh:
 ```mojo
 struct Kompleks:
@@ -667,7 +674,7 @@ def main():
     var satu: Kota = 47.0
     print(umumkan(satu), umumkan(3.0))
 ```
-## Kodingan 9: Sintaks kurung kurawal
+**Kodingan 9: Sintaks kurung kurawal**
 Contoh:
 ```mojo  
 # Daripada konstruksi tipe lengkap ini:
@@ -780,7 +787,7 @@ def main():
     print(umumkan({value=2.0}))
     print(umumkan({4.0}))
 ```
-## Kodingan 10: Tipe tanpa initializer
+**Kodingan 10: Tipe tanpa initializer**
 Contoh:
 ```mojo
 struct KodeHTTP:
@@ -852,7 +859,7 @@ struct Kota:
 def main():
     print(Kota.BAWAH, Kota.umumkan(47 + 1))
 ```
-## Kodingan 11: Memakai tipe tanpa initializer
+**Kodingan 11: Memakai tipe tanpa initializer**
 Contoh:
 ```mojo
 def tangani(kode_status: Int) -> String:
@@ -940,7 +947,7 @@ def tangani(angka: Int) -> String:
 def main():
     print(tangani(47 + 1), tangani(0))
 ```
-## Kodingan 12: Menyalin secara eksplisit
+**Kodingan 12: Menyalin secara eksplisit**
 Contoh:
 ```mojo
 var salinannya = nilai.copy()  # sama dengan TipeNilai(copy=nilai)
@@ -1005,7 +1012,7 @@ def main():
     kembar.penduduk += 1
     print(ibukota.penduduk, kembar.penduduk)
 ```
-## Kodingan 13: Memanggil move initializer
+**Kodingan 13: Memanggil move initializer**
 Contoh:
 ```mojo
 TipeNilai(move=nilai^)
@@ -1065,7 +1072,7 @@ def main():
     var kembar = Kota(move=ibukota^)
     print(kembar.penduduk)
 ```
-## Kodingan 14: Signature copy initializer
+**Kodingan 14: Signature copy initializer**
 Contoh:
 ```mojo
 def __init__(out self, *, copy: Self):
@@ -1146,7 +1153,7 @@ def main():
     var kembar = ibukota.copy()
     print(kembar.penduduk)
 ```
-## Kodingan 15: Menyalin dalam kode generik
+**Kodingan 15: Menyalin dalam kode generik**
 Contoh:
 ```mojo
 def salin_kembali[T: Copyable](asal: T) -> T:
@@ -1203,7 +1210,7 @@ def main():
     var ibukota = String("Bogor")
     print(umumkan(ibukota), umumkan(47))
 ```
-## Kodingan 16: Mengalihkan kepemilikan
+**Kodingan 16: Mengalihkan kepemilikan**
 Contoh:
 ```mojo
 var aturan = AturanUlang(3, 1000)
@@ -1289,7 +1296,7 @@ def main():
     var kembar = ibukota^
     print(kembar.penduduk)
 ```
-## Kodingan 17: Signature move initializer
+**Kodingan 17: Signature move initializer**
 Contoh:
 ```mojo
 def __init__(out self, *, deinit move: Self):
@@ -1370,7 +1377,7 @@ def main():
     var kembar = ibukota^
     print(kembar.penduduk)
 ```
-## Kodingan 18: Tipe immovable
+**Kodingan 18: Tipe immovable**
 Contoh:
 ```mojo
 struct Terpaku(not Movable):
@@ -1443,7 +1450,7 @@ def main():
     kembar.penduduk += 1
     print(ibukota.penduduk)
 ```
-## Kodingan 19: Transfer tanpa memindahkan
+**Kodingan 19: Transfer tanpa memindahkan**
 Contoh:
 ```mojo
 @fieldwise_init
@@ -1516,22 +1523,22 @@ def main():
     umumkan(ibukota^)
 ```
 
-# **Security and privacy**
+## Security and Privacy
 Tidak ada dampak khusus
 
-# **Technical summary**
+## Technical Summary
 Nilai dibuat lewat initializer, disalin lewat copy initializer, atau dipindahkan lewat move initializer. Mojo bisa mensintesis sebagian initializer tersebut.
 
-# **Specifications**
+## Specifications
     Bahasa: Mojo
     Cakupan: pembuatan, penyalinan, dan pemindahan nilai
 
-# **Compatibility**
+## Compatibility
 **Technology / Platform**  
 Linux (Bare Metal / VM).
 
 **Compatibility & Support Notes**
 Full support for Mojo debug, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`).
 
-# **Reference**
+## Reference
     Mojo Manual: Creating values (https://mojolang.org/docs/manual/lifecycle/life/)
