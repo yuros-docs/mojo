@@ -1,16 +1,17 @@
 ---
-Date: 28 Desember 2026
-Title: Remedial Algoritma dan Struktur Data
-Sorts: 14
-Terms: Value Ownership (Introdustion to Ownership) - Mojo
-Owner: Saiful Ali
-Description: Pengenalan sistem value ownership dalam Mojo, termasuk konsep kepemilikan nilai, keamanan memori, reference, proses penyalinan, pemindahan nilai, dan masa hidup data.
+date: 28 Desember 2026
+title: Remedial Algoritma dan Struktur Data
+group: Mojo
+sorts: 14
+terms: Value Ownership (Introdustion to Ownership) - Mojo
+owner: Saiful Ali
+description: Pengenalan sistem value ownership dalam Mojo, termasuk konsep kepemilikan nilai, keamanan memori, reference, proses penyalinan, pemindahan nilai, dan masa hidup data.
 ---
 
-## General ##
+## General
 Introduction to Ownership memberikan penjelasan dasar mengenai konsep kepemilikan nilai dalam Mojo dan alasan sistem tersebut digunakan. Ownership dirancang untuk membantu compiler mendeteksi kesalahan pengelolaan memori sebelum program dijalankan. Dalam konsep ini, variabel merupakan lokasi memori bernama yang menyimpan suatu nilai, sedangkan referensi merupakan nama lain yang memberikan akses terhadap nilai yang dimiliki oleh bagian program lain. Referensi dapat memberikan akses secara immutable atau mutable, bergantung pada apakah nilai hanya boleh dibaca atau juga dapat diubah. Pembahasan ini juga menjelaskan hubungan antara kepemilikan dan masa hidup nilai (lifetime), yaitu periode sejak nilai dibuat hingga terakhir kali digunakan. Dengan aturan kepemilikan yang jelas, Mojo dapat mengatur kapan suatu nilai perlu dipertahankan dan kapan nilai tersebut dapat dihancurkan secara otomatis.
 
-## Attribute ##
+## Attribute
 | Attribute | Penjelasan |
 |:---|:---:|
 | Value | Nilai atau data yang disimpan dalam suatu variabel |
@@ -29,9 +30,9 @@ Introduction to Ownership memberikan penjelasan dasar mengenai konsep kepemilika
 | Inilization | Proses memberikan nilai pada variabel agar dapat digunakan |
 | Unsafe Code | Kode yang menggunakan operasi tingkat rendah sehingga pengembang perlu memastikan keamanan memorinya sendiri |
 
-## Example ##
+## Example
 
-### Code Snipet 1 ###
+### Code Snipet 1
 ```
 def main():
     var first_value = 7
@@ -42,7 +43,7 @@ def main():
     print(first_value)
     print(second_value)
 ```
-### Code Snipet 2 ###
+### Code Snipet 2
 ```
 def display_inventory(items: List [String]):
     print(items)
@@ -54,7 +55,7 @@ def main():
 
     print(inventory)
 ```
-### Code Snipet 3 ###
+### Code Snipet 3
 ```
 def update_inventory(mut items: List [String]):
     items.append("printer")
@@ -66,7 +67,7 @@ def main():
 
     print(inventory)
 ```
-### Code Snipet 4 ###
+### Code Snipet 4
 ```
 def main():
     var temporary_data = [15, 25, 35]
@@ -77,7 +78,7 @@ def main():
 
     print(final_result)
 ```
-### Code Snipet 5 ###
+### Code Snipet 5
 ```
 def main():
     var original_list: List [String] ["draft", "review"]
@@ -93,13 +94,13 @@ def main():
 ## Security and Privacy
 Dengan aturan kepemilikan tunggal, pengelolaan masa hidup nilai, serta pembatasan akses melalui reference, Mojo membantu mengurangi risiko kesalahan memori seperti penggunaan nilai yang sudah tidak valid. Compiler juga menganalisis apakah suatu variabel masih memiliki nilai sebelum digunakan. Jika variabel sudah memindahkan kepemilikannya dan belum diinisialisasi kembali, penggunaan variabel tersebut dapat menghasilkan kesalahan pada waktu kompilasi. Mekanisme ini membantu mencegah penggunaan nilai yang tidak lagi tersedia.
 
-## Technical Summary ##
+## Technical Summary
 Tidak ada
 
-## Spesifications ##
+## Spesifications
 Tidak ada
 
-## Compatibility ##
+## Compatibility
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Rust | Memiliki sistem ownership dan borrowing yang berkaitan dengan pengaturan kepemilikan serta akses terhadap nilai |
@@ -108,5 +109,5 @@ Tidak ada
 | Mojo Compiler | Menganalisis tipe, kepemilikan, dan masa hidup nilai untuk mendeteksi sejumlah kesalahan sebelum program dijalankan |
 | Mojo Structs | Setiap instance struct dapat memiliki field yang menyimpan nilai lain dan mengikuti aturan ownership |
 
-## Reference ##
+## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
