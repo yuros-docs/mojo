@@ -1,122 +1,74 @@
 ---
 date: 2026-12-27 09:00:00 +0700
-title: Registri dan tipe trivial dalam siklus hidup
-group: Value lifecycle
+title: registri dan tipe trivial dalam siklus hidup
+group: value lifecycle
 sorts: 25
 terms: programming
-owner: Nayla Dwi Maharani 
-description: Siklus hidup tipe register dan tipe register trivial 
+owner: nayla dwi maharani
+description: siklus hidup tipe register dan tipe register trivial
 --- 
-# General
-Nilai Mojo mengikuti siklus hidup yang sama, tetapi tiap tipe menjalani tahapannya dengan cara berbeda. Initializer membuat nilai. Kode bisa menyalin, memindahkan, atau mengalihkannya ke pemilik baru. Akhirnya Mojo menghancurkannya setelah pemakaian terakhir. Sebagian besar tipe memungkinkan Anda mengatur tahapan ini.
 
-Sebagian nilai hampir tidak butuh semua itu. Int hanyalah delapan byte bilangan bulat: tanpa memori heap, tanpa file terbuka, tanpa reference count. Salin bit-nya dan Anda punya nilai kedua yang lengkap. Buang bit-nya dan tidak ada yang hilang. Untuk nilai seperti ini, setiap tahap yang bisa dikustomisasi hanyalah tahap yang bisa salah.
-
+## General
+Nilai Mojo mengikuti siklus hidup yang sama, tetapi tiap tipe menjalani tahapannya dengan cara berbeda. Initializer membuat nilai. Kode bisa menyalin, memindahkan, atau mengalihkannya ke pemilik baru. Akhirnya Mojo menghancurkannya setelah pemakaian terakhir. Sebagian besar tipe memungkinkan Anda mengatur tahapan ini.  
+Sebagian nilai hampir tidak butuh semua itu. Int hanyalah delapan byte bilangan bulat: tanpa memori heap, tanpa file terbuka, tanpa reference count. Salin bit-nya dan Anda punya nilai kedua yang lengkap. Buang bit-nya dan tidak ada yang hilang. Untuk nilai seperti ini, setiap tahap yang bisa dikustomisasi hanyalah tahap yang bisa salah.  
 Mojo memungkinkan tipe melepaskan kendali atas tahapan yang tidak dibutuhkannya. Tipe register melepaskan kendali atas pemindahan. Tipe register trivial juga melepaskan kendali atas penyalinan dan penghancuran. Halaman ini menelusuri satu contoh dari masing-masing.
 
-## Nilai yang hanyalah bit-bitnya
-Nilai kecil dan mandiri bisa berada di register dan berpindah antar fungsi tanpa lewat memori.
-
+**Nilai yang hanyalah bit-bitnya**
+Nilai kecil dan mandiri bisa berada di register dan berpindah antar fungsi tanpa lewat memori.  
 Mojo menyebut tipe register-passable jika nilainya bekerja seperti ini. Int, UInt8, Float64, Bool, vektor SIMD, dan Pointer semuanya register-passable. String tidak: bit-nya berisi alamat buffer heap miliknya, sehingga string tidak bisa dianggap sekadar bit.
 
-## Tiga siklus hidup
-Halaman ini memakai dua tipe contoh di samping tipe biasa seperti String:
-
+**Tiga siklus hidup**
+Halaman ini memakai dua tipe contoh di samping tipe biasa seperti String: 
 Descriptor, tipe register yang menyimpan file descriptor sistem operasi. Nilainya satu integer, tetapi integer itu menunjuk file terbuka yang harus ditutup.
 Sample, tipe register trivial yang menyimpan satu sampel audio. Ia tidak memiliki apa pun selain bit-nya.
 
-## Kendali yang tersedia untuk tiap jenis tipe:
+**Kendali yang tersedia untuk tiap jenis tipe:**
 | Tahap | Tipe biasa | Tipe register | Tipe register trivial |
 |:---|:---|:---|:---|
 | Buat | Initializer Anda | Initializer Anda | Initializer Anda |
 | Salin | Opsional; salinan kustom boleh | Opsional; salinan kustom boleh | Implisit; selalu salinan bit |
 | Pindah | Move kustom boleh; bisa ditolak | Selalu salinan bit | Selalu salinan bit |
 | Transfer | Mengakhiri yang asli | Mengakhiri yang asli | Menyalin; yang asli tetap ada |
-| Hancurkan | Kustom, otomatis, atau eksplisit | Kustom, otomatis, atau eksplisit | Tidak melakukan apa pun |
+| Hancurkan | Kustom, otomatis, atau eksplisit | Kustom, otomatis, atau eksplisit | Tidak melakukan apa pun |   
 
 Sisa halaman ini membahas baris-baris tersebut.
 
-## Pembuatan
+**Pembuatan**  
+Ketiga jenis tipe membuat nilai dengan cara yang sama, yaitu lewat initializer. Bedanya pada apa yang boleh disimpan field. Buat struct memenuhi RegisterPassable agar menjadi tipe register: Lihat Example 1 pada bagian Contoh utama.  
+Buat struct memenuhi TrivialRegisterPassable agar menjadi tipe register trivial:  
+Lihat Example 2 pada bagian Contoh utama. Setiap field tipe register harus register-passable, dan setiap field tipe register trivial harus trivial. Field String tidak bisa dikompilasi pada keduanya. Sample boleh berisi nilai trivial lain, tetapi tidak boleh Descriptor, karena Descriptor punya tugas pembersihan:  
+Lihat Example 3 pada bagian Contoh utama.
 
-Ketiga jenis tipe membuat nilai dengan cara yang sama, yaitu lewat initializer. Bedanya pada apa yang boleh disimpan field.
-
-Buat struct memenuhi RegisterPassable agar menjadi tipe register:
-
-Kodingan: lihat code snipet 1 di bagian Example.
-
-Buat struct memenuhi TrivialRegisterPassable agar menjadi tipe register trivial:
-
-Kodingan: lihat code snipet 2 di bagian Example.
-
-Setiap field tipe register harus register-passable, dan setiap field tipe register trivial harus trivial. Field String tidak bisa dikompilasi pada keduanya. Sample boleh berisi nilai trivial lain, tetapi tidak boleh Descriptor, karena Descriptor punya tugas pembersihan:
-
-Kodingan: lihat code snipet 3 di bagian Example.
-
-## Penyalinan
-
-Tipe register disalin seperti tipe biasa. Ia tidak bisa disalin sampai Anda menambahkan Copyable, dan boleh mendefinisikan copy initializer sendiri jika menyalin berarti lebih dari menduplikasi bit. Untuk Descriptor, menyalin harus membuka descriptor kedua untuk file yang sama.
-
-Tipe register trivial selalu disalin dengan menduplikasi bit, secara implisit. Setiap penetapan dan setiap argumen mendapat salinan sendiri tanpa memanggil copy(). Anda tidak bisa menulis copy initializer-nya:
-
-Kodingan: lihat code snipet 4 di bagian Example.
-
+**Penyalinan**  
+Tipe register disalin seperti tipe biasa. Ia tidak bisa disalin sampai Anda menambahkan Copyable, dan boleh mendefinisikan copy initializer sendiri jika menyalin berarti lebih dari menduplikasi bit. Untuk Descriptor, menyalin harus membuka descriptor kedua untuk file yang sama.  
+Tipe register trivial selalu disalin dengan menduplikasi bit, secara implisit. Setiap penetapan dan setiap argumen mendapat salinan sendiri tanpa memanggil copy(). Anda tidak bisa menulis copy initializer-nya:  
+Lihat Example 4 pada bagian Contoh utama.  
 Ketiga nilai tidak pernah saling memengaruhi.
 
-## Pemindahan
+**Pemindahan**  
+Tipe biasa boleh mendefinisikan move initializer kustom, atau menolak pemindahan dengan not Movable. Tipe register dan register trivial melepaskan kedua pilihan itu. Mojo memindahkan nilainya dengan menyalin bit, sehingga Anda tidak bisa menulis move initializer, dan tipe tidak bisa menolak Movable. Nilai yang tidak punya alamat untuk dilindungi tidak punya alasan untuk diam di satu tempat.
 
-Tipe biasa boleh mendefinisikan move initializer kustom, atau menolak pemindahan dengan not Movable.
+**Transfer**  
+Sigil transfer (^) menawarkan kepemilikan nilai kepada pemilik baru. Pada tipe register, cara kerjanya sama seperti tipe biasa. Setelah var keeper = log_fd^, descriptor menjadi milik keeper, dan log_fd selesai. Descriptor memiliki file terbuka, jadi kepemilikan punya arti dan tanggung jawab nyata. Nilai trivial tidak punya apa pun untuk diserahkan: tanpa buffer, file, atau pembersihan. Jadi ^ pada nilai trivial membuat salinan, dan yang asli tetap bisa dipakai:  
+Lihat Example 5 pada bagian Contoh utama. Compiler memperingatkan bahwa transfer tidak berefek dan menawarkan untuk menghapus sigil. Terima tawaran itu. ^ memberi tahu pembaca bahwa yang asli sudah selesai, padahal untuk nilai trivial itu tidak benar. Hal yang sama berlaku untuk tipe trivial buatan Anda: amplify(raw^, 2.0) menyalin raw persis seperti amplify(raw, 2.0). Simpan sigil untuk nilai yang memiliki sesuatu.
 
-Tipe register dan register trivial melepaskan kedua pilihan itu. Mojo memindahkan nilainya dengan menyalin bit, sehingga Anda tidak bisa menulis move initializer, dan tipe tidak bisa menolak Movable. Nilai yang tidak punya alamat untuk dilindungi tidak punya alasan untuk diam di satu tempat.
+**Penghancuran**  
+Nilai register mati seperti nilai lain: pada pemakaian terakhirnya, lewat deinitializer. Descriptor menutup file di sana. Tipe register juga bisa mewajibkan penghancuran eksplisit, sehingga lupa melepaskannya membuat kompilasi gagal: 
+Lihat Example 6 pada bagian Contoh utama. Nilai trivial juga mati pada pemakaian terakhirnya, tetapi tidak ada yang dijalankan dan tidak ada perubahan yang teramati. Tipe register trivial tidak bisa mendefinisikan deinitializer atau mewajibkan penghancuran eksplisit. Nilai tanpa sesuatu untuk dibersihkan tidak punya pembersihan yang bisa terlupa.
 
-## Transfer
-
-Sigil transfer (^) menawarkan kepemilikan nilai kepada pemilik baru.
-
-Pada tipe register, cara kerjanya sama seperti tipe biasa. Setelah var keeper = log_fd^, descriptor menjadi milik keeper, dan log_fd selesai. Descriptor memiliki file terbuka, jadi kepemilikan punya arti dan tanggung jawab nyata.
-
-Nilai trivial tidak punya apa pun untuk diserahkan: tanpa buffer, file, atau pembersihan. Jadi ^ pada nilai trivial membuat salinan, dan yang asli tetap bisa dipakai:
-
-Kodingan: lihat code snipet 5 di bagian Example.
-
-Compiler memperingatkan bahwa transfer tidak berefek dan menawarkan untuk menghapus sigil. Terima tawaran itu. ^ memberi tahu pembaca bahwa yang asli sudah selesai, padahal untuk nilai trivial itu tidak benar. Hal yang sama berlaku untuk tipe trivial buatan Anda: amplify(raw^, 2.0) menyalin raw persis seperti amplify(raw, 2.0).
-
-Simpan sigil untuk nilai yang memiliki sesuatu.
-
-## Penghancuran
-
-Nilai register mati seperti nilai lain: pada pemakaian terakhirnya, lewat deinitializer. Descriptor menutup file di sana. Tipe register juga bisa mewajibkan penghancuran eksplisit, sehingga lupa melepaskannya membuat kompilasi gagal:
-
-Kodingan: lihat code snipet 6 di bagian Example.
-
-Nilai trivial juga mati pada pemakaian terakhirnya, tetapi tidak ada yang dijalankan dan tidak ada perubahan yang teramati. Tipe register trivial tidak bisa mendefinisikan deinitializer atau mewajibkan penghancuran eksplisit. Nilai tanpa sesuatu untuk dibersihkan tidak punya pembersihan yang bisa terlupa.
-
-## Siklus hidup trivial tanpa trait
-
-Struct tidak harus mendeklarasikan TrivialRegisterPassable agar penyalinan dan penghancurannya trivial. Jika Mojo membuatkan copy initializer dan deinitializer, dan setiap field trivial, tahapan itu juga trivial:
-
-Kodingan: lihat code snipet 7 di bagian Example.
-
-Pixel disalin dan mati sebagai bit biasa, tetapi tidak bisa disalin implisit, sehingga salinan tetap terlihat di kode: var backup = pixel.copy().
-
+**Siklus hidup trivial tanpa trait**  
+Struct tidak harus mendeklarasikan TrivialRegisterPassable agar penyalinan dan penghancurannya trivial. Jika Mojo membuatkan copy initializer dan deinitializer, dan setiap field trivial, tahapan itu juga trivial:  
+Lihat Example 7 pada bagian Contoh utama. Pixel disalin dan mati sebagai bit biasa, tetapi tidak bisa disalin implisit, sehingga salinan tetap terlihat di kode: var backup = pixel.copy().  
 Dua hal membuat suatu tahap menjadi non-trivial. Field yang tidak trivial, seperti String, membuat penyalinan dan penghancuran non-trivial. __deinit__() tulisan tangan hanya membuat penghancuran non-trivial; penyalinan tetap trivial.
 
-## Memeriksa siklus hidup dalam kode generik
-
-Kode generik kadang bergantung pada nilai yang hanya berupa bit. Gunakan predikat comptime di std.traits untuk menanyakan tiap tahap:
-
-Kodingan: lihat code snipet 8 di bagian Example.
-
-is_trivially_copyable[T] bernilai benar jika T Copyable dan menyalin bit-nya tidak punya efek samping.
+**Memeriksa siklus hidup dalam kode generik**  
+Kode generik kadang bergantung pada nilai yang hanya berupa bit. Gunakan predikat comptime di std.traits untuk menanyakan tiap tahap:  
+Lihat Example 8 pada bagian Contoh utama. is_trivially_copyable[T] bernilai benar jika T Copyable dan menyalin bit-nya tidak punya efek samping.
 is_trivially_movable[T] bernilai benar jika T Movable dan memindahkan bit-nya tidak punya efek samping. Ini berlaku untuk sebagian besar tipe, termasuk String, sehingga perbedaan antar tipe biasanya ada pada penyalinan dan penghancuran.
-is_trivially_deinitable[T] bernilai benar jika T Deinitable dan deinisialisasinya tidak melakukan apa pun.
+is_trivially_deinitable[T] bernilai benar jika T Deinitable dan deinisialisasinya tidak melakukan apa pun.  Contohnya, fungsi berikut menambahkan byte mentah sebuah nilai ke buffer, seperti penulis file biner. Menyalin nilai sebagai byte hanya benar jika penyalinannya trivial, sehingga fungsi ini memastikannya dengan assert:  
+Lihat Example 9 pada bagian Contoh utama. Header berisi dua integer, sehingga lolos. Header dengan field String gagal saat kompilasi dengan pesan assertion, karena byte-nya berisi alamat yang tidak bermakna setelah ditulis ke file.
 
-Contohnya, fungsi berikut menambahkan byte mentah sebuah nilai ke buffer, seperti penulis file biner. Menyalin nilai sebagai byte hanya benar jika penyalinannya trivial, sehingga fungsi ini memastikannya dengan assert:
-
-Kodingan: lihat code snipet 9 di bagian Example.
-
-Header berisi dua integer, sehingga lolos. Header dengan field String gagal saat kompilasi dengan pesan assertion, karena byte-nya berisi alamat yang tidak bermakna setelah ditulis ke file.
-
-# Atribut
+## Atribut
 | Istilah | Keterangan |
 |:---|:---|
 | `__deinit__()` | Deinitializer yang dipanggil saat nilai dihancurkan |
@@ -125,8 +77,10 @@ Header berisi dua integer, sehingga lolos. Header dengan field String gagal saat
 | `Origin` | Menjaga pemilik tetap hidup selama pointer dipakai |
 | `_` | Discard pattern untuk memperpanjang lifetime | 
 
-# Example 
-Example 1 : Tipe register
+## Example
+**Example 1: Tipe register**  
+**Contoh utama**
+```mojo
 from std.ffi import external_call
 
 struct Berkas(RegisterPassable):
@@ -138,8 +92,10 @@ struct Berkas(RegisterPassable):
     def __deinit__(deinit self):
         # Angkanya kecil; file yang ditunjuknya tidak
         _ = external_call["close", Int32](self.fd)
+```
 
-Contoh 1.1
+**code snippet 1**
+```mojo
 from std.ffi import external_call
 
 struct Buku(RegisterPassable):
@@ -154,8 +110,10 @@ struct Buku(RegisterPassable):
 def main():
     var novel = Buku(-1)  # -1 bukan file sungguhan, aman untuk latihan
     print(novel.halaman)
+```
 
-Contoh 1.2
+**code snippet 2**
+```mojo
 from std.ffi import external_call
 
 struct Mobil(RegisterPassable):
@@ -170,8 +128,10 @@ struct Mobil(RegisterPassable):
 def main():
     var sedan = Mobil(-1)  # -1 bukan file sungguhan, aman untuk latihan
     print(sedan.roda)
+```
 
-Contoh 1.3
+**code snippet 3**
+```mojo
 from std.ffi import external_call
 
 struct Produk(RegisterPassable):
@@ -186,8 +146,10 @@ struct Produk(RegisterPassable):
 def main():
     var barang = Produk(-1)  # -1 bukan file sungguhan, aman untuk latihan
     print(barang.harga)
+```
 
-Contoh 1.4
+**code snippet 4**
+```mojo
 from std.ffi import external_call
 
 struct Pemain(RegisterPassable):
@@ -202,8 +164,10 @@ struct Pemain(RegisterPassable):
 def main():
     var kiper = Pemain(-1)  # -1 bukan file sungguhan, aman untuk latihan
     print(kiper.skor)
+```
 
-Contoh 1.5
+**code snippet 5**
+```mojo
 from std.ffi import external_call
 
 struct Kota(RegisterPassable):
@@ -218,14 +182,19 @@ struct Kota(RegisterPassable):
 def main():
     var ibukota = Kota(-1)  # -1 bukan file sungguhan, aman untuk latihan
     print(ibukota.rw)
+```
 
-Example 2 : Tipe register trivial
+**Example 2: Tipe register trivial**  
+**Contoh utama**
+```mojo
 @fieldwise_init
 struct Cuplikan(TrivialRegisterPassable, Writable):
     var saluran: UInt8
     var nilai: Float32
+```
 
-Contoh 2.1
+**code snippet 1**
+```mojo
 @fieldwise_init
 struct Buku(TrivialRegisterPassable, Writable):
     var halaman: UInt8
@@ -234,8 +203,10 @@ struct Buku(TrivialRegisterPassable, Writable):
 def main():
     var novel = Buku(5, 0.5)
     print(novel)
+```
 
-Contoh 2.2
+**code snippet 2**
+```mojo
 @fieldwise_init
 struct Mobil(TrivialRegisterPassable, Writable):
     var roda: UInt8
@@ -244,8 +215,10 @@ struct Mobil(TrivialRegisterPassable, Writable):
 def main():
     var sedan = Mobil(12, 0.5)
     print(sedan)
+```
 
-Contoh 2.3
+**code snippet 3**
+```mojo
 @fieldwise_init
 struct Produk(TrivialRegisterPassable, Writable):
     var harga: UInt8
@@ -254,8 +227,10 @@ struct Produk(TrivialRegisterPassable, Writable):
 def main():
     var barang = Produk(20, 0.5)
     print(barang)
+```
 
-Contoh 2.4
+**code snippet 4**
+```mojo
 @fieldwise_init
 struct Pemain(TrivialRegisterPassable, Writable):
     var skor: UInt8
@@ -264,8 +239,10 @@ struct Pemain(TrivialRegisterPassable, Writable):
 def main():
     var kiper = Pemain(33, 0.5)
     print(kiper)
+```
 
-Contoh 2.5
+**code snippet 5**
+```mojo
 @fieldwise_init
 struct Kota(TrivialRegisterPassable, Writable):
     var rw: UInt8
@@ -274,14 +251,19 @@ struct Kota(TrivialRegisterPassable, Writable):
 def main():
     var ibukota = Kota(47, 0.5)
     print(ibukota)
+```
 
-Example 3 : Tipe trivial berisi tipe trivial
+**Example 3: Tipe trivial berisi tipe trivial**   
+**Contoh utama**
+```mojo
 @fieldwise_init
 struct BingkaiStereo(TrivialRegisterPassable):
     var kiri: Cuplikan
     var kanan: Cuplikan
+```
 
-Contoh 3.1
+**code snippet 1**
+```mojo
 @fieldwise_init
 struct Buku(TrivialRegisterPassable):
     var halaman: Int
@@ -294,8 +276,10 @@ struct PasanganBuku(TrivialRegisterPassable):
 def main():
     var novel = PasanganBuku(Buku(5), Buku(1))
     print(novel.kiri.halaman, novel.kanan.halaman)
+```
 
-Contoh 3.2
+**code snippet 2**
+```mojo
 @fieldwise_init
 struct Mobil(TrivialRegisterPassable):
     var roda: Int
@@ -308,8 +292,10 @@ struct PasanganMobil(TrivialRegisterPassable):
 def main():
     var sedan = PasanganMobil(Mobil(12), Mobil(1))
     print(sedan.kiri.roda, sedan.kanan.roda)
+```
 
-Contoh 3.3
+**code snippet 3**
+```mojo
 @fieldwise_init
 struct Produk(TrivialRegisterPassable):
     var harga: Int
@@ -322,8 +308,10 @@ struct PasanganProduk(TrivialRegisterPassable):
 def main():
     var barang = PasanganProduk(Produk(20), Produk(1))
     print(barang.kiri.harga, barang.kanan.harga)
+```
 
-Contoh 3.4
+**code snippet 4**
+```mojo
 @fieldwise_init
 struct Pemain(TrivialRegisterPassable):
     var skor: Int
@@ -336,8 +324,10 @@ struct PasanganPemain(TrivialRegisterPassable):
 def main():
     var kiper = PasanganPemain(Pemain(33), Pemain(1))
     print(kiper.kiri.skor, kiper.kanan.skor)
+```
 
-Contoh 3.5
+**code snippet 5**
+```mojo
 @fieldwise_init
 struct Kota(TrivialRegisterPassable):
     var rw: Int
@@ -350,8 +340,11 @@ struct PasanganKota(TrivialRegisterPassable):
 def main():
     var ibukota = PasanganKota(Kota(47), Kota(1))
     print(ibukota.kiri.rw, ibukota.kanan.rw)
+```
 
-Example 4 : Salinan implisit
+**Example 4: Salinan implisit**  
+**Contoh utama**
+```mojo
 def kuatkan(var cuplikan: Cuplikan, penguat: Float32) -> Cuplikan:
     cuplikan.nilai *= penguat  # hanya mengubah salinan milik fungsi ini
     return cuplikan
@@ -364,8 +357,10 @@ def main():
     print(mentah)
     print(disunting)
     print(lebih_keras)
+```
 
-Contoh 4.1
+**code snippet 1**
+```mojo
 @fieldwise_init
 struct Buku(TrivialRegisterPassable):
     var halaman: Int
@@ -380,8 +375,10 @@ def main():
     salinan.halaman = 1
     var hasil = ubah(novel)
     print(novel.halaman, salinan.halaman, hasil.halaman)
+```
 
-Contoh 4.2
+**code snippet 2**
+```mojo
 @fieldwise_init
 struct Mobil(TrivialRegisterPassable):
     var roda: Int
@@ -396,8 +393,10 @@ def main():
     kembaran.roda = 1
     var hasil = naikkan(sedan)
     print(sedan.roda, kembaran.roda, hasil.roda)
+```
 
-Contoh 4.3
+**code snippet 3**
+```mojo
 @fieldwise_init
 struct Produk(TrivialRegisterPassable):
     var harga: Int
@@ -412,8 +411,10 @@ def main():
     tiruan.harga = 1
     var hasil = gandakan(barang)
     print(barang.harga, tiruan.harga, hasil.harga)
+```
 
-Contoh 4.4
+**code snippet 4**
+```mojo
 @fieldwise_init
 struct Pemain(TrivialRegisterPassable):
     var skor: Int
@@ -428,8 +429,10 @@ def main():
     cadangan.skor = 1
     var hasil = tambahi(kiper)
     print(kiper.skor, cadangan.skor, hasil.skor)
+```
 
-Contoh 4.5
+**code snippet 5**
+```mojo
 @fieldwise_init
 struct Kota(TrivialRegisterPassable):
     var rw: Int
@@ -444,50 +447,66 @@ def main():
     kembar.rw = 1
     var hasil = perbesar(ibukota)
     print(ibukota.rw, kembar.rw, hasil.rw)
+```
 
-Example 5 : Transfer pada nilai trivial
+**Example 5: Transfer pada nilai trivial**  
+**Contoh utama**
+```mojo
 def main():
     var hitung = 42
     var total = hitung^   # peringatan: transfer ini tidak berefek
     hitung += 1           # tetap sah; hitung disalin, bukan dialihkan
     print(hitung, total)  # 43 42
+```
 
-Contoh 5.1
+**code snippet 1**
+```mojo
 def main():
     var novel = 5
     var salinan = novel^   # peringatan: transfer ini tidak berefek
     novel += 1
     print(novel, salinan)
+```
 
-Contoh 5.2
+**code snippet 2**
+```mojo
 def main():
     var sedan = 12
     var kembaran = sedan^   # peringatan: transfer ini tidak berefek
     sedan += 1
     print(sedan, kembaran)
+```
 
-Contoh 5.3
+**code snippet 3**
+```mojo
 def main():
     var barang = 20
     var tiruan = barang^   # peringatan: transfer ini tidak berefek
     barang += 1
     print(barang, tiruan)
+```
 
-Contoh 5.4
+**code snippet 4**
+```mojo
 def main():
     var kiper = 33
     var cadangan = kiper^   # peringatan: transfer ini tidak berefek
     kiper += 1
     print(kiper, cadangan)
+```
 
-Contoh 5.5
+**code snippet 5**
+```mojo
 def main():
     var ibukota = 47
     var kembar = ibukota^   # peringatan: transfer ini tidak berefek
     ibukota += 1
     print(ibukota, kembar)
+```
 
-Example 6 : Tipe register dengan penghancuran eksplisit
+**Example 6: Tipe register dengan penghancuran eksplisit**  
+**Contoh utama**
+```mojo
 struct Sewa(
     RegisterPassable, not Deinitable else "call 'release()' to return the lease"
 ):
@@ -499,8 +518,10 @@ struct Sewa(
     def release(deinit self):
         # kembalikan sewa ke pool di sini
         pass
+```
 
-Contoh 6.1
+**code snippet 1**
+```mojo
 struct Buku(
     RegisterPassable, not Deinitable else "call 'ubah()'"
 ):
@@ -515,8 +536,10 @@ struct Buku(
 def main():
     var novel = Buku(5)
     novel^.ubah()
+```
 
-Contoh 6.2
+**code snippet 2**
+```mojo
 struct Mobil(
     RegisterPassable, not Deinitable else "call 'naikkan()'"
 ):
@@ -531,8 +554,10 @@ struct Mobil(
 def main():
     var sedan = Mobil(12)
     sedan^.naikkan()
+```
 
-Contoh 6.3
+**code snippet 3**
+```mojo
 struct Produk(
     RegisterPassable, not Deinitable else "call 'gandakan()'"
 ):
@@ -547,8 +572,10 @@ struct Produk(
 def main():
     var barang = Produk(20)
     barang^.gandakan()
+```
 
-Contoh 6.4
+**code snippet 4**
+```mojo
 struct Pemain(
     RegisterPassable, not Deinitable else "call 'tambahi()'"
 ):
@@ -563,8 +590,10 @@ struct Pemain(
 def main():
     var kiper = Pemain(33)
     kiper^.tambahi()
+```
 
-Contoh 6.5
+**code snippet 5**
+```mojo
 struct Kota(
     RegisterPassable, not Deinitable else "call 'perbesar()'"
 ):
@@ -579,15 +608,20 @@ struct Kota(
 def main():
     var ibukota = Kota(47)
     ibukota^.perbesar()
+```
 
-Example 7 : Tipe trivial tanpa trait
+**Example 7: Tipe trivial tanpa trait**  
+**Contoh utama**
+```mojo
 @fieldwise_init
 struct Warna(Copyable):
     var merah: UInt8
     var hijau: UInt8
     var biru: UInt8
+```
 
-Contoh 7.1
+**code snippet 1**
+```mojo
 @fieldwise_init
 struct Buku(Copyable):
     var halaman: UInt8
@@ -598,8 +632,10 @@ def main():
     var salinan = novel.copy()
     salinan.halaman = 0
     print(novel.halaman, salinan.halaman)
+```
 
-Contoh 7.2
+**code snippet 2**
+```mojo
 @fieldwise_init
 struct Mobil(Copyable):
     var roda: UInt8
@@ -610,8 +646,10 @@ def main():
     var kembaran = sedan.copy()
     kembaran.roda = 0
     print(sedan.roda, kembaran.roda)
+```
 
-Contoh 7.3
+**code snippet 3**
+```mojo
 @fieldwise_init
 struct Produk(Copyable):
     var harga: UInt8
@@ -622,8 +660,10 @@ def main():
     var tiruan = barang.copy()
     tiruan.harga = 0
     print(barang.harga, tiruan.harga)
+```
 
-Contoh 7.4
+**code snippet 4**
+```mojo
 @fieldwise_init
 struct Pemain(Copyable):
     var skor: UInt8
@@ -634,8 +674,10 @@ def main():
     var cadangan = kiper.copy()
     cadangan.skor = 0
     print(kiper.skor, cadangan.skor)
+```
 
-Contoh 7.5
+**code snippet 5**
+```mojo
 @fieldwise_init
 struct Kota(Copyable):
     var rw: UInt8
@@ -646,15 +688,20 @@ def main():
     var kembar = ibukota.copy()
     kembar.rw = 0
     print(ibukota.rw, kembar.rw)
+```
 
-Example 8 : Mengimpor predikat trivial
+**Example 8: Mengimpor predikat trivial**  
+**Contoh utama**
+```mojo
 from std.traits import (
     is_trivially_copyable,
     is_trivially_deinitable,
     is_trivially_movable,
 )
+```
 
-Contoh 8.1
+**code snippet 1**
+```mojo
 from std.traits import (
     is_trivially_copyable,
     is_trivially_deinitable,
@@ -669,8 +716,10 @@ def main():
     print(is_trivially_copyable[Buku])
     print(is_trivially_deinitable[Buku])
     print(is_trivially_movable[Buku])
+```
 
-Contoh 8.2
+**code snippet 2**
+```mojo
 from std.traits import (
     is_trivially_copyable,
     is_trivially_deinitable,
@@ -685,8 +734,10 @@ def main():
     print(is_trivially_copyable[Mobil])
     print(is_trivially_deinitable[Mobil])
     print(is_trivially_movable[Mobil])
+```
 
-Contoh 8.3
+**code snippet 3**
+```mojo
 from std.traits import (
     is_trivially_copyable,
     is_trivially_deinitable,
@@ -701,8 +752,10 @@ def main():
     print(is_trivially_copyable[Produk])
     print(is_trivially_deinitable[Produk])
     print(is_trivially_movable[Produk])
+```
 
-Contoh 8.4
+**code snippet 4**
+```mojo
 from std.traits import (
     is_trivially_copyable,
     is_trivially_deinitable,
@@ -717,8 +770,10 @@ def main():
     print(is_trivially_copyable[Pemain])
     print(is_trivially_deinitable[Pemain])
     print(is_trivially_movable[Pemain])
+```
 
-Contoh 8.5
+**code snippet 5**
+```mojo
 from std.traits import (
     is_trivially_copyable,
     is_trivially_deinitable,
@@ -733,8 +788,11 @@ def main():
     print(is_trivially_copyable[Kota])
     print(is_trivially_deinitable[Kota])
     print(is_trivially_movable[Kota])
+```
 
-Example 9 : Menambahkan byte mentah ke buffer
+**Example 9: Menambahkan byte mentah ke buffer**  
+**Contoh utama**
+```mojo
 from std.sys import size_of
 from std.traits import is_trivially_copyable
 
@@ -753,8 +811,10 @@ def main():
     var penampung = List[Byte]()
     tambah_byte(penampung, Kepala(tanda=0x4D4F4A4F, jumlah=3))
     print(len(penampung))  # 8
+```
 
-Contoh 9.1
+**code snippet 1**
+```mojo
 from std.sys import size_of
 from std.traits import is_trivially_copyable
 
@@ -773,8 +833,10 @@ def main():
     var novel = List[Byte]()
     ubah(novel, Buku(5, 3))
     print(len(novel))
+```
 
-Contoh 9.2
+**code snippet 2**
+```mojo
 from std.sys import size_of
 from std.traits import is_trivially_copyable
 
@@ -793,8 +855,10 @@ def main():
     var sedan = List[Byte]()
     naikkan(sedan, Mobil(12, 3))
     print(len(sedan))
+```
 
-Contoh 9.3
+**code snippet 3**
+```mojo
 from std.sys import size_of
 from std.traits import is_trivially_copyable
 
@@ -813,8 +877,10 @@ def main():
     var barang = List[Byte]()
     gandakan(barang, Produk(20, 3))
     print(len(barang))
+```
 
-Contoh 9.4
+**code snippet 4**
+```mojo
 from std.sys import size_of
 from std.traits import is_trivially_copyable
 
@@ -833,8 +899,10 @@ def main():
     var kiper = List[Byte]()
     tambahi(kiper, Pemain(33, 3))
     print(len(kiper))
+```
 
-Contoh 9.5
+**code snippet 5**
+```mojo
 from std.sys import size_of
 from std.traits import is_trivially_copyable
 
@@ -853,19 +921,24 @@ def main():
     var ibukota = List[Byte]()
     perbesar(ibukota, Kota(47, 3))
     print(len(ibukota))
+```
 
-# Security and privacy 
-Tidak membahas privasi dalam summber
+## Security and Privacy
+Tidak ada dampak khusus
 
-# Technical Summary 
+## Technical Summary
 Mojo menentukan pemakaian terakhir setiap nilai saat kompilasi, lalu memanggil __deinit__(). Lifetime bisa diperpanjang lewat origin atau _.
 
-# Spesifications
+## Specifications
     Bahasa: Mojo
     Cakupan: penghancuran nilai dan lifetime
 
-# Compability 
-tidak dibahas dalam sumber
+## Compatibility
+Technology / Platform:   
+Linux (Bare Metal / VM).
 
-# Reference
-Mojo Manual: Automatic value destruction ([)](https://mojolang.org/docs/manual/lifecycle/trivial/)
+Compatibility & Support Notes:   
+Mendukung penuh debugging Mojo, pelacakan crash, dan pelacakan error dari lokasi terjadinya error hingga fungsi main(). Membutuhkan library libncurses6 (libncurses.so.6).
+
+## Reference
+    Mojo Manual: Register and trivial types in the lifecycle (https://mojolang.org/docs/manual/lifecycle/trivial/)
