@@ -1,16 +1,17 @@
 ---
-Date: 28 Desember 2026
-Title: Remedial Algoritma dan Struktur Data
-Sorts: 11
-Terms: Tour of Mojo (Files and Context Managers) - Mojo
-Owner: Saiful Ali
-Description: Pembahasan pengelolaan file dan direktori dlam Mojo, termasuk membaca, menulis, menghapus file, serta mengelola sumber daya menggunakan context manager
+date: 28 Desember 2026
+title: Remedial Algoritma dan Struktur Data
+group: Mojo
+sorts: 11
+terms: Tour of Mojo (Files and Context Managers) - Mojo
+owner: Saiful Ali
+description: Pembahasan pengelolaan file dan direktori dlam Mojo, termasuk membaca, menulis, menghapus file, serta mengelola sumber daya menggunakan context manager
 ---
 
-## General ##
+## General
 Files and Context Managers membahas cara mengelola file dan sumber daya lainnya menggunakan Mojo. Penggunaan Path untuk menunjukkan lokasi file dan memeriksa informasi seperti nama, ekstensi, serta keberadaan file. Mempelajari cara membaca isi file, menulis informasi, menambahkan teks, dan menghapus file. Pembahasan juga mencakup penggunaan file handle untuk melakukan operasi file yang lebih kompleks, seperti membaca baris demi baris. Selain itu, Mojo menggunakan pernyataan with bersama context manager untuk mengatur penggunaan dan pembersihan sumber daya secara otomatis.
 
-## Attribute ##
+## Attribute
 | Attribute | Penjelasan |
 |:---|:---:|
 | File | Berkas yang digunakan untuk menyimpan informasi |
@@ -30,9 +31,9 @@ Files and Context Managers membahas cara mengelola file dan sumber daya lainnya 
 | TemporaryDirectory | Context manager untuk membuat direktori sementara yang dibersihkan setelah blok selesai |
  
 
-## Example ##
+## Example
 
-### Code Snipet 1 ###
+### Code Snipet 1
 ```
 from std.pathlib import Path
 
@@ -45,7 +46,7 @@ def main():
     print(file_path.suffix())
     print(file_path.exists())
 ```
-### Code Snipet 2 ###
+### Code Snipet 2
 ```
 from std.pathlib import Path
 
@@ -58,7 +59,7 @@ def main() raises:
 
     print(content, end="")
 ```
-### Code Snipet 3 ###
+### Code Snipet 3
 ```
 from std.pathlib import Path
 
@@ -72,7 +73,7 @@ def main() raises:
         
     print(file_path.read_text(), end="")
 ```
-### Code Snipet 4 ###
+### Code Snipet 4
 ```
 from std.pathlib import Path
 
@@ -88,7 +89,7 @@ def main() raises:
             var dat = line.split(" ")
             print(t"{data[0]} obtained {Int(data[1]}")
 ```
-### Code Snipet 5 ###
+### Code Snipet 5
 ```
 from std.os import remove
 from std.pathlib import Path
@@ -109,13 +110,13 @@ def main() raises:
 ## Security and Privacy
 Penggunaan context manager membantu mengurangi risiko sumber daya file tetap terbuka setelah proses selesai. Selain itu, pemeriksaan keberadaan file sebelum penghapusan dapat mencegah operasi yang tidak sesuai dengan kondisi sistem berkas.
 
-## Technical Summary ##
+## Technical Summary
 Tidak ada
 
-## Spesifications ##
+## Spesifications
 Tidak ada
 
-## Compatibility ##
+## Compatibility
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Memiliki fasilitas pengelolaan file melalui pathlib, open(), dan pernyataan with |
@@ -124,5 +125,5 @@ Tidak ada
 | Mojo Standard Library | Menyediakan Path, FileHandle, remove(), dan TemporaryDirectory untuk operasi file |
 | Text File | Dapat digunakan sebagai media penyimpanan teks yang dibaca dan ditulis oleh program Mojo |
 
-## Reference ##
+## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
