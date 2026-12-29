@@ -1,16 +1,17 @@
 ---
-Date: 28 Desember 2026
-Title: Remedial Algoritma dan Struktur Data
-Sorts: 5
-Terms: Tour of Mojo (Introduction) - Mojo
-Owner: Saiful Ali
-Description: Pengenalan bahasa Mojo, Karakteristik, tujuan pengembangan, serta hubungannya dengan bahasa pemrograman Python
+date: 28 Desember 2026
+title: Remedial Algoritma dan Struktur Data
+group: Mojo
+sorts: 5
+terms: Tour of Mojo (Introduction) - Mojo
+owner: Saiful Ali
+description: Pengenalan bahasa Mojo, Karakteristik, tujuan pengembangan, serta hubungannya dengan bahasa pemrograman Python
 ---
 
-## General ##
+## General
 Introduction merupakan pengantar untuk memahami fitur-fitur utama yang akab dipelajari dalam bahasa pemrograman Mojo. Mojo memiliki karakteristik bahasa pemrograman sistem modern, seperti sistem tipe data yang kuat, keamanan memori, dan kemampuan metaprogramming pada waktu kompilasi. Mencakup nilai dan tipe data, pengolahan teks, koleksi fungsi, penanganan kesalahan, pengelolaan file, struct, serta ownership.
 
-## Attribute ##
+## Attribute
 | Attribute | Penjelasan |
 |:---|:---:|
 | High Performance | Dirancang untuk mendukung program dengan kebutuhan komputasi berkinerja tinggi |
@@ -21,20 +22,21 @@ Introduction merupakan pengantar untuk memahami fitur-fitur utama yang akab dipe
 | Introperability | Dapat berinteraksi dengan ekosistem Python |
 | System Programming | Mendukung pengembangan program yang membutuhkan kontrol lebih dekat terhadap sistem |
 
-## Example ##
-### Code Snipet 1 ###
+## Example
+
+### Code Snipet 1
 ```
 def main():
     print("Welcome to Mojo")
     print("High-performance programming")
 ```
-### Code Snipet 2 ###
+### Code Snipet 2
 ```
 def main():
     var number: Int = 100
     print(number)
 ```
-### Code Snipet 3 ###
+### Code Snipet 3
 ```
 def main():
     var first = 20
@@ -44,7 +46,7 @@ def main():
     
     print(hasil)
 ```
-### Code Snipet 4 ###
+### Code Snipet 4
 ```
 def main():
     var speed = 120
@@ -54,7 +56,7 @@ def main():
     else:
         print("Normal speed")
 ```
-### Code Snipet 5 ###
+### Code Snipet 5
 ```
 def calculate_square(value: Int) -> Int:
     return value * value
@@ -67,13 +69,13 @@ def main():
 ## Security and Privacy
 Dukungan tipe statis dan pengelolaan memori melalui ownership merupakan bagian dari desain bahasa yang dpat membantu mengurangi beberapa jenis kesalahan pemrograman. Fitur tersebut tidak seara otomatis menjamin keamanan seluruh aplikasi.
 
-## Technical Summary ##
+## Technical Summary
 Tidak ada
 
-## Spesifications ##
+## Spesifications
 Tidak ada
 
-## Compatibility ##
+## Compatibility
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Phyton | Memiliki kemiripan sintaks dan mendukung interoperabilitas|
@@ -82,5 +84,5 @@ Tidak ada
 | CPU | Mojo dapat digunakan untuk pengembangan progra, komputasi pada prosesor |
 | GPU | Mojo ditujukan untuk kebutuhan koputasi berkinerja tinggi, termasuk pengembangan komputasi akselerator |
 
-## Reference ##
+## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
