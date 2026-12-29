@@ -1,210 +1,224 @@
 ---
 date: 2026-12-27 09:00:00 +0700
-title: Kapan nilai menjadi terinisialisasi
-group: Value lifecycle
+title: kapan nilai menjadi terinisialisasi
+group: value lifecycle
 sorts: 24
 terms: programming
-owner: Nayla Dwi Maharani 
-description: Inisialisasi fieldwise dan logical pada struct di Mojo
+owner: nayla dwi maharani
+description: inisialisasi fieldwise dan logical pada struct di mojo
 ---
 
-# **General**
+## General
 Mojo melacak dua jenis inisialisasi pada struct: _fieldwise_ (per field) dan _logical_ (logis). Inisialisasi `Fieldwise` berarti setiap field berisi nilai yang valid. Inisialisasi `logical` berarti instans secara keseluruhan valid dan siap digunakan. `Struct` membutuhkan keduanya sebelum dapat digunakan.
 
-## Dasar Dasar 
+**Dasar Dasar**  
 Anda membuat instans struct dengan memanggil initializer __init__():  
-Kodingan: lihat code snipet 1 di bagian example.  
+Kodingan: lihat code snippet 1 di bagian example.  
 Saat mengonstruksi Siswa, compiler mengalokasikan penyimpanan yang diperlukan dan __init__() menginisialisasi memori tersebut. 
 
-## Inisialisasi fledwise dan logis
-Menginisialisasi langsung ke field memang mengisi data, tetapi tidak membuat instans bisa dipakai:    
-Kodingan: lihat code snipet 3 di bagian Example.  
+**Inisialisasi fledwise dan logis**  
+Menginisialisasi langsung ke field memang mengisi data, tetapi tidak membuat instans bisa dipakai. Kodingan: lihat code snippet 3 di bagian Example.   
+Pada contoh ini semua field berisi nilai valid, tetapi instans tetap dianggap belum terinisialisasi. Mengisi setiap field memenuhi inisialisasi fieldwise, tetapi tanpa menjalankan __init__(), inisialisasi logis belum terpenuhi.   
+Konstruksi nilai dengan initializer untuk memenuhi keduanya. Kodingan: lihat code snippet 4 di bagian Example.  Setelah __init__() selesai, instans aman digunakan.
 
-Pada contoh ini semua field berisi nilai valid, tetapi instans tetap dianggap belum terinisialisasi.   
-Mengisi setiap field memenuhi inisialisasi fieldwise, tetapi tanpa menjalankan __init__(), inisialisasi logis belum terpenuhi. 
-
-Konstruksi nilai dengan initializer untuk memenuhi keduanya:  
-Kodingan: lihat code snipet 4 di bagian Example.  
-Setelah __init__() selesai, instans aman digunakan.
-
-## Di dalam  __init__()
-Di dalam __init__(), self sudah terinisialisasi secara logis, tetapi field-nya belum. Ini kebalikan dari situasi sebelum memanggil __init__(), ketika field terisi tetapi self belum:  
-Kodingan: lihat code snipet 5 di bagian Example.
-
+**Di dalam  __init__()**  
+Di dalam __init__(), self sudah terinisialisasi secara logis, tetapi field-nya belum. Ini kebalikan dari situasi sebelum memanggil __init__(), ketika field terisi tetapi self belum. Kodingan: lihat code snippet 5 di bagian Example.  
 Masuk ke __init__() berarti instans sudah terbentuk. Tanggung jawab Anda untuk mengisi setiap field:  
-Kodingan: lihat code snipet 6 di bagian Example.
-
+Kodingan: lihat code snippet 6 di bagian Example.  
 Signature __init__() tidak harus mencerminkan field struct. Anda bisa memakai parameter, konstanta, atau nilai eksternal:  
-Kodingan: lihat code snipet 7 di bagian Example.
+Kodingan: lihat code snippet 7 di bagian Example.
 
-## Memanggil method
+**Memanggil method**  
 Anda tidak bisa memanggil method sebelum semua field terinisialisasi:  
-Kodingan: lihat code snipet 8 di bagian Example.
+Kodingan: lihat code snippet 8 di bagian Example.  Inisialisasi field hanya bisa dilakukan di method __init__().  Salah satu keuntungan argumen out adalah Anda bisa mengonstruksi dan mengubah nilai yang tidak Movable sebelum mengembalikannya.
 
-Inisialisasi field hanya bisa dilakukan di method __init__().  
-Salah satu keuntungan argumen out adalah Anda bisa mengonstruksi dan mengubah nilai yang tidak Movable sebelum mengembalikannya.
-
-# **Atribut**
+## Atribut
 | Istilah | Keterangan |
 |---|---|
 | `__init__()`      | Initializer yang menyiapkan instans struct |
 | `out self`        | Konvensi argumen untuk nilai yang sedang dikonstruksi |
 | `@fieldwise_init` | Decorator yang membuatkan initializer per field |
 
-# **Example**
-Example 1 : Membuat instans lewat initializer
+## Example
+**Example 1: Membuat instans lewat initializer**  
+**Contoh utama**
+```mojo
+struct Siswa:
+    var nama: String
+    var umur: Int
 
-    struct Siswa:
-        var nama: String
-        var umur: Int
+    def __init__(out self, nama: String, umur: Int):
+        self.nama = nama
+        self.umur = umur
 
-        def __init__(out self, nama: String, umur: Int):
-            self.nama = nama
-            self.umur = umur
-    
-    def main ():
-        var saya = Siswa ("Dewi", 30)
+def main ():
+    var saya = Siswa ("Dewi", 30)
+```
 
-Contoh 1.1 
-    struct Buku:
-        var judul: String
-        var halaman: Int
+**code snippet 1**
+```mojo
+struct Buku:
+    var judul: String
+    var halaman: Int
 
-        def __init__(out self, judul: String, halaman: Int):
-            self.judul = judul
-            self.halaman = halaman
+    def __init__(out self, judul: String, halaman: Int):
+        self.judul = judul
+        self.halaman = halaman
 
-    def main():
-        var novel = Buku("Laskar", 300)
-        print(novel.judul, novel.halaman)
+def main():
+    var novel = Buku("Laskar", 300)
+    print(novel.judul, novel.halaman)
+```
 
-Contoh 1.2
-    struct Mobil:
-        var merek: String
-        var tahun: Int
+**code snippet 2**
+```mojo
+struct Mobil:
+    var merek: String
+    var tahun: Int
 
-        def __init__(out self, merek: String, tahun: Int):
-            self.merek = merek
-            self.tahun = tahun
+    def __init__(out self, merek: String, tahun: Int):
+        self.merek = merek
+        self.tahun = tahun
 
-    def main():
-        var sedan = Mobil("Toyota", 2020)
+def main():
+    var sedan = Mobil("Toyota", 2020)
+```
 
-Contoh 1.3 
-    struct Produk:
-        var label: String
-        var harga: Int
+**code snippet 3**
+```mojo
+struct Produk:
+    var label: String
+    var harga: Int
 
-        def __init__(out self, label: String, harga: Int):
-            self.label = label
-            self.harga = harga
+    def __init__(out self, label: String, harga: Int):
+        self.label = label
+        self.harga = harga
 
-    def main():
-        var barang = Produk("Kopi", 15000)
-        print(barang.label, barang.harga)
+def main():
+    var barang = Produk("Kopi", 15000)
+    print(barang.label, barang.harga)
+```
 
-Contoh 1.4
-    struct Pemain:
-        var julukan: String
-        var skor: Int
+**code snippet 4**
+```mojo
+struct Pemain:
+    var julukan: String
+    var skor: Int
 
-        def __init__(out self, julukan: String, skor: Int):
-            self.julukan = julukan
-            self.skor = skor
+    def __init__(out self, julukan: String, skor: Int):
+        self.julukan = julukan
+        self.skor = skor
 
-    def main():
-        var kiper = Pemain("Andi", 88)
-        print(kiper.julukan, kiper.skor)
+def main():
+    var kiper = Pemain("Andi", 88)
+    print(kiper.julukan, kiper.skor)
+```
 
-Contoh 1.5 
-    struct Kota:
-        var sebutan: String
-        var penduduk: Int
+**code snippet 5**
+```mojo
+struct Kota:
+    var sebutan: String
+    var penduduk: Int
 
-        def __init__(out self, sebutan: String, penduduk: Int):
-            self.sebutan = sebutan
-            self.penduduk = penduduk
+    def __init__(out self, sebutan: String, penduduk: Int):
+        self.sebutan = sebutan
+        self.penduduk = penduduk
 
-    def main():
-        var ibukota = Kota("Bogor", 1000)
-        print(ibukota.sebutan, ibukota.penduduk)
+def main():
+    var ibukota = Kota("Bogor", 1000)
+    print(ibukota.sebutan, ibukota.penduduk)
+```
 
-Example 2 : Memanggil Initializer secara langsung
-
+**Example 2: Memanggil Initializer secara langsung**  
+**Contoh utama**
+```mojo
 var saya: Siswa
 saya = Siswa.__init__("Dewi", 30) # Identical
+```
 
-Contoh 2.1 
-    struct Buku:
-        var judul: String
-        var halaman: Int
+**code snippet 1**
+```mojo
+struct Buku:
+    var judul: String
+    var halaman: Int
 
-        def __init__(out self, judul: String, halaman: Int):
-            self.judul = judul
-            self.halaman = halaman
+    def __init__(out self, judul: String, halaman: Int):
+        self.judul = judul
+        self.halaman = halaman
 
-    def main():
-        var novel: Buku
-        novel = Buku.__init__("Laskar", 300)
-        print(novel.judul, novel.halaman)
+def main():
+    var novel: Buku
+    novel = Buku.__init__("Laskar", 300)
+    print(novel.judul, novel.halaman)
+```
 
-Contoh 2.2
-    struct Mobil:
-        var merek: String
-        var tahun: Int
+**code snippet 2**
+```mojo
+struct Mobil:
+    var merek: String
+    var tahun: Int
 
-        def __init__(out self, merek: String, tahun: Int):
-            self.merek = merek
-            self.tahun = tahun
+    def __init__(out self, merek: String, tahun: Int):
+        self.merek = merek
+        self.tahun = tahun
 
-    def main():
-        var sedan: Mobil
-        sedan = Mobil.__init__("Toyota", 2020)
-        print(sedan.merek, sedan.tahun)
+def main():
+    var sedan: Mobil
+    sedan = Mobil.__init__("Toyota", 2020)
+    print(sedan.merek, sedan.tahun)
+```
 
-Contoh 2.3
-    struct Produk:
-        var label: String
-        var harga: Int
+**code snippet 3**
+```mojo
+struct Produk:
+    var label: String
+    var harga: Int
 
-        def __init__(out self, label: String, harga: Int):
-            self.label = label
-            self.harga = harga
+    def __init__(out self, label: String, harga: Int):
+        self.label = label
+        self.harga = harga
 
-    def main():
-        var barang: Produk
-        barang = Produk.__init__("Kopi", 15000)
-        print(barang.label, barang.harga)
+def main():
+    var barang: Produk
+    barang = Produk.__init__("Kopi", 15000)
+    print(barang.label, barang.harga)
+```
 
-Contoh 2.4
-    struct Pemain:
-        var julukan: String
-        var skor: Int
+**code snippet 4**
+```mojo
+struct Pemain:
+    var julukan: String
+    var skor: Int
 
-        def __init__(out self, julukan: String, skor: Int):
-            self.julukan = julukan
-            self.skor = skor
+    def __init__(out self, julukan: String, skor: Int):
+        self.julukan = julukan
+        self.skor = skor
 
-    def main():
-        var kiper: Pemain
-        kiper = Pemain.__init__("Andi", 88)
-        print(kiper.julukan, kiper.skor)
+def main():
+    var kiper: Pemain
+    kiper = Pemain.__init__("Andi", 88)
+    print(kiper.julukan, kiper.skor)
+```
 
-Contoh 2.5
-    struct Kota:
-        var sebutan: String
-        var penduduk: Int
+**code snippet 5**
+```mojo
+struct Kota:
+    var sebutan: String
+    var penduduk: Int
 
-        def __init__(out self, sebutan: String, penduduk: Int):
-            self.sebutan = sebutan
-            self.penduduk = penduduk
+    def __init__(out self, sebutan: String, penduduk: Int):
+        self.sebutan = sebutan
+        self.penduduk = penduduk
 
-    def main():
-        var ibukota: Kota
-        ibukota = Kota.__init__("Bogor", 1000)
-        print(ibukota.sebutan, ibukota.penduduk)
+def main():
+    var ibukota: Kota
+    ibukota = Kota.__init__("Bogor", 1000)
+    print(ibukota.sebutan, ibukota.penduduk)
+```
 
-Example 3 : Mengisi field tanpa initializer (error)   
+**Example 3: Mengisi field tanpa initializer (error)**  
+**Contoh utama**
+```mojo
 @fieldwise_init  
 struct Siswa(Writable):  
     var nama: String  
@@ -217,8 +231,10 @@ def main():
     print(saya)  # Error  
     # error: 'saya' used with all fields manually initialized
     # but without calling an '__init__' method
+```
 
-Contoh 3.1 (sengaja error)  
+**code snippet 1 (sengaja error)**
+```mojo
 @fieldwise_init
 struct Buku(Writable):
     var judul: String
@@ -229,8 +245,10 @@ def main():
     novel.judul = "Laskar"
     novel.halaman = 300
     print(novel)  # Error
+```
 
-Contoh 3.2 (sengaja error)   
+**code snippet 2 (sengaja error)**
+```mojo
 @fieldwise_init
 struct Mobil(Writable):
     var merek: String
@@ -241,8 +259,10 @@ def main():
     sedan.merek = "Toyota"
     sedan.tahun = 2020
     print(sedan)  # Error
+```
 
-Contoh 3.3 (sengaja error)  
+**code snippet 3 (sengaja error)**
+```mojo
 @fieldwise_init
 struct Produk(Writable):
     var label: String
@@ -253,8 +273,10 @@ def main():
     barang.label = "Kopi"
     barang.harga = 15000
     print(barang)  # Error
+```
 
-Contoh 3.4 (sengaja error)  
+**code snippet 4 (sengaja error)**
+```mojo
 @fieldwise_init
 struct Pemain(Writable):
     var julukan: String
@@ -265,8 +287,10 @@ def main():
     kiper.julukan = "Andi"
     kiper.skor = 88
     print(kiper)  # Error
+```
 
-Contoh 3.5 (sengaja error)  
+**code snippet 5 (sengaja error)**
+```mojo
 @fieldwise_init
 struct Kota(Writable):
     var sebutan: String
@@ -277,13 +301,19 @@ def main():
     ibukota.sebutan = "Bogor"
     ibukota.penduduk = 1000
     print(ibukota)  # Error
+```
 
-Example 4 : Membuat nilai dengan initializer  
+**Example 4: Membuat nilai dengan initializer**
+
+**Contoh utama**
+```mojo
 var saya: Siswa      # Not initialized
 saya = Siswa("Dewi", 30)  # Logically and fieldwise initialized after call
 print(saya)
+```
 
-Contoh 4.1  
+**code snippet 1**
+```mojo
 @fieldwise_init
 struct Buku(Writable):
     var judul: String
@@ -293,8 +323,10 @@ def main():
     var novel: Buku      # Belum terinisialisasi
     novel = Buku("Laskar", 300)  # Sudah terinisialisasi
     print(novel)
+```
 
-Contoh 4.2  
+**code snippet 2**
+```mojo
 @fieldwise_init
 struct Mobil(Writable):
     var merek: String
@@ -304,8 +336,10 @@ def main():
     var sedan: Mobil      # Belum terinisialisasi
     sedan = Mobil("Toyota", 2020)  # Sudah terinisialisasi
     print(sedan)
+```
 
-Contoh 4.3  
+**code snippet 3**
+```mojo
 @fieldwise_init
 struct Produk(Writable):
     var label: String
@@ -315,8 +349,10 @@ def main():
     var barang: Produk      # Belum terinisialisasi
     barang = Produk("Kopi", 15000)  # Sudah terinisialisasi
     print(barang)
+```
 
-Contoh 4.4
+**code snippet 4**
+```mojo
 @fieldwise_init
 struct Pemain(Writable):
     var julukan: String
@@ -326,8 +362,10 @@ def main():
     var kiper: Pemain      # Belum terinisialisasi
     kiper = Pemain("Andi", 88)  # Sudah terinisialisasi
     print(kiper)
+```
 
-Contoh 4.5
+**code snippet 5**
+```mojo
 @fieldwise_init
 struct Kota(Writable):
     var sebutan: String
@@ -337,9 +375,11 @@ def main():
     var ibukota: Kota      # Belum terinisialisasi
     ibukota = Kota("Bogor", 1000)  # Sudah terinisialisasi
     print(ibukota)
+```
 
-Example 5
-Di dalam __init__() 
+**Example 5: Di dalam __init__()**  
+**Contoh utama**
+```mojo
 def __init__(out self, nama: String, umur: Int):
     # At this point:
     # - Logically initialized (self is valid as an instance)
@@ -349,8 +389,10 @@ def __init__(out self, nama: String, umur: Int):
     self.umur = umur
 
     # Now both logically and fieldwise initialized
+```
 
-Contoh 5.1  
+**code snippet 1**
+```mojo
 struct Buku:
     var judul: String
     var halaman: Int
@@ -363,8 +405,10 @@ struct Buku:
 
 def main():
     print(Buku("Laskar", 300).judul)
+```
 
-Contoh 5.2  
+**code snippet 2**
+```mojo
 struct Mobil:
     var merek: String
     var tahun: Int
@@ -377,8 +421,10 @@ struct Mobil:
 
 def main():
     print(Mobil("Toyota", 2020).merek)
+```
 
-Contoh 5.3  
+**code snippet 3**
+```mojo
 struct Produk:
     var label: String
     var harga: Int
@@ -391,8 +437,10 @@ struct Produk:
 
 def main():
     print(Produk("Kopi", 15000).label)
+```
 
-Contoh 5.4  
+**code snippet 4**
+```mojo
 struct Pemain:
     var julukan: String
     var skor: Int
@@ -405,8 +453,10 @@ struct Pemain:
 
 def main():
     print(Pemain("Andi", 88).julukan)
+```
 
-Contoh 5.5  
+**code snippet 5**
+```mojo
 struct Kota:
     var sebutan: String
     var penduduk: Int
@@ -419,13 +469,18 @@ struct Kota:
 
 def main():
     print(Kota("Bogor", 1000).sebutan)
+```
 
-Example 6 : Field belum terisi (error)
+**Example 6: Field belum terisi (error)**  
+**Contoh utama**
+```mojo
 def __init__(out self, nama: String, umur: Int):
     self.nama = nama
     # Error: field 'umur' not initialized in __init__
+```
 
-Contoh 6.1 (sengaja error)
+**code snippet 1 (sengaja error)**
+```mojo
 struct Buku:
     var judul: String
     var halaman: Int
@@ -436,8 +491,10 @@ struct Buku:
 
 def main():
     _ = Buku("Laskar", 300)
+```
 
-Contoh 6.2 (sengaja error)
+**code snippet 2 (sengaja error)**
+```mojo
 struct Mobil:
     var merek: String
     var tahun: Int
@@ -448,8 +505,10 @@ struct Mobil:
 
 def main():
     _ = Mobil("Toyota", 2020)
+```
 
-Contoh 6.3 (sengaja error)
+**code snippet 3 (sengaja error)**
+```mojo
 struct Produk:
     var label: String
     var harga: Int
@@ -460,8 +519,10 @@ struct Produk:
 
 def main():
     _ = Produk("Kopi", 15000)
+```
 
-Contoh 6.4 (sengaja error)
+**code snippet 4 (sengaja error)**
+```mojo
 struct Pemain:
     var julukan: String
     var skor: Int
@@ -472,8 +533,10 @@ struct Pemain:
 
 def main():
     _ = Pemain("Andi", 88)
+```
 
-Contoh 6.5 (sengaja error)
+**code snippet 5 (sengaja error)**
+```mojo
 struct Kota:
     var sebutan: String
     var penduduk: Int
@@ -484,8 +547,11 @@ struct Kota:
 
 def main():
     _ = Kota("Bogor", 1000)
+```
 
-Exxample 7 : Sumber nilai untuk field
+**Example 7: Sumber nilai untuk field**  
+**Contoh utama**
+```mojo
 # Parameters can be used to initialize fields
 self._gudang = List[T](capacity=Jumlah)
 
@@ -496,8 +562,10 @@ self.teks = ""
 from std.math import pi
 self.sudut_awal = pi / 2.0
 self.id_unik = MyUUIDImplementation.uuid()
+```
 
-Contoh 7.1  
+**code snippet 1**
+```mojo
 from std.math import pi
 struct Antrean:
     var _antrean: List[Int]
@@ -511,8 +579,10 @@ struct Antrean:
 
 def main():
     print(Antrean().sudut_putar)
+```
 
-Contoh 7.2  
+**code snippet 2**
+```mojo
 from std.math import pi
 struct Rak:
     var _rak: List[Int]
@@ -526,8 +596,10 @@ struct Rak:
 
 def main():
     print(Rak().sudut_buka)
+```
 
-Contoh 7.3  
+**code snippet 3**
+```mojo
 from std.math import pi
 struct Gudang:
     var _stok: List[Int]
@@ -541,8 +613,10 @@ struct Gudang:
 
 def main():
     print(Gudang().arah)
+```
 
-Contoh 7.4  
+**code snippet 4**
+```mojo
 from std.math import pi
 struct Daftar:
     var _isi: List[Int]
@@ -556,8 +630,10 @@ struct Daftar:
 
 def main():
     print(Daftar().kemiringan)
+```
 
-Contoh 7.5  
+**code snippet 5**
+```mojo
 from std.math import pi
 struct Loker:
     var _kotak: List[Int]
@@ -571,14 +647,19 @@ struct Loker:
 
 def main():
     print(Loker().rotasi)
+```
 
-Example 8 : Memanggil method di __init__() (error)
+**Example 8: Memanggil method di __init__() (error)**  
+**Contoh utama**
+```mojo
 def __init__(out self, nama: String):
     self.sapa()      # Error: self not fully initialized
     self.nama = nama
     self.sapa()      # OK: all fields initialized
+```
 
-Contoh 8.1 (sengaja error)  
+**code snippet 1 (sengaja error)**
+```mojo
 struct Buku:
     var judul: String
     var halaman: Int
@@ -594,8 +675,10 @@ struct Buku:
 
 def main():
     _ = Buku("Laskar")
+```
 
-Contoh 8.2 (sengaja error)  
+**code snippet 2 (sengaja error)**
+```mojo
 struct Mobil:
     var merek: String
     var tahun: Int
@@ -611,8 +694,10 @@ struct Mobil:
 
 def main():
     _ = Mobil("Toyota")
+```
 
-Contoh 8.3 (sengaja error)  
+**code snippet 3 (sengaja error)**
+```mojo
 struct Produk:
     var label: String
     var harga: Int
@@ -628,8 +713,10 @@ struct Produk:
 
 def main():
     _ = Produk("Kopi")
+```
 
-Contoh 8.4 (sengaja error)  
+**code snippet 4 (sengaja error)**
+```mojo
 struct Pemain:
     var julukan: String
     var skor: Int
@@ -645,8 +732,10 @@ struct Pemain:
 
 def main():
     _ = Pemain("Andi")
+```
 
-Contoh 8.5 (sengaja error)  
+**code snippet 5 (sengaja error)**
+```mojo
 struct Kota:
     var sebutan: String
     var penduduk: Int
@@ -662,20 +751,25 @@ struct Kota:
 
 def main():
     _ = Kota("Bogor")
+```
 
+## Security and Privacy
+Tidak ada dampak khusus
 
-# Security and Privacy 
-Dari sisi keamanan kode, compiler tidak mengizinkan method dipanggil sebelum semua field terinisialisasi.
-
-# Technical Summary 
+## Technical Summary
 Memanggil Siswa("Dewi", 30) adalah bentuk ringkas dari pemanggilan initializer. Mengisi field satu per satu tanpa menjalankan __init__() tidak membuat instans dianggap terinisialisasi. 
 
-# Spesifications 
+## Specifications
 Bahasa: Mojo
 Berlaku pada: inisialisasi struct
 Semua field wajib diisi oleh initializer
 
-# Compability 
+## Compatibility
+**Technology / Platform:**   
+Linux (Bare Metal / VM).
 
-# Reference 
-Mojo Manual: When values become initialized (Modular, Apache 2.0 with LLVM Exceptions).
+**Compatibility & Support Notes:**   
+Mendukung penuh debugging Mojo, crash traces, dan error traces dari lokasi terjadinya error hingga fungsi `main()`. Memerlukan library `libncurses6` (`libncurses.so.6`).
+
+## Reference
+    Mojo Manual: When values become initialized (https://mojolang.org/docs/manual/lifecycle/initialization/).
