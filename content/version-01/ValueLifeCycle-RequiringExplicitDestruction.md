@@ -12,56 +12,42 @@ description: tipe yang nilainya wajib dihancurkan secara sengaja
 Biasanya Mojo otomatis menghancurkan nilai setelah pemakaian terakhirnya. Penghancuran eksplisit memungkinkan sebuah tipe keluar dari perilaku itu dan mewajibkan nilainya dihancurkan secara sengaja. Tipe semacam ini disebut tipe yang dihancurkan secara eksplisit, kadang disebut linear type. Untuk mewajibkannya, keluarkan tipe dari Deinitable dengan menambahkan not Deinitable ke daftar kesesuaian. Kodingan: lihat code snippet 1 di bagian Example.
 Sediakan method deinitializer bernama yang memakai konvensi argumen deinit self. Nilai yang wajib dihancurkan eksplisit harus dikonsumsi oleh deinitializer bernama atau dialihkan keluar dari scope. Jika tidak, compiler melaporkan error.
 
-**Kapan memakai penghancuran eksplisit**
+**Kapan memakai penghancuran eksplisit**  
 Pilih penghancuran eksplisit jika pembersihan harus dikendalikan dalam kode. Kasus umum:
-Pembersihan bisa gagal dan butuh penanganan error. Ada beberapa jalur pembersihan. Urutan operasi pembersihan penting. Pembersihan mahal dan harus disengaja.
-
+Pembersihan bisa gagal dan butuh penanganan error. Ada beberapa jalur pembersihan. Urutan operasi pembersihan penting. Pembersihan mahal dan harus disengaja.  
 Contoh:
 Kodingan: lihat code snippet 2 di bagian Example.
 
-**Deinitializer yang bisa raise**
-__deinit__() tidak boleh raise; compiler menolak kata kunci raises padanya. Deinitializer bernama boleh raise, sehingga kegagalan pembersihan bisa dilaporkan ke pemanggil.
-Karena deinit self mengonsumsi nilai saat dipanggil, binding-nya sudah terpakai baik pemanggilan berhasil maupun raise. Pemanggil tidak bisa memanggil deinitializer lain pada instans yang sama.
-Jika tipe memiliki field yang harus dihancurkan eksplisit, deinitializer harus membereskannya sebelum raise. Field yang bisa dihancurkan implisit dibersihkan saat unwinding.
+**Deinitializer yang bisa raise**  
+__deinit__() tidak boleh raise; compiler menolak kata kunci raises padanya. Deinitializer bernama boleh raise, sehingga kegagalan pembersihan bisa dilaporkan ke pemanggil. Karena deinit self mengonsumsi nilai saat dipanggil, binding-nya sudah terpakai baik pemanggilan berhasil maupun raise. Pemanggil tidak bisa memanggil deinitializer lain pada instans yang sama. Jika tipe memiliki field yang harus dihancurkan eksplisit, deinitializer harus membereskannya sebelum raise. Field yang bisa dihancurkan implisit dibersihkan saat unwinding.
 
-**Pesan error kustom**
-Tambahkan pesan pada penolakan dengan else agar diagnostik compiler lebih jelas:
-Kodingan: lihat code snippet 3 di bagian Example.
+**Pesan error kustom**  
+Tambahkan pesan pada penolakan dengan else agar diagnostik compiler lebih jelas. Kodingan: lihat code snippet 3 di bagian Example. Buat pesan yang bisa ditindaklanjuti dan ikuti praktik baik Mojo: call dengan huruf kecil, nama method dan fungsi dalam tanda kutip tunggal, sertakan tanda kurung, dan tanpa titik di akhir.
 
-Buat pesan yang bisa ditindaklanjuti dan ikuti praktik baik Mojo: call dengan huruf kecil, nama method dan fungsi dalam tanda kutip tunggal, sertakan tanda kurung, dan tanpa titik di akhir.
-
-**Kode berparameter dan penghancuran eksplisit**
+**Kode berparameter dan penghancuran eksplisit**  
 Kode berparameter dengan constraint luas seperti AnyType dan Movable bisa menerima nilai yang dihancurkan implisit maupun eksplisit. Namun kode itu tidak bisa menghancurkan nilai yang butuh penghancuran eksplisit kecuali dalam kondisi tertentu.
 Pola-pola utamanya:
 Kodingan: lihat code snippet 4 di bagian Example.
 
-**Tipe contoh**
+**Tipe contoh**  
 Contoh berikut memakai dua tipe: Dasar dihancurkan secara implisit, sedangkan Penghitung wajib dihancurkan eksplisit.
 Kodingan: lihat code snippet 5 di bagian Example.
 
-**Pass-through parametrik**
-Fungsi pass-through berparameter tidak perlu tahu model penghancuran nilainya. Pemanggil tetap bertanggung jawab mengakhiri lifetime:
-Kodingan: lihat code snippet 6 di bagian Example.
+**Pass-through parametrik**  
+Fungsi pass-through berparameter tidak perlu tahu model penghancuran nilainya. Pemanggil tetap bertanggung jawab mengakhiri lifetime. Kodingan: lihat code snippet 6 di bagian Example.Karena fungsi tidak mempertahankan kepemilikan, ia tidak perlu tahu cara menghancurkannya. Kodingan: lihat code snippet 7 di bagian Example.
 
-Karena fungsi tidak mempertahankan kepemilikan, ia tidak perlu tahu cara menghancurkannya:
-Kodingan: lihat code snippet 7 di bagian Example.
-
-**Konsumsi parametrik: Movable**
-Berikan deinitializer ke fungsi berparameter agar ia tahu cara mengonsumsi nilai Movable apa pun. Pemanggil bisa mengalihkan nilai atau salinannya dengan yakin bahwa nilai itu tidak akan ditelantarkan.
-Kodingan: lihat code snippet 8 di bagian Example.
-
+**Konsumsi parametrik: Movable**  
+Berikan deinitializer ke fungsi berparameter agar ia tahu cara mengonsumsi nilai Movable apa pun. Pemanggil bisa mengalihkan nilai atau salinannya dengan yakin bahwa nilai itu tidak akan ditelantarkan. Kodingan: lihat code snippet 8 di bagian Example.  
 Setiap tipe yang dihancurkan eksplisit memiliki kumpulan method deinitializer yang tidak diketahui, sehingga kode parametrik tidak bisa mengantisipasinya. Lambda membantu meneruskan deinitializer khusus tipe ke fungsi konsumen.
 Contoh untuk nilai Penghitung:
 Kodingan: lihat code snippet 9 di bagian Example.
 
-**Konsumsi parametrik: Deinitable**
-Setiap tipe Deinitable memiliki __deinit__(), baik yang Anda tulis maupun yang disintesis Mojo. Karena namanya selalu sama, satu lambda generik, pemakai_implisit, bisa mengonsumsi semuanya:
-Kodingan: lihat code snippet 10 di bagian Example.
-
+**Konsumsi parametrik: Deinitable**  
+Setiap tipe Deinitable memiliki __deinit__(), baik yang Anda tulis maupun yang disintesis Mojo. Karena namanya selalu sama, satu lambda generik, pemakai_implisit, bisa mengonsumsi semuanya. Kodingan: lihat code snippet 10 di bagian Example.  
 Contoh untuk nilai Dasar:
 Kodingan: lihat code snippet 11 di bagian Example.
 
-**Terkait**
+**Terkait**  
 Penghancuran nilai otomatis
 AnyType: trait dasar semua tipe
 Deinitable: trait untuk tipe yang bisa dideinisialisasi otomatis
@@ -76,8 +62,7 @@ Deinitable: trait untuk tipe yang bisa dideinisialisasi otomatis
 | `_` | Discard pattern untuk memperpanjang lifetime |
 
 ## Example
-**Example 1: Tipe dengan deinitializer bernama**
-
+**Example 1: Tipe dengan deinitializer bernama**  
 **Contoh utama**
 ```mojo
 @fieldwise_init
@@ -168,8 +153,7 @@ def main():
 
 ```
 
-**Example 2: Beberapa jalur dan urutan pembersihan**
-
+**Example 2: Beberapa jalur dan urutan pembersihan**  
 **Contoh utama**
 ```mojo
 # Beberapa jalur pembersihan
@@ -302,8 +286,7 @@ def main() raises:
 
 ```
 
-**Example 3: Pesan error kustom**
-
+**Example 3: Pesan error kustom**  
 **Contoh utama**
 ```mojo
 struct PegangBerkas(
@@ -427,8 +410,7 @@ def main():
 
 ```
 
-**Example 4: Pola utama dalam kode berparameter**
-
+**Example 4: Pola utama dalam kode berparameter**  
 **Contoh utama**
 ```mojo
 # Error jika T wajib dihancurkan eksplisit
@@ -581,8 +563,7 @@ def main():
 
 ```
 
-**Example 5: Tipe contoh: implisit dan eksplisit**
-
+**Example 5: Tipe contoh: implisit dan eksplisit**  
 **Contoh utama**
 ```mojo
 from std.memory import Allocation, Layout, alloc, dealloc
@@ -721,8 +702,7 @@ def main():
 
 ```
 
-**Example 6: Fungsi pass-through**
-
+**Example 6: Fungsi pass-through**  
 **Contoh utama**
 ```mojo
 def lewatkan[T: Movable](var nilai: T) -> T:
@@ -791,8 +771,7 @@ def main():
 
 ```
 
-**Example 7: Memakai pass-through**
-
+**Example 7: Memakai pass-through**  
 **Contoh utama**
 ```mojo
 var hitung = Penghitung(3)
@@ -940,8 +919,7 @@ def main():
 
 ```
 
-**Example 8: Fungsi konsumen**
-
+**Example 8: Fungsi konsumen**  
 **Contoh utama**
 ```mojo
 def metode_konsumsi[
@@ -1047,8 +1025,7 @@ def main():
 
 ```
 
-**Example 9: Konsumsi tipe eksplisit dengan lambda**
-
+**Example 9: Konsumsi tipe eksplisit dengan lambda**  
 **Contoh utama**
 ```mojo
 var hitung = Penghitung(2)
@@ -1154,8 +1131,7 @@ def main():
 
 ```
 
-**Example 10: Lambda generik untuk tipe Deinitable**
-
+**Example 10: Lambda generik untuk tipe Deinitable**  
 **Contoh utama**
 ```mojo
 # Berlaku untuk semua tipe Deinitable
@@ -1245,8 +1221,7 @@ def main():
 
 ```
 
-**Example 11: Konsumsi tipe Dasar**
-
+**Example 11: Konsumsi tipe Dasar**  
 **Contoh utama**
 ```mojo
 var dasar = Dasar("Dunia")
@@ -1375,8 +1350,11 @@ Mojo menentukan pemakaian terakhir setiap nilai saat kompilasi, lalu memanggil _
     Cakupan: penghancuran nilai dan lifetime
 
 ## Compatibility
-**Technology / Platform:** Linux (Bare Metal / VM).
+**Technology / Platform:**  
+Linux (Bare Metal / VM).
 
-**Compatibility & Support Notes:** Full support for Mojo debugging, crash traces, and error traces from the error location to `main()`. Requires `libncurses6` (`libncurses.so.6`).
+**Compatibility & Support Notes:**   
+Full support for Mojo debugging, crash traces, and error traces from the error location to `main()`. Requires `libncurses6` (`libncurses.so.6`).
+
 ## Reference
-Mojo Manual: Automatic value destruction (https://mojolang.org/docs/manual/lifecycle/explicit-destroy/)
+    Mojo Manual: Automatic value destruction (https://mojolang.org/docs/manual/lifecycle/explicit-destroy/)
