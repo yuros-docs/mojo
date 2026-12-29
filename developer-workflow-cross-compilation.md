@@ -3,7 +3,7 @@ title: "Compilation di Mojo"
 group: "Developer Workflow"
 sorts: 3
 terms: "programing"
-owner: lulu
+owner: "Lulu Sholihatul Haya"
 description: "Panduan ringkas mengenai proses kompilasi kode Mojo menjadi file executable (binary) yang siap dijalankan."
 
 ## General
