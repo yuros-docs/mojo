@@ -1,62 +1,48 @@
 ---
 date: 2026-12-28 09:00:00 +0700
-title: Masa Hidup, asal usul, dan referensi
-group: Value Ownership
+title: masa hidup, asal usul, dan referensi
+group: value Ownership
 sorts: 18
 terms: programming
-owner: Nayla Dwi Maharani 
-description: Cara Mojo melacak lifetime dan referensi memakai origin.
+owner: nayla dwi maharani 
+description: cara Mojo melacak lifetime dan referensi memakai origin.
 ---
 
-# **General**
-Compiler Mojo menyertakan pemeriksa masa pakai (lifetime checker), yaitu sebuah tahapan compiler yang menganalisis aliran data melalui program anda. Ia mengidentifikasi kapan variabel valid dan menyisipkan panggilan deinitializer ketika masa pakai variabel berakhir.
+## General
+Compiler Mojo menyertakan pemeriksa masa pakai (lifetime checker), yaitu sebuah tahapan compiler yang menganalisis aliran data melalui program anda. Ia mengidentifikasi kapan variabel valid dan menyisipkan panggilan deinitializer ketika masa pakai variabel berakhir.  
 Compiler Mojo menggunakan nilai khusus yang disebut origin untuk melacak lifetime variabel dan validitas referensi. Origin menjawab dua pertanyaan : 
     - variabel mana yang "Memiliki" nilai ini ? 
     - Apakah nilai bisa diubah lewat referensi ini ?
+  
 Perhatikan kode berikut : 
-Kodingan code snipet 1 dibagian example.
-
-Baris var nama: String = "Dewi" mendeklarasikan variabel dengan pengenal nama dan ruang penyimpanan logis untuk sebuah String. Saat nama diteruskan ke cetak_teks(), fungsi menerima referensi immutable ke nilainya. Jadi nama dan teks merujuk ke ruang penyimpanan logis yang sama, dan keduanya memiliki origin yang dipakai compiler untuk menganalisisnya.
-
-Pelacakan origin dan pemeriksaan lifetime dilakukan saat kompilasi, sehingga origin tidak melacak ruang penyimpanan fisik variabel nama. Origin melacak variabel secara simbolik, berdasarkan nama. Lifetime checker menganalisis setiap badan fungsi secara terpisah. Saat menemui pemanggilan fungsi, ia tidak melihat badan fungsi itu, hanya signature-nya. Signature adalah kontrak yang menunjukkan bagaimana nilai dan referensi mengalir masuk dan keluar. Dengan melacak aliran data yang dimiliki di dalam fungsi, compiler mengetahui lifetime nilai-nilainya.
+Kodingan code snipet 1 dibagian example.  
+Baris var nama: String = "Dewi" mendeklarasikan variabel dengan pengenal nama dan ruang penyimpanan logis untuk sebuah String. Saat nama diteruskan ke cetak_teks(), fungsi menerima referensi immutable ke nilainya. Jadi nama dan teks merujuk ke ruang penyimpanan logis yang sama, dan keduanya memiliki origin yang dipakai compiler untuk menganalisisnya.  
+Pelacakan origin dan pemeriksaan lifetime dilakukan saat kompilasi, sehingga origin tidak melacak ruang penyimpanan fisik variabel nama. Origin melacak variabel secara simbolik, berdasarkan nama. Lifetime checker menganalisis setiap badan fungsi secara terpisah. Saat menemui pemanggilan fungsi, ia tidak melihat badan fungsi itu, hanya signature-nya. Signature adalah kontrak yang menunjukkan bagaimana nilai dan referensi mengalir masuk dan keluar. Dengan melacak aliran data yang dimiliki di dalam fungsi, compiler mengetahui lifetime nilai-nilainya.  
 
 Biasanya origin ditangani otomatis oleh compiler. Namun kadang Anda perlu berurusan langsung dengannya:
     - Saat bekerja dengan referensi, terutama argumen ref dan nilai kembalian ref.
-    - Saat bekerja dengan tipe seperti Pointer atau Span yang diparameterisasi dengan origin data yang dirujuknya. 
+    - Saat bekerja dengan tipe seperti Pointer atau Span yang diparameterisasi dengan origin data yang dirujuknya.   
+  
+**Bekerja dengan origin**  
+Nilai origin sebagian besar dibuat oleh compiler, jadi anda tidak bisa membuat origin sendiri. Biasanya anda menurunkan origin dari nilai yang sudah ada.   
 
-## Bekerja dengan origin 
-Nilai origin sebagian besar dibuat oleh compiler, jadi anda tidak bisa membuat origin sendiri. Biasanya anda menurunkan origin dari nilai yang sudah ada. 
+**Tipe origin**  
+Mojo menyediakan sebuah struct dan sejumlah alias tipe (nilai comptime) untuk menyatakan tipe origin. Sesuai namanya, ImmOrigin dan MutOrigin mewakili origin immutable dan mutable. Kodingan: lihat code snipet 2 di bagian Example. Atau gunakan struct Origin untuk origin dengan mutabilitas parametrik. Kodingan: lihat code snipet 3 di bagian Example.    
+Tipe origin membawa mutabilitas referensi sebagai nilai parameter boolean. Mutabilitasnya bisa tetap, atau bergantung pada parameter dari API yang membungkusnya.  
+Parameter bisa_ubah di sini adalah parameter infer-only. Nilai origin juga sering diinferensi. Contohnya, kode berikut membuat Pointer ke nilai yang ada tanpa menyebut origin; origin diinferensi dari nilai tersebut.  Kodingan: lihat code snipet 4 di bagian Example.  
 
-## Tipe origin 
-Mojo menyediakan sebuah struct dan sejumlah alias tipe (nilai comptime) untuk menyatakan tipe origin. Sesuai namanya, ImmOrigin dan MutOrigin mewakili origin immutable dan mutable:
-
-Kodingan: lihat code snipet 2 di bagian Example.
-
-Atau gunakan struct Origin untuk origin dengan mutabilitas parametrik:
-
-Kodingan: lihat code snipet 3 di bagian Example.
-
-Tipe origin membawa mutabilitas referensi sebagai nilai parameter boolean. Mutabilitasnya bisa tetap, atau bergantung pada parameter dari API yang membungkusnya.
-
-Parameter bisa_ubah di sini adalah parameter infer-only. Nilai origin juga sering diinferensi. Contohnya, kode berikut membuat Pointer ke nilai yang ada tanpa menyebut origin; origin diinferensi dari nilai tersebut.
-
-Kodingan: lihat code snipet 4 di bagian Example.
-
-## Nilai origin 
-Sebagian besar nilai origin dibuat compiler. Anda bisa menyatakannya dengan beberapa cara:
-
+**Nilai origin**  
+Sebagian besar nilai origin dibuat compiler. Anda bisa menyatakannya dengan beberapa cara:  
     - Origin statis. Nilai ImmStaticOrigin mewakili nilai immutable yang hidup selama program berjalan. Literal string memiliki ImmStaticOrigin.
     - Origin turunan. Fungsi ajaib origin_of() mengembalikan origin dari nilai yang diberikan.
     - Origin hasil inferensi. Parameter inferensi bisa menangkap origin dari nilai yang dikirim ke fungsi.
     - Origin tak terlacak. MutUnsafeUntrackedOrigin dan ImmUnsafeUntrackedOrigin mewakili memori yang tidak dimiliki nilai Mojo mana pun, misalnya memori dari pustaka C. Lifetime checker tidak melacaknya.
     - Origin wildcard. ImmUnsafeAnyOrigin dan MutUnsafeAnyOrigin adalah kasus khusus yang menandakan referensi yang mungkin mengakses nilai hidup mana pun.
 
-## Origin Statis 
-Gunakan ImmStaticOrigin untuk nilai yang ada sepanjang program berjalan.
+**Origin Statis**  
+Gunakan ImmStaticOrigin untuk nilai yang ada sepanjang program berjalan. Contohnya, method as_string_slice() milik StringLiteral mengembalikan StringSpan yang menunjuk ke literal aslinya. Literal string bersifat statis: dialokasikan saat kompilasi dan tidak pernah dihancurkan. Karena itu span-nya dibuat dengan origin immutable statis.
 
-Contohnya, method as_string_slice() milik StringLiteral mengembalikan StringSpan yang menunjuk ke literal aslinya. Literal string bersifat statis: dialokasikan saat kompilasi dan tidak pernah dihancurkan. Karena itu span-nya dibuat dengan origin immutable statis.
-
-## Origin turunan 
+**Origin turunan**  
 Gunakan operator origin_of(value) untuk mendapatkan origin sebuah nilai. Argumennya boleh ekspresi apa pun yang menghasilkan:
 
     - Sebuah nilai origin.
@@ -76,7 +62,7 @@ Anda juga bisa memberi beberapa ekspresi ke origin_of() untuk menyatakan union d
 
 <a id="union-origin"></a>
 
-## Union Origin
+**Union Origin**  
 Jika fungsi mengembalikan referensi atau pointer yang bisa berasal dari salah satu dari beberapa origin, nyatakan origin-nya sebagai union dari semua kemungkinan.
 
 Union dua origin atau lebih menghasilkan origin baru yang merujuk semua origin asal untuk keperluan perpanjangan lifetime (union origin a dan b memperpanjang lifetime keduanya). Union bersifat mutable jika dan hanya jika semua origin penyusunnya mutable.
@@ -84,34 +70,29 @@ Union dua origin atau lebih menghasilkan origin baru yang merujuk semua origin a
 Sebuah referensi dikonversi secara implisit ke referensi yang origin-nya mencakup origin miliknya, misalnya dari origin_of(a) ke origin_of(a, b). Ini selalu aman karena origin baru menjaga lebih banyak nilai tetap hidup. Konversi sebaliknya membuang sebuah nilai dari origin, sehingga compiler bisa menghancurkan nilai itu saat referensi masih menunjuknya. Mojo tidak pernah melakukan konversi itu secara implisit:
 
 Kodingan: lihat code snipet 7 di bagian Example.
-
 Lihat contohnya di Nilai kembalian dengan union origin.
 
-## Origin hasil inferensi 
+**Origin hasil inferensi**  
 Karena origin adalah parameter, compiler bisa menginferensi nilainya dari argumen fungsi atau method, seperti dijelaskan di inferensi parameter. Ini memungkinkan fungsi mengembalikan nilai dengan origin yang sama dengan argumennya. Lihat bagian argumen ref.
 
-## Origin tak terlacak 
+**Origin tak terlacak**  
 MutUnsafeUntrackedOrigin dan ImmUnsafeUntrackedOrigin dipakai untuk memori yang tidak dimiliki nilai Mojo mana pun, misalnya memori dari pustaka C, alamat perangkat keras tetap, atau memori heap yang Anda alokasikan dan bebaskan sendiri.
 
 Origin tak terlacak adalah origin kosong, sama dengan origin_of(). Lifetime checker menjaga semua nilai dalam origin suatu referensi tetap hidup, sehingga referensi berorigin kosong tidak menjaga nilai apa pun. Checker juga tidak bisa menegakkan eksklusivitas argumen. Itulah sebabnya namanya diawali Unsafe: Anda, bukan compiler, yang harus memastikan memori hidup lebih lama daripada semua pemakaian referensinya.
 
-Hanya konversi eksplisit yang memberi origin tak terlacak pada referensi ke nilai Mojo, misalnya Pointer.unsafe_origin_cast(), rebind(), atau pointer dari alamat integer. Setelah konversi, referensi tidak menjaga nilai tetap hidup, dan Mojo bisa menghancurkannya setelah pemakaian terakhir walaupun referensi masih dipakai:
-
-Kodingan: lihat code snipet 8 di bagian Example.
+Hanya konversi eksplisit yang memberi origin tak terlacak pada referensi ke nilai Mojo, misalnya Pointer.unsafe_origin_cast(), rebind(), atau pointer dari alamat integer. Setelah konversi, referensi tidak menjaga nilai tetap hidup, dan Mojo bisa menghancurkannya setelah pemakaian terakhir walaupun referensi masih dipakai. Kodingan: lihat code snipet 8 di bagian Example.
 
 Sebagian besar kode sebaiknya tidak memakai origin tak terlacak. Untuk memiliki memori heap, gunakan tipe yang melacak origin seperti List atau Allocation. Referensi, pointer, dan span dari tipe ini memiliki origin yang diturunkan dari pemilik memori, sehingga compiler menjaganya tetap hidup dan menegakkan eksklusivitas argumen.
 
-## Origin wildcard 
+**Origin wildcard**  
 ImmUnsafeAnyOrigin dan MutUnsafeAnyOrigin adalah kasus khusus untuk referensi yang mungkin mengakses nilai hidup mana pun. Memakai pointer berorigin wildcard dalam suatu scope praktis mematikan penghancuran ASAP (as soon as possible) untuk semua nilai di scope itu selama pointer hidup. Mojo juga tidak bisa menegakkan eksklusivitas argumen, dan peringatan variabel tak terpakai jadi tersembunyi. Karena itu, hindari origin wildcard dan jadikan pilihan terakhir. 
 
-## Bekerja dengan referensi 
-Kata kunci ref pada argumen dan nilai kembalian menyatakan referensi dengan mutabilitas parametrik, artinya bisa mutable atau immutable.
-
-Bagi fungsi pemanggil, nilai kembalian ref terlihat seperti nilai kembalian biasa, padahal ia adalah referensi ke nilai yang sudah ada, bukan salinan.
+**Bekerja dengan referensi**
+Kata kunci ref pada argumen dan nilai kembalian menyatakan referensi dengan mutabilitas parametrik, artinya bisa mutable atau immutable. Bagi fungsi pemanggil, nilai kembalian ref terlihat seperti nilai kembalian biasa, padahal ia adalah referensi ke nilai yang sudah ada, bukan salinan.
 
 <a id="argumen-ref"></a>
 
-## Argumen ref 
+**Argumen ref**
 Konvensi argumen ref menyatakan argumen bermutabilitas parametrik: Anda tidak perlu tahu sebelumnya apakah argumen yang dikirim mutable atau immutable. Alasan memakainya:
 
 Ingin menerima argumen dengan mutabilitas parametrik.
@@ -126,84 +107,42 @@ atau:
 
 <code><strong>ref[</strong><var>origin_specifier(s)</var><strong>]</strong> <var>arg_name</var>: <var>arg_type</var></code>
 
-Pada bentuk pertama, origin dan mutabilitas diinferensi dari nilai yang dikirim. Bentuk kedua memuat satu atau beberapa origin specifier dalam kurung siku, yang bisa berupa:
-
-Sebuah nilai origin.
-Ekspresi apa pun, yang dianggap singkatan dari origin_of(expression). Jadi dua deklarasi ini setara:
-
-Kodingan: lihat code snipet 9 di bagian Example.
+Pada bentuk pertama, origin dan mutabilitas diinferensi dari nilai yang dikirim. Bentuk kedua memuat satu atau beberapa origin specifier dalam kurung siku, yang bisa berupa, Sebuah nilai origin. Ekspresi apa pun, yang dianggap singkatan dari origin_of(expression). Jadi dua deklarasi ini setara. Kodingan: lihat code snipet 9 di bagian Example.
 
 Sebuah nilai AddressSpace.
-Garis bawah (_) untuk menandakan origin unbound. Ini sama dengan tidak menuliskan specifier, jadi keduanya setara:
+Garis bawah (_) untuk menandakan origin unbound. Ini sama dengan tidak menuliskan specifier, jadi keduanya setara. Kodingan: lihat code snipet 10 di bagian Example.Anda juga bisa memberi nama origin secara eksplisit, berguna jika ingin membatasi argumen ke ImmOrigin atau MutOrigin, atau mengikat nilai kembalian ke origin sebuah argumen.
 
-Kodingan: lihat code snipet 10 di bagian Example.
+Contohnya, Pointer adalah referensi non-owning ke suatu nilai. Karena tidak memiliki nilai yang ditunjuk, ia diparameterisasi dengan origin yang mewakili lifetime dan kepemilikan nilai tersebut. Pada contoh berikut, tunjuk_ke() menerima List[Byte] dan mengembalikan Pointer dengan origin yang sama. Kodingan: lihat code snipet 11 di bagian Example.
 
-Anda juga bisa memberi nama origin secara eksplisit, berguna jika ingin membatasi argumen ke ImmOrigin atau MutOrigin, atau mengikat nilai kembalian ke origin sebuah argumen.
-
-Contohnya, Pointer adalah referensi non-owning ke suatu nilai. Karena tidak memiliki nilai yang ditunjuk, ia diparameterisasi dengan origin yang mewakili lifetime dan kepemilikan nilai tersebut.
-
-Pada contoh berikut, tunjuk_ke() menerima List[Byte] dan mengembalikan Pointer dengan origin yang sama:
-
-Kodingan: lihat code snipet 11 di bagian Example.
-
-Parameter origin diinferensi dari argumen data, lalu dipakai sebagai origin Pointer yang dikembalikan. Karena itu compiler tahu bahwa yang ditunjuk adalah list tersebut. List tetap hidup selama pointer dipakai, dan pointer bersifat mutable jika daftarnya mutable.
-
-Di dalam fungsi, argumen ref yang mutabilitasnya parametrik tidak bisa diubah. Gunakan argumen mut jika fungsi perlu mengubah nilainya.
+Parameter origin diinferensi dari argumen data, lalu dipakai sebagai origin Pointer yang dikembalikan. Karena itu compiler tahu bahwa yang ditunjuk adalah list tersebut. List tetap hidup selama pointer dipakai, dan pointer bersifat mutable jika daftarnya mutable. Di dalam fungsi, argumen ref yang mutabilitasnya parametrik tidak bisa diubah. Gunakan argumen mut jika fungsi perlu mengubah nilainya.
 
 <a id="ref-return"></a>
 
-Mengembalikan referensi
-
+**Mengembalikan referensi**  
 Seperti argumen ref, nilai kembalian ref memungkinkan fungsi mengembalikan referensi mutable atau immutable. Sintaksnya:
 
 <code><strong>-> ref[</strong><var>origin_specifier(s)</var><strong>]</strong> <var>return_type</var></code>
 
-Anda wajib memberi origin specifier. Nilai yang diperbolehkan sama dengan pada argumen ref.
+Anda wajib memberi origin specifier. Nilai yang diperbolehkan sama dengan pada argumen ref. Nilai kembalian ref bisa menjadi cara efisien untuk memperbarui item dalam koleksi. Cara standarnya adalah mengimplementasikan dunder method __getitem__() dan __setitem__(), yang dipanggil untuk membaca dan menulis item berindeks. Kodingan: lihat code snipet 12 di bagian Example.
 
-Nilai kembalian ref bisa menjadi cara efisien untuk memperbarui item dalam koleksi. Cara standarnya adalah mengimplementasikan dunder method __getitem__() dan __setitem__(), yang dipanggil untuk membaca dan menulis item berindeks:
-
-Kodingan: lihat code snipet 12 di bagian Example.
-
-Dengan kembalian ref, __getitem__() bisa mengembalikan referensi mutable yang langsung diubah. Dibandingkan memakai __setitem__():
-
-Referensi mutable lebih efisien karena satu pembaruan tidak dipecah ke dua method. Namun nilai yang dirujuk harus berada di memori.
+Dengan kembalian ref, __getitem__() bisa mengembalikan referensi mutable yang langsung diubah. Dibandingkan memakai __setitem__(). Referensi mutable lebih efisien karena satu pembaruan tidak dipecah ke dua method. Namun nilai yang dirujuk harus berada di memori.
 Pasangan __getitem__()/__setitem__() memungkinkan kode apa pun dijalankan saat membaca dan menulis, misalnya __setitem__() bisa memvalidasi masukan.
 
-Pada contoh berikut, __getitem__() milik DaftarNama mengembalikan referensi:
+Pada contoh berikut, __getitem__() milik DaftarNama mengembalikan referensi. Kodingan: lihat code snipet 13 di bagian Example. Perhatikan sintaks ref pilihan untuk membuat reference binding. Jika nilai kembalian ref ditetapkan ke var, variabel menerima salinan item. Gunakan reference binding jika perlu menyimpan referensinya. Kodingan: lihat code snipet 14 di bagian Example.
 
-Kodingan: lihat code snipet 13 di bagian Example.
+**Mutabilitas parametrik pada nilai kembalian**  
+Keunggulan lain kembalian ref adalah dukungan mutabilitas parametrik. Ingat signature __getitem__() di atas. Kodingan: lihat code snipet 15 di bagian Example.
 
-Perhatikan sintaks ref pilihan untuk membuat reference binding.
-
-Jika nilai kembalian ref ditetapkan ke var, variabel menerima salinan item. Gunakan reference binding jika perlu menyimpan referensinya:
-
-Kodingan: lihat code snipet 14 di bagian Example.
-
-Mutabilitas parametrik pada nilai kembalian
-
-Keunggulan lain kembalian ref adalah dukungan mutabilitas parametrik. Ingat signature __getitem__() di atas:
-
-Kodingan: lihat code snipet 15 di bagian Example.
-
-Karena origin nilai kembalian terikat pada origin self, referensinya mutable jika method dipanggil lewat referensi mutable. Jika Anda hanya punya referensi immutable ke DaftarNama, method tetap berfungsi tetapi mengembalikan referensi immutable:
-
-Kodingan: lihat code snipet 16 di bagian Example.
-
-Tanpa mutabilitas parametrik, Anda harus menulis dua versi __getitem__(): satu untuk self immutable dan satu untuk self mutable.
+Karena origin nilai kembalian terikat pada origin self, referensinya mutable jika method dipanggil lewat referensi mutable. Jika Anda hanya punya referensi immutable ke DaftarNama, method tetap berfungsi tetapi mengembalikan referensi immutable. Kodingan: lihat code snipet 16 di bagian Example.  Tanpa mutabilitas parametrik, Anda harus menulis dua versi __getitem__(): satu untuk self immutable dan satu untuk self mutable.
 
 <a id="kembalian-union"></a>
 
-Nilai kembalian dengan union origin
+**Nilai kembalian dengan union origin**  
+Kembalian ref bisa memuat beberapa nilai di origin specifier, menghasilkan union origin. Fungsi pilih_satu() berikut mengembalikan referensi ke salah satu dari dua string. Kodingan: lihat code snipet 17 di bagian Example.
 
-Kembalian ref bisa memuat beberapa nilai di origin specifier, menghasilkan union origin. Fungsi pilih_satu() berikut mengembalikan referensi ke salah satu dari dua string:
+Karena compiler tidak bisa menentukan secara statis cabang mana yang dipilih, fungsi ini harus memakai union origin [x, y]. Ini memastikan compiler memperpanjang lifetime kedua nilai selama referensi yang dikembalikan masih hidup.  Referensi yang dikembalikan bersifat mutable jika x dan y mutable. 
 
-Kodingan: lihat code snipet 17 di bagian Example.
-
-Karena compiler tidak bisa menentukan secara statis cabang mana yang dipilih, fungsi ini harus memakai union origin [x, y]. Ini memastikan compiler memperpanjang lifetime kedua nilai selama referensi yang dikembalikan masih hidup.
-
-Referensi yang dikembalikan bersifat mutable jika x dan y mutable. 
-
-# **Atribut**
+## Atribut
 | Istilah | Keterangan |
 |:---|:---|
 | `Origin` | Nilai yang dipakai compiler untuk melacak lifetime dan validitas referensi |
@@ -214,8 +153,10 @@ Referensi yang dikembalikan bersifat mutable jika x dan y mutable.
 | `MutUnsafeUntrackedOrigin` | Origin untuk memori yang tidak dilacak |
 | `MutUnsafeAnyOrigin` | Origin wildcard |
 
-# **Example**
-Example 1 : Argumen referensi immutable
+## Example
+**Example 1: Argumen referensi immutable**  
+**Contoh utama**
+```mojo
 def cetak_teks(teks: String):
     print(teks)
 
@@ -223,10 +164,14 @@ def main():
     var nama: String = "Dewi"
     cetak_teks(nama)
 
-output
+```
+
+**Output**
+
 Dewi
 
-Contoh 1.1 
+**code snippet 1**
+```mojo
 def tampil(teks: String):
     print(teks)
 
@@ -234,7 +179,10 @@ def main():
     var kota: String = "Bogor"
     tampil(kota)
 
-Contoh 1.2 
+```
+
+**code snippet 2**
+```mojo
 def sebut(teks: String):
     print(teks)
 
@@ -242,7 +190,10 @@ def main():
     var buah: String = "Mangga"
     sebut(buah)
 
-Contoh 1.3 
+```
+
+**code snippet 3**
+```mojo
 def umumkan(teks: String):
     print(teks)
 
@@ -250,7 +201,10 @@ def main():
     var hewan: String = "Kucing"
     umumkan(hewan)
 
-Contoh 1.4 
+```
+
+**code snippet 4**
+```mojo
 def tulis(teks: String):
     print(teks)
 
@@ -258,7 +212,10 @@ def main():
     var warna: String = "Biru"
     tulis(warna)
 
-contoh 1.5 
+```
+
+**code snippet 5**
+```mojo
 def cetak_info(teks: String):
     print(teks)
 
@@ -266,46 +223,69 @@ def main():
     var klub: String = "Garuda"
     cetak_info(klub)
 
-Example 2 : Origin Immutable 
+```
+
+**Example 2: Origin Immutable**  
+**Contoh utama**
+```mojo
 struct RefTetap[asal: ImmOrigin]:
     pass
 
-contoh 2.1 
+```
+
+**code snippet 1**
+```mojo
 struct Kotak[asal: ImmOrigin]:
     pass
 
 def main():
     print("Kotak berhasil dikompilasi")
 
-Contoh 2.2 
+```
+
+**code snippet 2**
+```mojo
 struct Lemari[asal: ImmOrigin]:
     pass
 
 def main():
     print("Lemari berhasil dikompilasi") 
 
-Contoh 2.3
+```
+
+**code snippet 3**
+```mojo
 struct Wadah[asal: ImmOrigin]:
     pass
 
 def main():
     print("Wadah berhasil dikompilasi") 
 
-Contoh 2.4 
+```
+
+**code snippet 4**
+```mojo
 struct Laci[asal: ImmOrigin]:
     pass
 
 def main():
     print("Laci berhasil dikompilasi")
 
-Contoh 2.5
+```
+
+**code snippet 5**
+```mojo
 struct Peti[asal: ImmOrigin]:
     pass
 
 def main():
     print("Peti berhasil dikompilasi")
 
-Example 3 : Origin dengan mutabilitas parametrik 
+```
+
+**Example 3: Origin dengan mutabilitas parametrik**  
+**Contoh utama**
+```mojo
 struct RefLentur[
     bisa_ubah: Bool,
     //,
@@ -313,7 +293,10 @@ struct RefLentur[
 ]:
     pass
 
-Contoh 3.1 
+```
+
+**code snippet 1**
+```mojo
 struct Kotak[
     bisa_ubah: Bool,
     //,
@@ -324,7 +307,10 @@ struct Kotak[
 def main():
     print("Kotak berhasil dikompilasi")
 
-Contoh 3.2 
+```
+
+**code snippet 2**
+```mojo
 struct Lemari[
     bisa_ubah: Bool,
     //,
@@ -335,7 +321,10 @@ struct Lemari[
 def main():
     print("Lemari berhasil dikompilasi") 
 
-Contoh 3.3 
+```
+
+**code snippet 3**
+```mojo
 struct Wadah[
     bisa_ubah: Bool,
     //,
@@ -346,7 +335,10 @@ struct Wadah[
 def main():
     print("Wadah berhasil dikompilasi") 
 
-Contoh 3.4
+```
+
+**code snippet 4**
+```mojo
 struct Laci[
     bisa_ubah: Bool,
     //,
@@ -357,7 +349,10 @@ struct Laci[
 def main():
     print("Laci berhasil dikompilasi")
 
-Contoh 3.5 
+```
+
+**code snippet 5**
+```mojo
 struct Peti[
     bisa_ubah: Bool,
     //,
@@ -368,15 +363,21 @@ struct Peti[
 def main():
     print("Peti berhasil dikompilasi")
 
-Example 4 : Origin yang diinferensi 
+```
+
+**Example 4: Origin yang diinferensi**  
+**Contoh utama**
+```mojo
 from std.memory import Pointer
 
 def pakai_pointer():
     var angka = 10
     var penunjuk = Pointer(to=angka) 
 
+```
 
-Contoh 4.1
+**code snippet 1**
+```mojo
 from std.memory import Pointer
 
 def tampil():
@@ -387,7 +388,10 @@ def tampil():
 def main():
     tampil()
 
-Contoh 4.2 
+```
+
+**code snippet 2**
+```mojo
 from std.memory import Pointer
 
 def sebut():
@@ -398,7 +402,10 @@ def sebut():
 def main():
     sebut()
 
-Contoh 4.3
+```
+
+**code snippet 3**
+```mojo
 from std.memory import Pointer
 
 def umumkan():
@@ -409,7 +416,10 @@ def umumkan():
 def main():
     umumkan()
 
-Contoh 4.4 
+```
+
+**code snippet 4**
+```mojo
 from std.memory import Pointer
 
 def tulis():
@@ -420,7 +430,10 @@ def tulis():
 def main():
     tulis() 
 
-Contoh 4.5 
+```
+
+**code snippet 5**
+```mojo
 from std.memory import Pointer
 
 def cetak_info():
@@ -431,12 +444,19 @@ def cetak_info():
 def main():
     cetak_info()
 
-Example 5 : Operator origin_of()
+```
+
+**Example 5: Operator origin_of()**  
+**Contoh utama**
+```mojo
 origin_of(self)
 origin_of(a.b)
 origin_of(fungsi())
 
-Contoh 5.1
+```
+
+**code snippet 1**
+```mojo
 @fieldwise_init
 struct Kotak:
     var isi: Int
@@ -446,7 +466,10 @@ def main():
     var desa: Pointer[Int, origin_of(kota.isi)] = Pointer(to=kota.isi)
     print(desa[]) 
 
-Contoh 5.2 
+```
+
+**code snippet 2**
+```mojo
 @fieldwise_init
 struct Lemari:
     var muatan: Int
@@ -456,7 +479,10 @@ def main():
     var sayur: Pointer[Int, origin_of(buah.muatan)] = Pointer(to=buah.muatan)
     print(sayur[])
 
-Contoh 5.3
+```
+
+**code snippet 3**
+```mojo
 @fieldwise_init
 struct Wadah:
     var konten: Int
@@ -466,7 +492,10 @@ def main():
     var burung: Pointer[Int, origin_of(hewan.konten)] = Pointer(to=hewan.konten)
     print(burung[])
 
-Contoh 5.4
+```
+
+**code snippet 4**
+```mojo
 @fieldwise_init
 struct Laci:
     var barang: Int
@@ -476,7 +505,10 @@ def main():
     var corak: Pointer[Int, origin_of(warna.barang)] = Pointer(to=warna.barang)
     print(corak[]) 
 
-Contoh 5.5 
+```
+
+**code snippet 5**
+```mojo
 @fieldwise_init
 struct Peti:
     var harta: Int
@@ -486,7 +518,11 @@ def main():
     var lawan: Pointer[Int, origin_of(klub.harta)] = Pointer(to=klub.harta)
     print(lawan[]) 
 
-Example 6 : Pointer ke isi OwnedPointer
+```
+
+**Example 6: Pointer ke isi OwnedPointer**   
+**Contoh utama**
+```mojo
 from std.memory import OwnedPointer, Pointer
 
 struct TeksKotak:
@@ -498,7 +534,10 @@ struct TeksKotak:
     def sebagai_ptr(mut self) -> Pointer[String, origin_of(self.pemilik[])]:
         return Pointer(to=self.pemilik[]) 
 
-Contoh 6.1 
+```
+
+**code snippet 1**
+```mojo
 from std.memory import OwnedPointer, Pointer
 
 struct Kotak:
@@ -514,7 +553,10 @@ def main():
     var kota = Kotak("Bogor")
     print(kota.tampil()[]) 
 
-Contoh 6.2 
+```
+
+**code snippet 2**
+```mojo
 from std.memory import OwnedPointer, Pointer
 
 struct Lemari:
@@ -530,7 +572,10 @@ def main():
     var buah = Lemari("Mangga")
     print(buah.sebut()[]) 
 
-Contoh 6.3
+```
+
+**code snippet 3**
+```mojo
 from std.memory import OwnedPointer, Pointer
 
 struct Wadah:
@@ -546,7 +591,10 @@ def main():
     var hewan = Wadah("Kucing")
     print(hewan.umumkan()[])
 
-Contoh 6.4
+```
+
+**code snippet 4**
+```mojo
 from std.memory import OwnedPointer, Pointer
 
 struct Laci:
@@ -562,7 +610,10 @@ def main():
     var warna = Laci("Biru")
     print(warna.tulis()[]) 
 
-Contoh 6.5
+```
+
+**code snippet 5**
+```mojo
 from std.memory import OwnedPointer, Pointer
 
 struct Peti:
@@ -578,8 +629,11 @@ def main():
     var klub = Peti("Garuda")
     print(klub.cetak_info()[]) 
 
+```
 
-Example 7 : Konversi union origin (sengaja error)
+**Example 7: Konversi union origin (sengaja error)**  
+**Contoh utama**
+```mojo
 def main():
     var x = 1
     var y = 2
@@ -587,7 +641,10 @@ def main():
     var p_xy: Pointer[Int, origin_of(x, y)] = p  # OK: menambah `y`
     var p_y: Pointer[Int, origin_of(y)] = p_xy  # Error: membuang `x` 
 
-Contoh 7.1
+```
+
+**code snippet 1**
+```mojo
 def main():
     var kota = 5
     var desa = 2
@@ -596,7 +653,10 @@ def main():
     var sempit: Pointer[Int, origin_of(desa)] = gabungan  # Error
     print(sempit[]) 
 
-Contoh 7.2
+```
+
+**code snippet 2**
+```mojo
 def main():
     var buah = 12
     var sayur = 2
@@ -605,7 +665,10 @@ def main():
     var sempit: Pointer[Int, origin_of(sayur)] = gabungan  # Error
     print(sempit[]) 
 
-Contoh 7.3
+```
+
+**code snippet 3**
+```mojo
 def main():
     var hewan = 20
     var burung = 2
@@ -614,7 +677,10 @@ def main():
     var sempit: Pointer[Int, origin_of(burung)] = gabungan  # Error
     print(sempit[])
 
-Contoh 7.4 
+```
+
+**code snippet 4**
+```mojo
 def main():
     var warna = 33
     var corak = 2
@@ -623,7 +689,10 @@ def main():
     var sempit: Pointer[Int, origin_of(corak)] = gabungan  # Error
     print(sempit[]) 
 
-Contoh 7.5 
+```
+
+**code snippet 5**
+```mojo
 def main():
     var klub = 47
     var lawan = 2
@@ -632,7 +701,11 @@ def main():
     var sempit: Pointer[Int, origin_of(lawan)] = gabungan  # Error
     print(sempit[])
 
-Example 8 : Origin tak terlacak 
+```
+
+**Example 8: Origin tak terlacak**  
+**Contoh utama**
+```mojo
 def main():
     var daftar: List[Int] = [4, 5, 6]
     var p = Pointer(to=daftar).unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
@@ -640,46 +713,68 @@ def main():
     # `p` tidak menjaga `daftar` tetap hidup
     _ = daftar^
 
-Contoh 8.1 
+```
+
+**code snippet 1**
+```mojo
 def main():
     var kota: List[Int] = [5, 2, 3]
     var desa = Pointer(to=kota).unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
     print(desa[][0])
     _ = kota^  # menjaga kota tetap hidup 
 
-Contoh 8.2
+```
+
+**code snippet 2**
+```mojo
 def main():
     var buah: List[Int] = [12, 2, 3]
     var sayur = Pointer(to=buah).unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
     print(sayur[][0])
     _ = buah^  # menjaga buah tetap hidup
 
-Contoh 8.3
+```
+
+**code snippet 3**
+```mojo
 def main():
     var hewan: List[Int] = [20, 2, 3]
     var burung = Pointer(to=hewan).unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
     print(burung[][0])
     _ = hewan^  # menjaga hewan tetap hidup
 
-Contoh 8.4
+```
+
+**code snippet 4**
+```mojo
 def main():
     var warna: List[Int] = [33, 2, 3]
     var corak = Pointer(to=warna).unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
     print(corak[][0])
     _ = warna^  # menjaga warna tetap hidup
 
-Contoh 8.5
+```
+
+**code snippet 5**
+```mojo
 def main():
     var klub: List[Int] = [47, 2, 3]
     var lawan = Pointer(to=klub).unsafe_origin_cast[MutUnsafeUntrackedOrigin]()
     print(lawan[][0])
     _ = klub^  # menjaga klub tetap hidup
 
-Example 9 : Dua penulisan origin specifier yang setara 
+```
+
+**Example 9: Dua penulisan origin specifier yang setara**  
+**Contoh utama**
+```mojo
 ref[origin_of(self)]
 ref[self]
 
-Contoh 9.1 
+```
+
+**code snippet 1**
+```mojo
 def tampil(ref kota: Int, ref[origin_of(kota)] desa: Int) -> Int:
     return kota + desa
 
@@ -690,7 +785,10 @@ def main():
     var angka = 5
     print(tampil(angka, angka), lagi(angka, angka))
 
-Contoh 9.2  
+```
+
+**code snippet 2**
+```mojo
 def sebut(ref buah: Int, ref[origin_of(buah)] sayur: Int) -> Int:
     return buah + sayur
 
@@ -701,7 +799,10 @@ def main():
     var angka = 12
     print(sebut(angka, angka), lagi(angka, angka))
 
-Contoh 9.3
+```
+
+**code snippet 3**
+```mojo
 def umumkan(ref hewan: Int, ref[origin_of(hewan)] burung: Int) -> Int:
     return hewan + burung
 
@@ -712,7 +813,10 @@ def main():
     var angka = 20
     print(umumkan(angka, angka), lagi(angka, angka))
 
-Contoh 9.4
+```
+
+**code snippet 4**
+```mojo
 def tulis(ref warna: Int, ref[origin_of(warna)] corak: Int) -> Int:
     return warna + corak
 
@@ -723,7 +827,10 @@ def main():
     var angka = 33
     print(tulis(angka, angka), lagi(angka, angka))
 
-Contoh 9.5
+```
+
+**code snippet 5**
+```mojo
 def cetak_info(ref klub: Int, ref[origin_of(klub)] lawan: Int) -> Int:
     return klub + lawan
 
@@ -734,11 +841,18 @@ def main():
     var angka = 47
     print(cetak_info(angka, angka), lagi(angka, angka))
 
-Example 10 : Origin unbound
+```
+
+**Example 10: Origin unbound**    
+**Contoh utama**
+```mojo
 ref[_] angka: List[Int]
 ref angka: List[Int]
 
-Contoh 10.1
+```
+
+**code snippet 1**
+```mojo
 def tampil(ref[_] kota: List[Int]) -> Int:
     return len(kota)
 
@@ -749,7 +863,10 @@ def main():
     var desa: List[Int] = [5, 2]
     print(tampil(desa), lagi(desa))
 
-Contoh 10.2
+```
+
+**code snippet 2**
+```mojo
 def sebut(ref[_] buah: List[Int]) -> Int:
     return len(buah)
 
@@ -760,7 +877,10 @@ def main():
     var sayur: List[Int] = [12, 2]
     print(sebut(sayur), lagi(sayur))
 
-Contoh 10.3
+```
+
+**code snippet 3**
+```mojo
 def umumkan(ref[_] hewan: List[Int]) -> Int:
     return len(hewan)
 
@@ -771,7 +891,10 @@ def main():
     var burung: List[Int] = [20, 2]
     print(umumkan(burung), lagi(burung))
 
-Contoh 10.4
+```
+
+**code snippet 4**
+```mojo
 def tulis(ref[_] warna: List[Int]) -> Int:
     return len(warna)
 
@@ -782,7 +905,10 @@ def main():
     var corak: List[Int] = [33, 2]
     print(tulis(corak), lagi(corak))
 
-Contoh 10.5
+```
+
+**code snippet 5**
+```mojo
 def cetak_info(ref[_] klub: List[Int]) -> Int:
     return len(klub)
 
@@ -793,7 +919,11 @@ def main():
     var lawan: List[Int] = [47, 2]
     print(cetak_info(lawan), lagi(lawan))
 
-Example 11 : Pointer dengan origin milik argumen 
+```
+
+**Example 11: Pointer dengan origin milik argumen**  
+**Contoh utama**
+```mojo
 from std.memory import Pointer
 
 def tunjuk_ke[
@@ -807,7 +937,10 @@ def main():
     var huruf: List[Byte] = [77, 111, 106, 111]
     _ = tunjuk_ke(huruf)
 
-Contoh 11.1
+```
+
+**code snippet 1**
+```mojo
 from std.memory import Pointer
 
 def tampil[
@@ -821,7 +954,10 @@ def main():
     var desa: List[Byte] = [5, 111]
     print(tampil(desa)[][0])
 
-Contoh 11.2
+```
+
+**code snippet 2**
+```mojo
 from std.memory import Pointer
 
 def sebut[
@@ -835,7 +971,10 @@ def main():
     var sayur: List[Byte] = [12, 111]
     print(sebut(sayur)[][0])
 
-Contoh 11.3
+```
+
+**code snippet 3**
+```mojo
 from std.memory import Pointer
 
 def umumkan[
@@ -849,7 +988,10 @@ def main():
     var burung: List[Byte] = [20, 111]
     print(umumkan(burung)[][0])
 
-Contoh 11.4
+```
+
+**code snippet 4**
+```mojo
 from std.memory import Pointer
 
 def tulis[
@@ -863,7 +1005,10 @@ def main():
     var corak: List[Byte] = [33, 111]
     print(tulis(corak)[][0])
 
-Contoh 11.5
+```
+
+**code snippet 5**
+```mojo
 from std.memory import Pointer
 
 def cetak_info[
@@ -877,43 +1022,66 @@ def main():
     var lawan: List[Byte] = [47, 111]
     print(cetak_info(lawan)[][0])
 
-Example 12 : Membaca dan menulis item 
+```
+
+**Example 12: Membaca dan menulis item**  
+**Contoh utama**
+```mojo
 var nilai = daftar[a]
 daftar[b] += 10 
 
-Contoh 12.1 
+```
+
+**code snippet 1**
+```mojo
 var nilai = daftar[a]
 daftar[b] += 10 
 
-Contoh 12.2
+```
+
+**code snippet 2**
+```mojo
 def main():
     var buah: List[Int] = [12, 2]
     var sayur = buah[0]
     buah[1] += 10
     print(sayur, buah[1]) 
 
-Contoh 12.3 
+```
+
+**code snippet 3**
+```mojo
 def main():
     var hewan: List[Int] = [20, 2]
     var burung = hewan[0]
     hewan[1] += 10
     print(burung, hewan[1])
 
-Contoh 12.4 
+```
+
+**code snippet 4**
+```mojo
 def main():
     var warna: List[Int] = [33, 2]
     var corak = warna[0]
     warna[1] += 10
     print(corak, warna[1])
 
-Contoh 12.5
+```
+
+**code snippet 5**
+```mojo
 def main():
     var klub: List[Int] = [47, 2]
     var lawan = klub[0]
     klub[1] += 10
     print(lawan, klub[1])
 
-Example 13 : __getitem__() yang mengembalikan referensi
+```
+
+**Example 13: __getitem__() yang mengembalikan referensi**  
+**Contoh utama**
+```mojo
 struct DaftarNama:
     var isi: List[String]
 
@@ -935,11 +1103,15 @@ def main() raises:
     pilihan += "?"
     print(daftar[2]) 
 
-output 
+```
+
+**Output**
+
 Bayu
 Bayu? 
 
-Contoh 13.1 
+**code snippet 1**
+```mojo
 struct Kotak:
     var isi: List[String]
 
@@ -955,7 +1127,10 @@ def main():
     desa += "?"
     print(kota[1]) 
 
-Contoh 13.2
+```
+
+**code snippet 2**
+```mojo
 struct Lemari:
     var muatan: List[String]
 
@@ -971,7 +1146,10 @@ def main():
     sayur += "?"
     print(buah[1]) 
 
-Contoh 13.3 
+```
+
+**code snippet 3**
+```mojo
 struct Wadah:
     var konten: List[String]
 
@@ -987,7 +1165,10 @@ def main():
     burung += "?"
     print(hewan[1]) 
 
-Contoh 13.4 
+```
+
+**code snippet 4**
+```mojo
 struct Laci:
     var barang: List[String]
 
@@ -1003,7 +1184,10 @@ def main():
     corak += "?"
     print(warna[1]) 
 
-Contoh 13.5
+```
+
+**code snippet 5**
+```mojo
 struct Peti:
     var harta: List[String]
 
@@ -1019,11 +1203,18 @@ def main():
     lawan += "?"
     print(klub[1]) 
 
-Example 14 : Salinan dibandingkan referensi 
+```
+
+**Example 14: Salinan dibandingkan referensi**  
+**Contoh utama**
+```mojo
 var salinan_nama = daftar[2]  # salinan milik sendiri
 ref rujukan_nama = daftar[2]  # referensi 
 
-Contoh 14.1 
+```
+
+**code snippet 1**
+```mojo
 def main():
     var kota: List[String] = ["Bogor", "Depok"]
     var salinan = kota[1]  # salinan
@@ -1031,7 +1222,10 @@ def main():
     desa += "!"
     print(salinan, kota[1])
 
-Contoh 14.2 
+```
+
+**code snippet 2**
+```mojo
 def main():
     var buah: List[String] = ["Mangga", "Bayam"]
     var salinan = buah[1]  # salinan
@@ -1039,7 +1233,10 @@ def main():
     sayur += "!"
     print(salinan, buah[1])
     
-Contoh 14.3
+```
+
+**code snippet 3**
+```mojo
 def main():
     var hewan: List[String] = ["Kucing", "Merpati"]
     var salinan = hewan[1]  # salinan
@@ -1047,7 +1244,10 @@ def main():
     burung += "!"
     print(salinan, hewan[1])
 
-Contoh 14.4 
+```
+
+**code snippet 4**
+```mojo
 def main():
     var warna: List[String] = ["Biru", "Garis"]
     var salinan = warna[1]  # salinan
@@ -1055,7 +1255,10 @@ def main():
     corak += "!"
     print(salinan, warna[1]) 
 
-Contoh 14.5 
+```
+
+**code snippet 5**
+```mojo
 def main():
     var klub: List[String] = ["Garuda", "Elang"]
     var salinan = klub[1]  # salinan
@@ -1063,10 +1266,17 @@ def main():
     lawan += "!"
     print(salinan, klub[1])
 
-Example 15 : Signature dengan mutabilitas parametrik 
+```
+
+**Example 15: Signature dengan mutabilitas parametrik**  
+**Contoh utama**
+```mojo
 def __getitem__(ref self, indeks: Int) raises -> ref[self.isi[0]] String: 
 
-Contoh 15.1
+```
+
+**code snippet 1**
+```mojo
 struct Kotak:
     var isi: List[Int]
 
@@ -1081,7 +1291,10 @@ def main() raises:
     kota[0] += 1
     print(kota[0]) 
 
-Contoh 15.2 
+```
+
+**code snippet 2**
+```mojo
 struct Lemari:
     var muatan: List[Int]
 
@@ -1096,7 +1309,10 @@ def main() raises:
     buah[0] += 1
     print(buah[0]) 
 
-Contoh 15.3 
+```
+
+**code snippet 3**
+```mojo
 struct Wadah:
     var konten: List[Int]
 
@@ -1111,7 +1327,10 @@ def main() raises:
     hewan[0] += 1
     print(hewan[0]) 
 
-Contoh 15.4
+```
+
+**code snippet 4**
+```mojo
 struct Laci:
     var barang: List[Int]
 
@@ -1126,7 +1345,10 @@ def main() raises:
     warna[0] += 1
     print(warna[0]) 
 
-Contoh 15.5 
+```
+
+**code snippet 5**
+```mojo
 struct Peti:
     var harta: List[Int]
 
@@ -1141,7 +1363,11 @@ def main() raises:
     klub[0] += 1
     print(klub[0])
 
-Example 16 : Referensi immutable 
+```
+
+**Example 16: Referensi immutable**  
+**Contoh utama**
+```mojo
 def terima_tetap(daftar: DaftarNama) raises:
     print(daftar[2])
     # daftar[2] += "?" # Error, daftar ini immutable
@@ -1150,10 +1376,14 @@ def main() raises:
     var daftar = DaftarNama("Lina", "Joko", "Maya")
     terima_tetap(daftar) 
 
-Output 
+```
+
+**Output**
+
 Maya 
 
-Contoh 16.1 
+**code snippet 1**
+```mojo
 def tampil(kota: List[String]):
     print(kota[1])
     # kota[1] += "?"  # Error: immutable
@@ -1162,7 +1392,10 @@ def main():
     var desa: List[String] = ["Bogor", "Depok"]
     tampil(desa)
 
-Contoh 16.2 
+```
+
+**code snippet 2**
+```mojo
 def sebut(buah: List[String]):
     print(buah[1])
     # buah[1] += "?"  # Error: immutable
@@ -1171,16 +1404,10 @@ def main():
     var sayur: List[String] = ["Mangga", "Bayam"]
     sebut(sayur)
 
-Contoh 16.2 
-def sebut(buah: List[String]):
-    print(buah[1])
-    # buah[1] += "?"  # Error: immutable
+```
 
-def main():
-    var sayur: List[String] = ["Mangga", "Bayam"]
-    sebut(sayur) 
-
-Contoh 16.3
+**code snippet 3**
+```mojo
 def umumkan(hewan: List[String]):
     print(hewan[1])
     # hewan[1] += "?"  # Error: immutable
@@ -1189,7 +1416,10 @@ def main():
     var burung: List[String] = ["Kucing", "Merpati"]
     umumkan(burung)
 
-Contoh 16.4 
+```
+
+**code snippet 4**
+```mojo
 def tulis(warna: List[String]):
     print(warna[1])
     # warna[1] += "?"  # Error: immutable
@@ -1198,7 +1428,10 @@ def main():
     var corak: List[String] = ["Biru", "Garis"]
     tulis(corak) 
 
-Contoh 16.5 
+```
+
+**code snippet 5**
+```mojo
 def cetak_info(klub: List[String]):
     print(klub[1])
     # klub[1] += "?"  # Error: immutable
@@ -1207,11 +1440,18 @@ def main():
     var lawan: List[String] = ["Garuda", "Elang"]
     cetak_info(lawan) 
 
-Example 17 : Kembalian dengan union origin 
+```
+
+**Example 17: Kembalian dengan union origin**  
+**Contoh utama**
+```mojo
 def pilih_satu(syarat: Bool, ref x: String, ref y: String) -> ref[x, y] String:
     return x if syarat else y 
 
-Contoh 17.1 
+```
+
+**code snippet 1**
+```mojo
 def tampil(syarat: Bool, ref x: String, ref y: String) -> ref[x, y] String:
     return x if syarat else y
 
@@ -1220,7 +1460,10 @@ def main():
     var desa = String("Depok")
     print(tampil(False, kota, desa)) 
 
-Contoh 17.2
+```
+
+**code snippet 2**
+```mojo
 def sebut(syarat: Bool, ref x: String, ref y: String) -> ref[x, y] String:
     return x if syarat else y
 
@@ -1229,7 +1472,10 @@ def main():
     var sayur = String("Bayam")
     print(sebut(False, buah, sayur)) 
 
-Contoh 17.3 
+```
+
+**code snippet 3**
+```mojo
 def umumkan(syarat: Bool, ref x: String, ref y: String) -> ref[x, y] String:
     return x if syarat else y
 
@@ -1238,7 +1484,10 @@ def main():
     var burung = String("Merpati")
     print(umumkan(False, hewan, burung)) 
 
-Contoh 17.4 
+```
+
+**code snippet 4**
+```mojo
 def tulis(syarat: Bool, ref x: String, ref y: String) -> ref[x, y] String:
     return x if syarat else y
 
@@ -1247,7 +1496,10 @@ def main():
     var corak = String("Garis")
     print(tulis(False, warna, corak)) 
 
-Contoh 17.5 
+```
+
+**code snippet 5**
+```mojo
 def cetak_info(syarat: Bool, ref x: String, ref y: String) -> ref[x, y] String:
     return x if syarat else y
 
@@ -1256,17 +1508,22 @@ def main():
     var lawan = String("Elang")
     print(cetak_info(False, klub, lawan)) 
 
-# Security and Privacy 
+```
 
-# Technical Summary 
+## Security and Privacy
+Tidak ada dampak khusus
+
+## Technical Summary
 Origin dilacak saat kompilasi. Union origin memperpanjang lifetime semua nilai asalnya, dan nilai kembalian ref merujuk nilai yang sudah ada tanpa menyalin. 
 
-# Spesifications 
+## Specifications
 Bahasa: Mojo
 Berlaku pada: argumen ref, nilai kembalian ref, Pointer, dan Span
 Pemeriksaan lifetime: saat kompilasi 
 
-# Compability 
+## Compatibility
+**Technology / Platform:** Linux (Bare Metal / VM).
 
-# Reference 
+**Compatibility & Support Notes:** Mendukung sepenuhnya fitur debugging Mojo, crash traces, dan error traces mulai dari lokasi terjadinya error hingga fungsi `main()`. Fitur ini memerlukan library `libncurses6` (`libncurses.so.6`).
+## Reference
 Mojo Manual: Lifetimes, origins, and references (https://mojolang.org/docs/manual/values/lifetimes/)
