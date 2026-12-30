@@ -1,9 +1,11 @@
 ---
+date: "2026-12-28T09:00:00+07:00"
 title: "Python Interoperability – Python Types"
-language: "Mojo"
-category: "Interoperabilitas Python"
-author: "Lulu Sholihatul Haya"
-date: "2026-12-28"
+group: "Mojo"
+sorts: "Interoperabilitas Python"
+terms: "python, mojo, interoperability, pythonobject, types"
+owner: "Lulu Sholihatul Haya"
+description: "Panduan interoperabilitas tipe data Python di Mojo, mencakup konversi implisit/eksplisit, penggunaan PythonObject, koleksi Python, serta perbandingan nilai dan identitas."
 ---
 
 # Python Interoperability – Python Types (Tipe Data Python di Mojo)
@@ -40,7 +42,7 @@ Sebagian besar waktu, objek yang dibungkus ini dapat diperlakukan sama seperti d
 
 ---
 
-## Examples
+## Example
 
 ### Example 1: Tipe Data Primitif Mojo di Python (`type_printer`)
 Contoh ini membuat modul Python sementara di dalam memori bernama `py_utils` dengan fungsi `type_printer()` untuk memperlihatkan bagaimana nilai Mojo otomatis dikonversi menjadi tipe Python yang sesuai.
@@ -205,7 +207,7 @@ Fitur interoperabilitas tipe data Python di Mojo menjembatani tipe data statis M
 
 ---
 
-## Specifications
+## Spesifications
 - **Modul Utama:** `std.python` (`Python`, `PythonObject`)
 - **Konversi Implisit (Mojo ke Python):** Bilangan bulat (*integer*), bilangan pecahan (*float*), boolean, dan string.
 - **Konversi Eksplisit (Python ke Mojo):** Konstruktor `String(py=...)`, `Bool(py=...)`, `Int(py=...)`, `Float64(py=...)`.
@@ -214,7 +216,7 @@ Fitur interoperabilitas tipe data Python di Mojo menjembatani tipe data statis M
 
 ---
 
-## Compatibility
+## Compability
 
 | Fitur / Tipe Data | Status Dukungan di Mojo | Keterangan |
 | :--- | :--- | :--- |
@@ -227,7 +229,7 @@ Fitur interoperabilitas tipe data Python di Mojo menjembatani tipe data statis M
 
 ---
 
-## References
+## Reference
 Kanhua. (2025, September 15). *My experiment on porting Python to Mojo: Supercharging a physics simulation*. Medium. https://medium.com/@kanhua/my-experiment-on-porting-python-to-mojo-supercharging-a-physics-simulation-46d2036efc2d
 
 Modular. (2024, May 8). *Developer voices: Deep dive with Chris Lattner on Mojo*. Modular Blog. https://www.modular.com/blog/developer-voices-deep-dive-with-chris-lattner-on-mojo
