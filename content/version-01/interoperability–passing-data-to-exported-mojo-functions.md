@@ -1,3 +1,18 @@
+---
+date: 2026-12-30T14:48:00+07:00
+title: Interoperability - Passing data to Mojo
+description: Panduan mengirim data ke fungsi Mojo yang diekspor lewat @export dan abi(.c), mencakup handle buram, struct, array, string, dan callback.
+group: Interoperability
+sorts: 10
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
+---
+
 # Mengirim Data ke Fungsi Mojo yang Diekspor
 
 ## General
@@ -14,7 +29,7 @@ Pustaka (*library*) Mojo dapat mengekspos fungsinya ke bahasa pemrograman lain m
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut merangkum pola data, kepemilikan memori, serta mekanisme utama saat kode asing memanggil fungsi Mojo yang diekspor:
 
@@ -29,7 +44,7 @@ Tabel berikut merangkum pola data, kepemilikan memori, serta mekanisme utama saa
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 4 contoh kode lengkap dari dokumentasi ini beserta cara pemanggilannya dari C++, Rust, dan C:
 
@@ -169,7 +184,7 @@ double area = integrate_sin(4, report, &calls);
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Konvensi Ekspor:** Menggunakan `@export("nama_fungsi")` beserta efek `abi(.c)`.
 - **Larangan `raise`:** Fungsi ber-`abi(.c)` tidak boleh melakukan `raise` *error*; pelaporan kesalahan wajib menggunakan pola C.
@@ -177,12 +192,12 @@ double area = integrate_sin(4, report, &calls);
 
 ---
 
-## Compatibility
+## Compability
 
 - **Lintas Bahasa Pemanggil:** Mendukung pemanggilan dari **C**, **C++** (`extern "C"`, `std::unique_ptr`, `std::vector`), serta **Rust** (`#[repr(C)]`, `unsafe extern "C"`).
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/interop/passing-data-to-mojo/
