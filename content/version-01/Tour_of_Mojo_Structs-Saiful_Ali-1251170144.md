@@ -1,11 +1,11 @@
 ---
 date: 2026-12-28T23:50:00+07:00
-title: Remedial Algoritma dan Struktur Data
-group: Mojo
+title: "Remedial Algoritma dan Struktur Data"
+group: "Mojo"
 sorts: 12
-terms: Tour of Mojo (Structs) - Mojo
+terms: "Tour of Mojo (Structs) - Mojo"
 owner: Saiful Ali
-description: Pembahasan penggunaan structs dalam Mojo untuk membentuk tipe data sendiri dengan menggabungkan data dan operasi yang berkaitan
+description: "Pembahasan penggunaan structs dalam Mojo untuk membentuk tipe data sendiri dengan menggabungkan data dan operasi yang berkaitan"
 ---
 
 ## General
@@ -137,3 +137,4 @@ Tidak ada
 
 ## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
+https://mojolang.org/
