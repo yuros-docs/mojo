@@ -1,6 +1,7 @@
 ---
-date: 2026-12-29
-title: Metaprogramming-constraints
+date: 2026-12-29T09:00:00+07:00
+title: Metaprogramming - Constraints
+description: Panduan sistem batasan waktu kompilasi (where) dan asersi comptime (comptime assert) di Mojo beserta aturan evaluasi dan contohnya.
 group: Metaprogramming
 sorts: 7
 terms:
@@ -10,7 +11,7 @@ terms:
   - elaboration
   - canonicalization
 owner: hisyammm-coder
-
+---
 
 # Batasan dan Asersi Comptime (Comptime Constraints and Assertions)
 
@@ -36,7 +37,7 @@ Karena kompiler tidak dapat mensimulasikan semua kemungkinan nilai parameter, pe
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut merangkum mekanisme evaluasi terbatas dan aturan utama dalam sistem batasan Mojo:
 
@@ -51,7 +52,7 @@ Tabel berikut merangkum mekanisme evaluasi terbatas dan aturan utama dalam siste
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 5 contoh potongan kode penerapan batasan dan asersi *comptime* di Mojo:
 
@@ -126,7 +127,7 @@ def create_list_from_span[lo: Int, hi: Int]() -> Optional[List[hi - lo]]:
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Sintaks Batasan:** `where <proposisi>` atau `where <proposisi> else "<pesan>"`.
 - **Sintaks Asersi:** `comptime assert <proposisi>, "<pesan>"`.
@@ -134,13 +135,13 @@ def create_list_from_span[lo: Int, hi: Int]() -> Optional[List[hi - lo]]:
 
 ---
 
-## Compatibility
+## Compability
 
 - **Fitur Bahasa Mojo:** Terintegrasi penuh dengan fungsi, metode, *struct* berparameter, *conditional trait conformance*, dan percabangan `comptime if` di Mojo.
 - **Pengecualian Runtime:** Batasan tidak dapat digunakan untuk kondisi *error* yang nilainya baru diketahui saat *runtime* (seperti gagal membuka file atau indeks dinamis di luar batas); kasus tersebut tetap ditangani melalui mekanisme *error* atau *abort*.
 
 ---
 
-## References
+## Reference
 
-https://mojolang.org/docs/manual/metaprogramming/constraints/
+[https://mojolang.org/docs/manual/metaprogramming/constraints/](https://mojolang.org/docs/manual/metaprogramming/constraints/)
