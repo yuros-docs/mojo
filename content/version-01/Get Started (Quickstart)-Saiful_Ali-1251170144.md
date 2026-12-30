@@ -98,7 +98,7 @@ Tidak ada
 ## Spesifications
 Tidak ada
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Phyton | Mojo dapat berinteraksi dengan ekosistem phyton dan menggunakan pustaka yang tersedia di dalamnya |
