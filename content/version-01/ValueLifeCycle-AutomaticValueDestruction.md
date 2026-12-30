@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: penghapusan nilai otomatis 
 group: value lifecycle
 sorts: 22
@@ -40,7 +40,7 @@ Dua kasus sangat membutuhkannya: RAII guard seperti lock yang jika tidak akan di
 
 Penetapan ke discard pattern hanya bisa memperpanjang lifetime, tidak pernah memaksa nilai dihancurkan.
 
-## Atribute
+## Attribute
 | Istilah | Keterangan |
 |:---|:---|
 | `__deinit__()` | Deinitializer yang dipanggil saat nilai dihancurkan |
@@ -904,21 +904,21 @@ def main():
 
 ```
 
-## Security and privacy 
+## Security and Privacy 
 Tidak ada dampak khusus
 
-## Technical summary 
+## Technical Summary 
 Mojo menentukan pemakaian terakhir setiap nilai saat kompilasi, lalu memanggil __deinit__(). Lifetime bisa diperpanjang lewat origin atau _.
 
 ## Spesifications
     Bahasa: Mojo
     Cakupan: penghancuran nilai dan lifetime
 
-## Compatibility
-**Technology / Platform:** 
-Linux (Bare Metal / VM).
-
-**Compatibility & Support Notes:** Mendukung penuh fitur debugging Mojo, crash traces, serta error traces dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| **Technology / Platform** | Linux (Bare Metal / VM). |
+| **Compatibility & Support Notes** | Mendukung penuh fitur debugging Mojo, crash traces, serta error traces dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`). | 
 
 ## Reference 
-Mojo Manual: Automatic value destruction (https://mojolang.org/docs/manual/lifecycle/death/)
+    Modular. (n.d.). Automatic value destruction. Mojo Manual. https://mojolang.org/docs/manual/lifecycle/death/
