@@ -1,6 +1,7 @@
 ---
-date: 2026-12-29
-title: Metaprogramming - materializatiton
+date: 2026-12-29T09:00:00+07:00
+title: Metaprogramming - Materialization
+description: Panduan materialisasi nilai compile-time saat run time di Mojo, mencakup materialisasi implisit/eksplisit, global_constant(), dan comptime sub-expression.
 group: Metaprogramming
 sorts: 7
 terms:
@@ -11,7 +12,6 @@ terms:
   - canonicalization
 owner: hisyammm-coder
 ---
-
 
 # Materialisasi Nilai Compile-Time saat Run Time (Materializing Compile-Time Values at Run Time)
 
@@ -35,7 +35,7 @@ Nilai literal (seperti `StringLiteral` dan literal numerik) dimaterialisasi seca
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut merangkum mekanisme materialisasi dan penyimpanan nilai *compile-time* di Mojo:
 
@@ -49,7 +49,7 @@ Tabel berikut merangkum mekanisme materialisasi dan penyimpanan nilai *compile-t
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 5 contoh kode penerapan materialisasi nilai *compile-time* di Mojo:
 
@@ -119,7 +119,7 @@ var static_str: StaticString = str_literal  # atau menjadi StaticString
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Keterbatasan `global_constant()`:** Saat ini hanya mendukung nilai yang *self-contained* dan bebas dari *pointer* internal (seperti `Array`); tidak dapat digunakan pada `List` maupun `Dict`.
 - **Aturan Pengikatan `global_constant()`:** Wajib menggunakan `ref` (penggunaan `var` akan gagal kompilasi karena `Array` tidak mendukung penyalinan implisit).
@@ -127,12 +127,12 @@ var static_str: StaticString = str_literal  # atau menjadi StaticString
 
 ---
 
-## Compatibility
+## Compability
 
 - **Fitur Bahasa Mojo:** Bekerja terpadu dengan mekanisme *trait* `ImplicitlyCopyable`, blok `comptime`, *array* statis (`Array`), koleksi dinamis (`List`, `Dict`), dan modul `std.builtin.globals`.
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/metaprogramming/materialization/
