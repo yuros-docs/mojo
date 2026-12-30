@@ -1,3 +1,15 @@
+---
+date: 2026-12-29
+title: Interoperability – Passing data to C ABI functions
+group: Interoperability 
+sorts: 10
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
 # Meneruskan Data ke Fungsi C ABI (Passing Data to C ABI Functions)
 
 ## General
