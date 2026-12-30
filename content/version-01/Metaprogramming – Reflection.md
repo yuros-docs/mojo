@@ -1,6 +1,7 @@
 ---
-date: 2026-12-29
-title: Metaprogramming - reflection
+date: 2026-12-29T09:00:00+07:00
+title: Metaprogramming - Reflection
+description: Panduan refleksi waktu kompilasi di Mojo menggunakan reflect[T], utilitas tipe dan lokasi kode sumber, serta integrasinya dengan trait.
 group: Metaprogramming
 sorts: 7
 terms:
@@ -36,7 +37,7 @@ Refleksi bekerja sangat efektif di dalam *trait* dengan metode bawaan (*provided
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut merangkum API refleksi, utilitas tipe, dan fungsi lokasi kode sumber di Mojo:
 
@@ -54,7 +55,7 @@ Tabel berikut merangkum API refleksi, utilitas tipe, dan fungsi lokasi kode sumb
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 5 contoh kode penerapan refleksi dan utilitas tipe di Mojo:
 
@@ -171,14 +172,14 @@ def main() raises:
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Syarat `call_location()`:** Fungsi pembungkus wajib diberi dekorator `@inline(.always)` atau `@inline(.nodebug)` agar lokasi pemanggil selalu terlapor akurat. Parameter opsional `inline_count` (bawaan `1`) dapat dinaikkan jika perlu melewati beberapa lapisan fungsi yang seluruhnya di-*inline*.
 - **Akses Field Berdasarkan Nama:** `reflect[T].field["nama"]` hanya dapat digunakan pada tipe konkret; gunakan iterasi berbasis indeks untuk tipe generik/berparameter.
 
 ---
 
-## Compatibility
+## Compability
 
 - **Interoperabilitas C & Serialisasi:** `field_offset()` dirancang untuk membantu verifikasi tata letak memori pada skenario serialisasi *zero-copy* dan interoperabilitas dengan struktur data C.
 - **Ekosistem Trait Mojo:** Terintegrasi penuh dengan *trait* bawaan seperti `Equatable`, `Hashable`, `Writable`, `Copyable`, `Deinitable`, dan `Defaultable`, serta dukungan `conforms_to()`.
@@ -186,6 +187,6 @@ def main() raises:
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/metaprogramming/reflection/
