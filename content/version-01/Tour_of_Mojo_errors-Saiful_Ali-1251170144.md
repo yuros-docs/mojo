@@ -1,11 +1,11 @@
 ---
 date: 2026-12-28T22:50:00+07:00
-title: Remedial Algoritma dan Struktur Data
-group: Mojo
+title: "Remedial Algoritma dan Struktur Data"
+group: "Mojo"
 sorts: 10
-terms: Tour of Mojo (errors) - Mojo
+terms: "Tour of Mojo (errors) - Mojo"
 owner: Saiful Ali
-description: Pembahasan mekanisme penanganan kesalahan dlam Mojo untuk mengelola kondisi yang menyebabkan proses program tidak dapat berjalan sesuai harapan
+description: "Pembahasan mekanisme penanganan kesalahan dlam Mojo untuk mengelola kondisi yang menyebabkan proses program tidak dapat berjalan sesuai harapan"
 ---
 
 ## General
