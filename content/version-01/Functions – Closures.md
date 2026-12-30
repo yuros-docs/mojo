@@ -1,3 +1,16 @@
+---
+date: 2026-12-29
+Functions – Closures
+group: functions
+sorts: 9
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
+---
 # Closures (Klosur)
 
 > **Catatan Perkembangan Fitur**
