@@ -1,5 +1,5 @@
 ---
-date: 28 Desember 2026
+date: 2026-12-28T22:20:00+07:00
 title: Remedial Algoritma dan Struktur Data
 group: Mojo
 sorts: 8
