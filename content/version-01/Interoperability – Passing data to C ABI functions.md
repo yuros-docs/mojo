@@ -1,7 +1,8 @@
 ---
-date: 2026-12-29
-title: Interoperability – Passing data to C ABI functions
-group: Interoperability 
+date: 2026-12-29T09:00:00+07:00
+title: Interoperability - Passing data to C ABI functions
+description: Panduan meneruskan data ke fungsi C ABI dari Mojo lewat external_call, mencakup argumen out, struct, opaque handle, malloc/free, dan errno.
+group: Interoperability
 sorts: 10
 terms:
   - where
@@ -10,6 +11,8 @@ terms:
   - elaboration
   - canonicalization
 owner: hisyammm-coder
+---
+
 # Meneruskan Data ke Fungsi C ABI (Passing Data to C ABI Functions)
 
 ## General
@@ -29,7 +32,7 @@ Setiap pemanggilan memakai sintaks `external_call["name", ReturnType](arguments)
 
 ---
 
-## Attributes
+## Attribute
 
 Berikut adalah tabel ringkasan pola tipe data, fungsi C terkait, dan aturan kepemilikan memorinya:
 
@@ -45,7 +48,7 @@ Berikut adalah tabel ringkasan pola tipe data, fungsi C terkait, dan aturan kepe
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 5 contoh kode lengkap penerapan pengiriman data ke fungsi C ABI dari Mojo:
 
@@ -174,20 +177,20 @@ def main() raises:
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Konflik `free()`:** *Standard library* mendeklarasikan `free()` secara berbeda, sehingga program yang memanggil `free()` melalui `external_call` akan gagal di-*build* apabila juga memakai `input()` atau `subprocess.run()`.
 - **Origin Tak Terlacak:** Memori eksternal (`malloc()`, `fopen()`, `strdup()`, `getenv()`) wajib memakai *untracked origin* seperti `MutUnsafeUntrackedOrigin` atau `ImmUnsafeUntrackedOrigin`.
 
 ---
 
-## Compatibility
+## Compability
 
 - **C Standard Library (`libc`):** Seluruh contoh menggunakan fungsi standar C (`frexp`, `div`, `clock_gettime`, `fopen`, `fgets`, `fclose`, `malloc`, `free`, `getentropy`, `strdup`, `putenv`, `getenv`, `gethostname`, `bsearch`) yang langsung tersedia tanpa langkah *build* tambahan.
 - **Catatan Lintas Platform:** Perilaku pemotongan nama panjang pada `gethostname()` bervariasi antarplatform (terpotong atau gagal), sehingga pengisian nol serta pengurangan panjang `len(name) - 1` menjaga kompatibilitas.
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/interop/passing-data-to-c/
