@@ -1,11 +1,11 @@
 ---
 date: 2026-12-28T23:10:00+07:00
-title: Remedial Algoritma dan Struktur Data
-group: Mojo
+title: "Remedial Algoritma dan Struktur Data"
+group: "Mojo"
 sorts: 11
-terms: Tour of Mojo (Files and Context Managers) - Mojo
+terms: "Tour of Mojo (Files and Context Managers) - Mojo"
 owner: Saiful Ali
-description: Pembahasan pengelolaan file dan direktori dlam Mojo, termasuk membaca, menulis, menghapus file, serta mengelola sumber daya menggunakan context manager
+description: "Pembahasan pengelolaan file dan direktori dlam Mojo, termasuk membaca, menulis, menghapus file, serta mengelola sumber daya menggunakan context manager"
 ---
 
 ## General
@@ -126,4 +126,5 @@ Tidak ada
 | Text File | Dapat digunakan sebagai media penyimpanan teks yang dibaca dan ditulis oleh program Mojo |
 
 ## Reference
-Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
+Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation 
+https://mojolang.org/
