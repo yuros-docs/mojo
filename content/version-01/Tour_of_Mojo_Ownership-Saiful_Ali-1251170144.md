@@ -3,7 +3,7 @@ date: 2026-12-28T23:30:00+07:00
 title: "Remedial Algoritma dan Struktur Data"
 group: "Mojo"
 sorts: 13
-Terms: "Tour of Mojo (Ownership) - Mojo"
+terms: "Tour of Mojo (Ownership) - Mojo"
 owner: Saiful Ali
 description: "Pembahasan sistem kepemilikan nilai dalam Mojo, termasuk proses penyalinan pemindahan kepemilikan, penggunaan reference, dan pengelolaan masa hidup nilai"
 ---
