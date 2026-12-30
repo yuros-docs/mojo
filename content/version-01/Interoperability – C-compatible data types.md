@@ -1,7 +1,8 @@
 ---
-date: 2026-12-29
-title: Interoperability – c compatible data types
-group: Interoperability 
+date: 2026-12-29T09:00:00+07:00
+title: Interoperability - c compatible data types
+description: Panduan tipe data kompatibel C di Mojo, pemetaan alias std.ffi, aturan kepemilikan dan lifetime, serta contoh deklarasi.
+group: Interoperability
 sorts: 10
 terms:
   - where
@@ -10,6 +11,8 @@ terms:
   - elaboration
   - canonicalization
 owner: hisyammm-coder
+---
+
 # Tipe Data yang Kompatibel dengan C (C-compatible Data Types)
 
 ## General
@@ -32,7 +35,7 @@ Di sisi Mojo, *origin* memastikan nilai tetap hidup selama pemanggilan fungsi ek
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut merangkum pemetaan tipe C, alias di `std.ffi`, dan ekuivalennya di Mojo agar ukuran data selalu mengikuti C ABI platform target secara otomatis:
 
@@ -70,7 +73,7 @@ Tabel berikut merangkum pemetaan tipe C, alias di `std.ffi`, dan ekuivalennya di
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 3 contoh deklarasi yang tersedia pada halaman sumber dokumentasi (bagian lanjutan untuk *function pointers* terpotong pada sumber):
 
@@ -119,7 +122,7 @@ struct DivT(RegisterPassable):  # div_t milik C
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Alignment & Layout:** Mojo tidak mendukung *bitfield* maupun *packed layout*; untuk *alignment* khusus seperti `_Alignas(16)`, gunakan dekorator `@align`.
 - **Konstanta & Enum:** Konstanta platform dideklarasikan sebagai `comptime` bertipe C, sedangkan *enum* umumnya dikirim sebagai `c_int` kecuali ditentukan lain oleh *header*.
@@ -127,13 +130,13 @@ struct DivT(RegisterPassable):  # div_t milik C
 
 ---
 
-## Compatibility
+## Compability
 
 - **Lintas Platform (Linux & macOS):** Alias tipe `std.ffi` dan `platform_map()` dirancang untuk menangani perbedaan ukuran tipe (seperti `char`, `long`, `long double`) serta perbedaan nilai konstanta (seperti `CLOCK_MONOTONIC`) antara macOS dan Linux.
 - **Interoperabilitas Fungsi C & Mojo:** Mendukung pertukaran data dua arah, baik saat Mojo memanggil pustaka C (*Mojo calls C*) maupun saat kode eksternal memanggil fungsi Mojo yang di-*export* dengan `abi(.c)` (*C calls Mojo*).
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/interop/data-types/
