@@ -1,4 +1,18 @@
-# Interoperabilitas Bahasa (Language Interoperability)
+---
+date: 2026-12-29
+title: Interoperability – Language interoperability
+group: Interoperability 
+sorts: 10
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
+---
+
+# Interoperabiitas Bahasa (Language Interoperability)
 
 ## General
 
