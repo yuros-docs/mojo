@@ -1,11 +1,11 @@
 ---
 date: 2026-12-28T22:20:00+07:00
-title: Remedial Algoritma dan Struktur Data
-group: Mojo
+title: "Remedial Algoritma dan Struktur Data"
+group: "Mojo"
 sorts: 8
-terms: Tour of Mojo (Collections) - Mojo
+terms: "Tour of Mojo (Collections) - Mojo"
 owner: Saiful Ali
-description: Pembahasan struktur data koleksi untuk menyimpan, mengakses, dan mengelola sekumpulan nilai dalam Mojo
+description: "Pembahasan struktur data koleksi untuk menyimpan, mengakses, dan mengelola sekumpulan nilai dalam Mojo"
 ---
 
 ## General
