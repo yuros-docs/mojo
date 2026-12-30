@@ -1,10 +1,10 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: membuat nilai
 group: value lifecycle
 sorts: 21
 terms: programming
-owner: nayla dwi maharani
+owner: Nayla Dwi Maharani
 description: cara Mojo membuat nilai lewat initializer, penyalinan, dan pemindahan
 ---
 
@@ -58,7 +58,7 @@ Tipe immovable berguna jika nilai harus tetap di alamat memori yang stabil, misa
 
 Saat bekerja dengan tipe immovable, Anda mungkin ingin mendeinisialisasi nilai tanpa memindahkannya. Mengalihkan kepemilikan langsung ke argumen var tidak membutuhkan Movable. Berikut cara aman membawa nilai ke konteks deinisialisasi. Kodingan: lihat Kodingan 19 di bagian Contoh.
  
-## Atribut
+## Attribute
 | Istilah | Keterangan |
 |:---|:---|
 | `__init__()` | Initializer yang menyiapkan nilai |
@@ -1529,16 +1529,15 @@ Tidak ada dampak khusus
 ## Technical Summary
 Nilai dibuat lewat initializer, disalin lewat copy initializer, atau dipindahkan lewat move initializer. Mojo bisa mensintesis sebagian initializer tersebut.
 
-## Specifications
+## Spesifications
     Bahasa: Mojo
     Cakupan: pembuatan, penyalinan, dan pemindahan nilai
 
-## Compatibility
-**Technology / Platform**  
-Linux (Bare Metal / VM).
-
-**Compatibility & Support Notes**
-Full support for Mojo debug, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| **Technology / Platform** | Linux (Bare Metal / VM). |
+| **Compatibility & Support Notes** | Full support for Mojo debug, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
-    Mojo Manual: Creating values (https://mojolang.org/docs/manual/lifecycle/life/)
+    Modular. (n.d.). Creating values. Mojo Manual. https://mojolang.org/docs/manual/lifecycle/life/
