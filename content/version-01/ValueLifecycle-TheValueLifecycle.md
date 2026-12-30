@@ -13,7 +13,7 @@ Sebuah nilai di Mojo memiliki awal dan akhir. Mojo membuat dan menginisialisasi 
 
 Lifecycle method memungkinkan Anda mengatur bagaimana tipe buatan Anda membuat nilai, mengelola state, dan melepaskan sumber daya. Mojo menangani sebagian besar hal ini secara otomatis, sambil tetap memberi kendali saat tipe Anda membutuhkannya. Tipe register dan tipe trivial menyederhanakan siklus hidup dengan menghilangkan operasi yang tidak mereka perlukan.
 
-## Atribute
+## Attribute
 | Istilah | Keterangan |
 |:---|:---|
 | `Lifecycle method` | Method yang mengatur pembuatan, state, dan pelepasan sumber daya |
