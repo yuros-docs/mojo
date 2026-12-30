@@ -100,7 +100,7 @@ Tidak ada
 ## Spesifications
 Tidak ada
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Rust | Memiliki sistem ownership dan borrowing yang berkaitan dengan pengaturan kepemilikan serta akses terhadap nilai |
