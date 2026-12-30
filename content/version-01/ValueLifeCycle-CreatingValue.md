@@ -207,13 +207,20 @@ def main():
     var ibukota = Kota(47, "Bogor")
     print(ibukota.penduduk, ibukota.sebutan)
 ```
-**Kodingan 3: Mengonstruksi instans**
+## Kodingan 3: Mengonstruksi instans
 Contoh:
 ```mojo
-```
-# Berlaku untuk initializer otomatis
-# maupun buatan sendiri
+struct Siswa:
+    var nomor: Int
+    var nama: String
+
+    def __init__(out self, nomor: Int, nama: String):
+        self.nomor = nomor
+        self.nama = nama
+
+# Berlaku untuk initializer otomatis maupun buatan sendiri
 var murid_baru = Siswa(1, "Halo")
+```
 
 code snippet 1
 ```mojo
