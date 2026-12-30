@@ -75,7 +75,7 @@ Tidak ada
 ## Spesifications
 Tidak ada
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Memiliki tipe data dasar yang serupa, tetapi aturan deklarasi dan pemeriksaan tipe berbeda |
