@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: error dan penanganan error
 group: handling errors
 sorts: 27
@@ -61,7 +61,7 @@ Mojo membuat stack trace saat segmentation fault, tetapi tidak saat error dimunc
 
 Dari kode, get_stack_trace() mengembalikan Optional[String], yang bernilai None jika trace nonaktif atau tidak tersedia.
 
-## Atribut
+## Attribute
 | Atribut | Keterangan |
 |:---|:---|
 | `raises` | Menandai fungsi dapat memunculkan error |
@@ -1664,17 +1664,16 @@ Tidak ada dampak khusus
 - raises polos menghapus informasi tipe pada saat kompilasi.
 - Stack trace hanya tersedia untuk Error. 
 
-## Specifications
+## Spesifications
 - Satu fungsi hanya boleh mendeklarasikan satu tipe error.
 - Biaya runtime setara mengembalikan dan memeriksa satu Bool tambahan.
 - Stack trace dimatikan secara bawaan; diaktifkan dengan MODULAR_DEBUG=stack-trace-on-error.
 
-## Compatibility
-Technology / Platform:   
-Linux (Bare Metal / VM).
-
-Compatibility & Support Notes:   
-Full support for Mojo debugging, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| Technology / Platform | Linux (Bare Metal / VM). |
+| Compability & Support Notes | Full support for Mojo debugging, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
-    Mojo Manual – Errors and error handling (https://mojolang.org/docs/manual/errors/)
+    Modular. (n.d.). Errors and error handling. Mojo Manual. https://mojolang.org/docs/manual/errors/
