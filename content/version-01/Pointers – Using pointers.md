@@ -1,6 +1,7 @@
 ---
-date: 2026-12-29
+date: 2026-12-29T09:00:00+07:00
 title: pointers - Using pointers
+description: Panduan penggunaan struct Pointer di Mojo, mencakup siklus hidup memori, alokasi/dealokasi, origin, serta contoh kode aman dan unsafe.
 group: pointers
 sorts: 8
 terms:
@@ -11,7 +12,6 @@ terms:
   - canonicalization
 owner: hisyammm-coder
 ---
-
 
 # Menggunakan Pointer (Using Pointers)
 
@@ -39,7 +39,7 @@ Parameter `origin` pada `Pointer` melacak asal serta masa hidup memori yang ditu
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut merangkum metode dan komponen utama pada siklus hidup `Pointer` di Mojo:
 
@@ -57,7 +57,7 @@ Tabel berikut merangkum metode dan komponen utama pada siklus hidup `Pointer` di
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 5 contoh kode penerapan `Pointer` di Mojo:
 
@@ -133,7 +133,7 @@ ptr = ptr.unsafe_offset(1)
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Konvensi Penamaan Unsafe:** Seluruh operasi `Pointer` yang melewati jaminan keselamatan kompilator diawali `unsafe_` atau memerlukan argumen kata kunci berawalan `unsafe_`.
 - **Parameter `Layout`:** Menentukan tipe nilai, jumlah elemen yang dialokasikan, serta *alignment* memori opsional.
@@ -141,13 +141,13 @@ ptr = ptr.unsafe_offset(1)
 
 ---
 
-## Compatibility
+## Compability
 
 - **Fitur Bahasa & Memori Mojo:** Menggunakan modul `std.memory` dan `std.memory.alloc`, serta terintegrasi dengan sistem *origin* dan *lifetime checker* Mojo.
 - **Interoperabilitas Eksternal:** Mendukung penyediaan alamat memori mentah (*raw memory*) untuk antarmuka sistem tingkat rendah dan bahasa pemrograman lain.
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/pointers/using-pointers/
