@@ -1,11 +1,11 @@
 ---
 date: 2026-12-28T18:50:00+07:00
-title: Remedial Algoritma dan Struktur Data
-group: Mojo
+title: "Remedial Algoritma dan Struktur Data"
+group: "Mojo"
 sorts: 6
-terms: Tour of Mojo (Values and Types)  - Mojo
+terms: "Tour of Mojo (Values and Types)  - Mojo"
 owner: Saiful Ali
-description: Penerapan nilai dan tipe data yang digunakan untuk menyimpan serta mengolah informasi dalam Mojo
+description: "Penerapan nilai dan tipe data yang digunakan untuk menyimpan serta mengolah informasi dalam Mojo"
 ---
 
 ## General
@@ -85,3 +85,4 @@ Tidak ada
 
 ## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
+https://mojolang.org/
