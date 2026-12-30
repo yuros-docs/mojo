@@ -1,6 +1,7 @@
 ---
-date: 2026-12-29
+date: 2026-12-29T09:00:00+07:00
 title: pointers - Self-referential structs
+description: Panduan membangun dan mengelola struct referensi-diri di Mojo menggunakan Pointer, alokasi heap, dan pembersihan memori manual.
 group: pointers
 sorts: 8
 terms:
@@ -28,7 +29,7 @@ Solusi untuk membangun struktur data tersebut di Mojo adalah memadukan ***pointe
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut merangkum komponen dan API utama dalam membangun *struct* referensi-diri di Mojo:
 
@@ -44,7 +45,7 @@ Tabel berikut merangkum komponen dan API utama dalam membangun *struct* referens
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 5 contoh kode bertahap untuk membangun dan mengelola *struct* referensi-diri di Mojo:
 
@@ -127,7 +128,7 @@ struct LinkedList[T: ImplicitlyCopyable & Writable & Deinitable]:
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Konvensi *Trait* `Node`:** Pada contoh ini, tipe elemen `T` dibatasi dengan *trait* `ImplicitlyCopyable & Writable & Deinitable`, sedangkan `Node` memenuhi `Movable`.
 - **Tata Letak `ThinAllocation`:** Pemasangan kembali *pointer* dari `unsafe_leak()` pada contoh ini menggunakan *layout* `{length = 1}`.
@@ -135,12 +136,12 @@ struct LinkedList[T: ImplicitlyCopyable & Writable & Deinitable]:
 
 ---
 
-## Compatibility
+## Compability
 
 - **Fitur Memori Mojo:** Menggunakan API manajemen memori tingkat rendah di `std.memory` (`Pointer`, `alloc`, `dealloc`, `ThinAllocation`, `MutUnsafeUntrackedOrigin`) dan `Optional`.
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/pointers/reference/
