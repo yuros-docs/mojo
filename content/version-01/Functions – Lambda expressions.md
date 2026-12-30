@@ -1,6 +1,7 @@
 ---
-date: 2026-12-29
-Functions –  Lambda expressions
+date: 2026-12-29T09:00:00+07:00
+title: Functions - Lambda expressions
+description: Panduan ekspresi lambda di Mojo, mencakup thin lambda, lambda closure, capture list, serta contoh penerapannya.
 group: functions
 sorts: 9
 terms:
@@ -30,7 +31,7 @@ Penulisan *lambda* menyerupai deklarasi fungsi tanpa nama dengan isi berupa **sa
 
 ---
 
-## Attributes
+## Attribute
 
 Berikut adalah informasi pelengkap mengenai jenis, peran, dan perilaku *lambda* di Mojo:
 
@@ -44,7 +45,7 @@ Berikut adalah informasi pelengkap mengenai jenis, peran, dan perilaku *lambda* 
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 5 contoh potongan kode penerapan ekspresi *lambda* di Mojo:
 
@@ -139,7 +140,7 @@ print(t"Histogram: {histogram}")  # {5: 3, 3: 2, 4: 1, 11: 1}
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Struktur Badan:** Badan *lambda* wajib berupa satu ekspresi tunggal yang dievaluasi sebagai nilai kembalian.
 - **Tipe Kembalian:** Opsional; jika dihilangkan, kompiler Mojo akan melakukan inferensi tipe otomatis dari badan ekspresi.
@@ -147,13 +148,13 @@ print(t"Histogram: {histogram}")  # {5: 3, 3: 2, 4: 1, 11: 1}
 
 ---
 
-## Compatibility
+## Compability
 
 - **Standard Library C (FFI):** *Thin lambda* dengan konvensi `abi(.c)` kompatibel untuk diteruskan melalui `external_call` ke fungsi pustaka standar C seperti `qsort()`.
 - **Higher-Order Functions Mojo:** Kompatibel dengan fungsi generik yang memakai parameter *infer-only* (`F: def(T) -> U`, `F: def(T) -> None`, maupun `F: def(T, T) -> Bool`).
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/functions/lambda/
