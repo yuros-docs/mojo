@@ -207,7 +207,7 @@ def main():
     var ibukota = Kota(47, "Bogor")
     print(ibukota.penduduk, ibukota.sebutan)
 ```
-## Kodingan 3: Mengonstruksi instans
+**Kodingan 3: Mengonstruksi instans**
 Contoh:
 ```mojo
 struct Siswa:
