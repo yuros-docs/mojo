@@ -1525,7 +1525,7 @@ Pemeriksaan lifetime: saat kompilasi
 | Atribut | Keterangan |
 |:---|:---|
 | **Technology / Platform** | Linux (Bare Metal / VM). |
-| **Compatibility & Support Notes** | Mendukung sepenuhnya fitur debugging Mojo, crash traces, dan error traces mulai dari lokasi terjadinya error hingga fungsi `main()`. Fitur ini memerlukan library `libncurses6` (`libncurses.so.6`). |
+| **Compability & Support Notes** | Mendukung sepenuhnya fitur debugging Mojo, crash traces, dan error traces mulai dari lokasi terjadinya error hingga fungsi `main()`. Fitur ini memerlukan library `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
     Modular. (n.d.). *Lifetimes, origins, and references*. Mojo Manual. https://mojolang.org/docs/manual/values/lifetimes/
