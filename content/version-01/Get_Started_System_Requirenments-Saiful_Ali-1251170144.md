@@ -65,7 +65,7 @@ Tidak ada
 | Perangkat macOS | Apple silicon |
 | Windows | Melalui Windows Subsystem for Linux (WSL)
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Linux | Memerlukan glibc 2.34 atau lebih baru |
