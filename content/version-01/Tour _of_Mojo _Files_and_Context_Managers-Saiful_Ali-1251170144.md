@@ -116,7 +116,7 @@ Tidak ada
 ## Spesifications
 Tidak ada
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Memiliki fasilitas pengelolaan file melalui pathlib, open(), dan pernyataan with |
