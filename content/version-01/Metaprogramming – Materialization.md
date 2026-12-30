@@ -1,3 +1,18 @@
+---
+date: 2026-12-29
+title: Metaprogramming - materializatiton
+group: Metaprogramming
+sorts: 7
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
+---
+
+
 # Materialisasi Nilai Compile-Time saat Run Time (Materializing Compile-Time Values at Run Time)
 
 ## General
