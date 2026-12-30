@@ -83,7 +83,7 @@ Tidak ada
 ## Spesifications
 Tidak ada
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Memiliki struktur data list, dictionary, set, dan tuple yang konsepnya serupa |
