@@ -1,7 +1,8 @@
 ---
-date: 2026-12-29
-title: Interoperability – Calling C ABI functions from Mojo
-group: Interoperability 
+date: 2026-12-29T09:00:00+07:00
+title: Interoperability - Calling C ABI functions from Mojo
+description: Panduan memanggil fungsi C ABI dari Mojo menggunakan external_call dan OwnedDLHandle, lengkap dengan perbandingan pendekatan dan contoh.
+group: Interoperability
 sorts: 10
 terms:
   - where
@@ -10,6 +11,8 @@ terms:
   - elaboration
   - canonicalization
 owner: hisyammm-coder
+---
+
 # Memanggil Fungsi C ABI dari Mojo (Calling C ABI Functions from Mojo)
 
 ## General
@@ -31,7 +34,7 @@ Untuk memuat *library* saat *run time*, gunakan `platform_map()` guna menentukan
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut merangkum perbandingan pendekatan pemanggilan fungsi C ABI di Mojo:
 
@@ -51,7 +54,7 @@ Tabel berikut merangkum perbandingan pendekatan pemanggilan fungsi C ABI di Mojo
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 5 contoh potongan kode penerapan pemanggilan fungsi C ABI dari Mojo:
 
@@ -151,7 +154,7 @@ def main():
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Batasan Compile-Time Calls:** Fungsi yang dipanggil via `--interpreter-libs` maksimal menerima 6 argumen (berupa *pointer* atau bilangan bulat 64-bit) dan mengembalikan bilangan bulat 64-bit atau tanpa nilai kembalian.
 - **Isolasi Compile-Time:** Pemanggilan saat *compile time* hanya dapat mengakses *library* yang dimuat melalui `--interpreter-libs`, termasuk untuk fungsi *C standard library*.
@@ -159,7 +162,7 @@ def main():
 
 ---
 
-## Compatibility
+## Compability
 
 - **Platform (macOS & Linux):** Mendukung *shared library* `.dylib` di macOS (`@loader_path`, `@rpath`, membutuhkan Xcode Command Line Tools) dan `.so` di Linux (`$ORIGIN`, membutuhkan kompiler C seperti `gcc`).
 - **Ekosistem Non-C:** Kompatibel dengan *library* dari bahasa lain yang mengekspos antarmuka C ABI, seperti *crate* Rust dan SDK vendor.
@@ -167,6 +170,6 @@ def main():
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/interop/libraries/
