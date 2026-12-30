@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: registri dan tipe trivial dalam siklus hidup
 group: value lifecycle
 sorts: 25
@@ -68,7 +68,7 @@ is_trivially_movable[T] bernilai benar jika T Movable dan memindahkan bit-nya ti
 is_trivially_deinitable[T] bernilai benar jika T Deinitable dan deinisialisasinya tidak melakukan apa pun.  Contohnya, fungsi berikut menambahkan byte mentah sebuah nilai ke buffer, seperti penulis file biner. Menyalin nilai sebagai byte hanya benar jika penyalinannya trivial, sehingga fungsi ini memastikannya dengan assert:  
 Lihat Example 9 pada bagian Contoh utama. Header berisi dua integer, sehingga lolos. Header dengan field String gagal saat kompilasi dengan pesan assertion, karena byte-nya berisi alamat yang tidak bermakna setelah ditulis ke file.
 
-## Atribut
+## Attribute
 | Istilah | Keterangan |
 |:---|:---|
 | `__deinit__()` | Deinitializer yang dipanggil saat nilai dihancurkan |
@@ -929,16 +929,15 @@ Tidak ada dampak khusus
 ## Technical Summary
 Mojo menentukan pemakaian terakhir setiap nilai saat kompilasi, lalu memanggil __deinit__(). Lifetime bisa diperpanjang lewat origin atau _.
 
-## Specifications
+## Spesifications
     Bahasa: Mojo
     Cakupan: penghancuran nilai dan lifetime
 
-## Compatibility
-Technology / Platform:   
-Linux (Bare Metal / VM).
-
-Compatibility & Support Notes:   
-Mendukung penuh debugging Mojo, pelacakan crash, dan pelacakan error dari lokasi terjadinya error hingga fungsi main(). Membutuhkan library libncurses6 (libncurses.so.6).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| Technology / Platform | Linux (Bare Metal / VM). |
+| Compability & Support Notes | Mendukung penuh debugging Mojo, pelacakan crash, dan pelacakan error dari lokasi terjadinya error hingga fungsi main(). Membutuhkan library libncurses6 (libncurses.so.6). |
 
 ## Reference
-    Mojo Manual: Register and trivial types in the lifecycle (https://mojolang.org/docs/manual/lifecycle/trivial/)
+    Modular. (n.d.). Register and trivial types in the lifecycle. Mojo Manual. https://mojolang.org/docs/manual/lifecycle/trivial/
