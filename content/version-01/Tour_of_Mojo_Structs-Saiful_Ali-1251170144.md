@@ -126,7 +126,7 @@ Tidak ada
 ## Spesifications
 Tidak ada
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Memiliki konsep pengelompokan data melalui class, yang dapat memiliki atribut dan metode |
