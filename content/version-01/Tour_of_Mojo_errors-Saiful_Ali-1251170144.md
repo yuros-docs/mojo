@@ -122,3 +122,4 @@ Tidak ada
 
 ## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
+https://mojolang.org/
