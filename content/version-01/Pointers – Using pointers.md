@@ -1,3 +1,18 @@
+---
+date: 2026-12-29
+title: pointers - Using pointers
+group: pointers
+sorts: 8
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
+---
+
+
 # Menggunakan Pointer (Using Pointers)
 
 ## General
