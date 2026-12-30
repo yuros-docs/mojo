@@ -112,7 +112,7 @@ Mojo merepresentasikan error sebagai nilai alternatif dari hasil fungsi, raise d
 ## Spesifications
 Tidak ada
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Memiliki mekanisme penanganan kesalahan menggunakan raise, try, dan except, dengan aturan serta sintaks yang berbeda pada beberapa bagian |
