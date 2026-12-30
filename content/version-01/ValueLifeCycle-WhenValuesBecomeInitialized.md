@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: kapan nilai menjadi terinisialisasi
 group: value lifecycle
 sorts: 24
@@ -32,7 +32,7 @@ Kodingan: lihat code snippet 7 di bagian Example.
 Anda tidak bisa memanggil method sebelum semua field terinisialisasi:  
 Kodingan: lihat code snippet 8 di bagian Example.  Inisialisasi field hanya bisa dilakukan di method __init__().  Salah satu keuntungan argumen out adalah Anda bisa mengonstruksi dan mengubah nilai yang tidak Movable sebelum mengembalikannya.
 
-## Atribut
+## Attribute
 | Istilah | Keterangan |
 |---|---|
 | `__init__()`      | Initializer yang menyiapkan instans struct |
@@ -759,17 +759,16 @@ Tidak ada dampak khusus
 ## Technical Summary
 Memanggil Siswa("Dewi", 30) adalah bentuk ringkas dari pemanggilan initializer. Mengisi field satu per satu tanpa menjalankan __init__() tidak membuat instans dianggap terinisialisasi. 
 
-## Specifications
+## Spesifications
 Bahasa: Mojo
 Berlaku pada: inisialisasi struct
 Semua field wajib diisi oleh initializer
 
-## Compatibility
-**Technology / Platform:**   
-Linux (Bare Metal / VM).
-
-**Compatibility & Support Notes:**   
-Mendukung penuh debugging Mojo, crash traces, dan error traces dari lokasi terjadinya error hingga fungsi `main()`. Memerlukan library `libncurses6` (`libncurses.so.6`).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| **Technology / Platform** | Linux (Bare Metal / VM). |
+| **Compability & Support Notes** | Mendukung penuh debugging Mojo, crash traces, dan error traces dari lokasi terjadinya error hingga fungsi `main()`. Memerlukan library `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
-    Mojo Manual: When values become initialized (https://mojolang.org/docs/manual/lifecycle/initialization/).
+    Modular. (n.d.). When values become initialized. Mojo Manual. https://mojolang.org/docs/manual/lifecycle/initialization/
