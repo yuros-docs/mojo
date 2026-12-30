@@ -99,7 +99,7 @@ Fungsi dalam Mojo mendukung pemrograman yang terstruktur melalui deklarasi fungs
 | Argumen yang dapat diubah | Menggunakan kata kunci |
 | Nilai opsional | Menggunakan Opsional[T] dan None |
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Sama-sama menggunakan konsep fungsi dan mendukung parameter, argumen, serta nilai kembalian |
