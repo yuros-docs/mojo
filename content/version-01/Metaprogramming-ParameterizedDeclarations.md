@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: deklarasi berparameter
 group: metaprogramming
 sorts: 34
@@ -280,7 +280,7 @@ Jika `kapasitas` satu atau lebih, tipe sesuai dengan `Writable` dan `pertama()` 
 
 Kondisi nilai mengikuti aturan yang sama dengan kondisi tipe. Anda bisa menggabungkannya dengan `and` dan mencampurnya dengan pemeriksaan `conforms_to` dalam klausa `where` yang sama.
 
-## Atribut
+## Attribute
 | Istilah | Keterangan |
 |---|---|
 | `[]` dan `()` | Parameter compile-time dan argumen runtime |
@@ -289,8 +289,7 @@ Kondisi nilai mengikuti aturan yang sama dengan kondisi tipe. Anda bisa menggabu
 | `where`, `conforms_to()` | Ketersediaan dan kesesuaian bersyarat |
 | `AnyType`, `Deinitable`, `Writable` | Trait yang sering dipakai sebagai constraint |
 
-## Example
-
+## Example  
 **Kodingan 1: Parameter tipe dan parameter nilai**
 
 Kode dari halaman (nama sudah diubah):
@@ -4338,16 +4337,15 @@ Tidak ada dampak khusus
 ## Technical Summary
 Compiler menghasilkan versi khusus untuk tiap tipe dan nilai parameter. Constraint dan klausa `where` diperiksa saat kompilasi.
 
-## Specifications
+## Spesifications
 - Bahasa: Mojo
 - Cakupan: fungsi dan struct berparameter, `Some`, dan conditional conformance
 
-## Compatibility
-**Technology / Platform:**  
-Linux (Bare Metal / VM).
-
-**Compatibility & Support Notes:**   
-Mendukung penuh fitur debugging Mojo, pelacakan crash, dan pelacakan error dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| Technology / Platform | Linux (Bare Metal / VM). |
+| Compability & Support Notes | Mendukung penuh fitur debugging Mojo, pelacakan crash, dan pelacakan error dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
-    Mojo Manual: Parameterized declarations (https://mojolang.org/docs/manual/generics/) 
+    Modular. (n.d.). *Parameterized declarations*. Mojo Manual. [https://mojolang.org/docs/manual/generics/](https://mojolang.org/docs/manual/generics/?utm_source=chatgpt.com)
