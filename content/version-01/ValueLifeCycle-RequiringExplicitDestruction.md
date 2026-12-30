@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: membutuhkan penghancuran eksplisit
 group: value lifecycle
 sorts: 23
@@ -52,7 +52,7 @@ Penghancuran nilai otomatis
 AnyType: trait dasar semua tipe
 Deinitable: trait untuk tipe yang bisa dideinisialisasi otomatis
 
-## Atribut
+## Attribute
 | Istilah | Keterangan |
 |:---|:---|
 | `__deinit__()` | Deinitializer yang dipanggil saat nilai dihancurkan |
@@ -1345,16 +1345,15 @@ Tidak ada dampak khusus
 ## Technical Summary
 Mojo menentukan pemakaian terakhir setiap nilai saat kompilasi, lalu memanggil __deinit__(). Lifetime bisa diperpanjang lewat origin atau _.
 
-## Specifications
+## Spesifications
     Bahasa: Mojo
     Cakupan: penghancuran nilai dan lifetime
 
-## Compatibility
-**Technology / Platform:**  
-Linux (Bare Metal / VM).
-
-**Compatibility & Support Notes:**   
-Full support for Mojo debugging, crash traces, and error traces from the error location to `main()`. Requires `libncurses6` (`libncurses.so.6`).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| **Technology / Platform** | Linux (Bare Metal / VM). |
+| **Compatibility & Support Notes** | Full support for Mojo debugging, crash traces, and error traces from the error location to `main()`. Requires `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
-    Mojo Manual: Automatic value destruction (https://mojolang.org/docs/manual/lifecycle/explicit-destroy/)
+    Modular. (n.d.). Requiring explicit destruction. Mojo Manual. https://mojolang.org/docs/manual/lifecycle/explicit-destroy/
