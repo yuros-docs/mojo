@@ -1,11 +1,11 @@
 ---
 date: 2026-12-28T22:00:00+07:00
-title: Remedial Algoritma dan Struktur Data
-group: Mojo
+title: "Remedial Algoritma dan Struktur Data"
+group: "Mojo"
 sorts: 9
-terms: Tour of Mojo (Fucntions) - Mojo
+terms: "Tour of Mojo (Fucntions) - Mojo"
 owner: Saiful Ali
-description:  Dokumentasi mengenai fungsi dalam bahasa pemrograman Mojo, meliputi pembuatan fungsi, penggunaan argumen, nilai kembalian, argumen default, dan parameter yang diproses pada waktu kompilasi
+description:  "Dokumentasi mengenai fungsi dalam bahasa pemrograman Mojo, meliputi pembuatan fungsi, penggunaan argumen, nilai kembalian, argumen default, dan parameter yang diproses pada waktu kompilasi"
 ---
 
 ## General
@@ -110,3 +110,4 @@ Fungsi dalam Mojo mendukung pemrograman yang terstruktur melalui deklarasi fungs
 
 ## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
+https://mojolang.org/
