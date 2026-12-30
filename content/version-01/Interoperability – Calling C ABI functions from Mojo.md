@@ -1,3 +1,15 @@
+---
+date: 2026-12-29
+title: Interoperability – Calling C ABI functions from Mojo
+group: Interoperability 
+sorts: 10
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
 # Memanggil Fungsi C ABI dari Mojo (Calling C ABI Functions from Mojo)
 
 ## General
