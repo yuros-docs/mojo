@@ -139,7 +139,7 @@ Nilai dibuat, diinisialisasi, dipakai, lalu dihancurkan. Di antaranya nilai bisa
 | Atribut | Keterangan |
 |:---|:---|
 | Technology / Platform | Linux (Bare Metal / VM) |
-| Compatibility & Support Notes | Full support for Mojo debug, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`). |
+| Compability & Support Notes | Full support for Mojo debug, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
     Modular. (n.d.). The value lifecycle. Mojo Documentation. https://mojolang.org/docs/manual/lifecycle/
