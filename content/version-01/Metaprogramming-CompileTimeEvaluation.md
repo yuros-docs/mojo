@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: evaluasi saat kompilasi
 group: metaprogramming
 sorts: 31
@@ -85,7 +85,7 @@ Ketika elaborator menemui pemanggilan fungsi dalam konteks compile-time, ia mema
 
 Perlu diingat, saat fungsi diinterpretasi, ia sudah dikonkretkan: percabangan compile-time sudah diproses, serta constraint dan assertion sudah diuji. Ini kadang *tampak* bertentangan dengan urutan kode. Misalnya, jika assertion compile-time gagal, kompilasi gagal sebelum interpreter masuk ke fungsi, sehingga tidak ada bagian fungsi yang dievaluasi, termasuk kode *sebelum* assertion.
 
-## Atribut
+## Attribute
 | Atribut | Keterangan |
 | --- | --- |
 | Bahasa | Mojo |
@@ -289,16 +289,16 @@ Tidak ada dampak khusus
 | `comptime if` | Memilih cabang yang dikompilasi |
 | `comptime for` | Membentangkan loop |
 
-## Specifications 
+## Spesifications 
 - Fungsi yang bisa memunculkan error tidak dijalankan saat kompilasi.
 - Satu pengenal hanya boleh diberi nilai `comptime` sekali dalam satu scope.
 - Urutan `comptime for` harus diketahui saat kompilasi.
 
-## Compatibility
-**Technology / Platform:**  
- Linux (Bare Metal / VM).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| Technology / Platform | Linux (Bare Metal / VM). |
+| Compability & Support Notes | Mendukung penuh fitur debugging Mojo, pelacakan crash, dan pelacakan error dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`). |
 
-**Compatibility & Support Notes:**   
-Mendukung penuh fitur debugging Mojo, pelacakan crash, dan pelacakan error dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`).
 ## Reference
-- Mojo Manual: Compile-time evaluation (https://mojolang.org/docs/manual/metaprogramming/comptime-evaluation/).
+    Modular. (n.d.). Compile-time evaluation. Mojo Manual. https://mojolang.org/docs/manual/metaprogramming/comptime-evaluation/
