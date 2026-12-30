@@ -1,3 +1,19 @@
+---
+date: 2026-12-29
+title: pointers - Intro to pointers
+group: pointers
+sorts: 8
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
+---
+
+
+
 # Pengantar Pointer (Intro to Pointers)
 
 ## General
