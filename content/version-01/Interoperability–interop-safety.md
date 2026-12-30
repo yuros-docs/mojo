@@ -1,3 +1,18 @@
+---
+date: 2026-12-30T14:50:00+07:00
+title: Interoperability - Interop Safety
+description: Panduan keamanan interoperabilitas di Mojo, mencakup pemeriksaan kompilator vs tanggung jawab pengembang, origin, dan kompatibilitas lintas platform.
+group: Interoperability
+sorts: 10
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
+---
+
 # Keamanan Interop (Interop Safety)
 
 ## General
@@ -19,7 +34,7 @@ Melalui mekanisme *origin*, Mojo mengikat masa hidup *pointer* ke pemiliknya (co
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut merangkum pembagian kesalahan FFI yang **dapat ditangkap kompilator/runtime** versus yang **wajib dicegah sendiri oleh pengembang**:
 
@@ -39,7 +54,7 @@ Tabel berikut merangkum pembagian kesalahan FFI yang **dapat ditangkap kompilato
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah contoh kode pemeriksaan ketersediaan *library* dan simbol opsional yang terdapat pada halaman dokumentasi ini:
 
@@ -97,7 +112,7 @@ def main() raises:
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Awalan Operasi Tidak Aman:** Seluruh operasi yang melewati sebagian verifikasi kompilator diberi prefiks `unsafe_` (seperti `unsafe_ptr()`, `unsafe_bitcast()`, `unsafe_offset()`).
 - **Syarat Export C ABI:** Fungsi `@export` wajib mencantumkan `abi(.c)`, tidak boleh memakai `raises`, hanya memakai tipe kompatibel C, serta memakai *identifier* C yang valid (bukan nama seperti `not-a-c-name`).
@@ -105,7 +120,7 @@ def main() raises:
 
 ---
 
-## Compatibility
+## Compability
 
 - **Perbedaan Antar-Platform (Linux vs macOS / ARM64 vs x86-64):**
   - `c_char` bersifat *signed* di x86-64 dan macOS, namun *unsigned* di Linux arm64.
@@ -116,6 +131,6 @@ def main() raises:
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/interop/safety/
