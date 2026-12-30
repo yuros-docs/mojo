@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: intro
 group: metaprogramming
 sorts: 30
@@ -35,7 +35,7 @@ Fungsi dan struct yang diparameterisasi berdasarkan tipe dapat bekerja dengan be
 
 **Trait** mendefinisikan sekumpulan perilaku yang harus disediakan oleh suatu tipe. Alih-alih memilih tipe tertentu sejak awal, fungsi pengurutan berparameter cukup mensyaratkan `Comparable`.
 
-## Atribut
+## Attribute
 | Atribut | Keterangan |
 | --- | --- |
 | Bahasa | Mojo |
@@ -130,19 +130,19 @@ Tidak ada dampak khusus
 | Parameter | Membuat fungsi dan struct yang dapat dipakai ulang |
 | Trait | Menentukan perilaku yang wajib dimiliki suatu tipe |
  
-## Specifications
+## Spesifications
 - `comptime for` cocok untuk isi perulangan yang kecil dengan jumlah iterasi sedikit, karena dapat memperbesar ukuran kode dan waktu kompilasi.
 - Nilai parameter harus dapat ditentukan saat kompilasi.
 - Fungsi yang dapat memunculkan error (`raises`) tidak dapat dijalankan saat kompilasi.
 - Kesesuaian dengan trait harus dideklarasikan secara eksplisit pada struct.
 
-## Compatibility
-Technology / Platform:   
-Linux (Bare Metal / VM).
-
-Compatibility & Support Notes:    
-Full support for Mojo debugging, crash traces, and error traces from the error site to main(). Requires libncurses6 (libncurses.so.6).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| Technology / Platform | Linux (Bare Metal / VM). |
+| Compability & Support Notes | Full support for Mojo debugging, crash traces, and error traces from the error site to main(). Requires libncurses6 (libncurses.so.6). |
 
 ## Reference
-    Mojo Manual: Intro Metaprogramming (https://mojolang.org/docs/manual/metaprogramming/)
+    Modular. (n.d.). Intro to metaprogramming. Mojo Manual. https://mojolang.org/docs/manual/metaprogramming/
+
 
