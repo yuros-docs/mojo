@@ -80,7 +80,7 @@ Tidak ada
 ## Spesifications
 Tidak ada
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Phyton | Mojo medukung intropabilitas dengan phyton sehingga pustaka phyton dapat dimanfaatkan |
