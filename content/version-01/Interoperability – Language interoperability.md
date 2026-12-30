@@ -1,7 +1,8 @@
 ---
-date: 2026-12-29
-title: Interoperability – Language interoperability
-group: Interoperability 
+date: 2026-12-29T09:00:00+07:00
+title: Interoperability - Language interoperability
+description: Panduan interoperabilitas bahasa di Mojo berbasis C ABI, mencakup @export, abi(.c), std.ffi, serta contoh shared library dengan C.
+group: Interoperability
 sorts: 10
 terms:
   - where
@@ -39,7 +40,7 @@ Perlu dicatat bahwa tidak ada satu C ABI tunggal yang berlaku universal; setiap 
 
 ---
 
-## Attributes
+## Attribute
 
 Berikut adalah elemen-elemen utama dan aturan pendukung yang membuat interoperabilitas Mojo melalui C ABI berjalan:
 
@@ -52,7 +53,7 @@ Berikut adalah elemen-elemen utama dan aturan pendukung yang membuat interoperab
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah contoh lengkap membangun *shared library* di Mojo dan memanggilnya langsung dari program C tanpa lapisan *wrapper*:
 
@@ -107,7 +108,7 @@ cc main.c -o main -L. -lmylib -Wl,-rpath,@loader_path
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Konvensi Platform:** System V AMD64 ABI untuk Linux x86-64 dan varian standar AAPCS64 (termasuk konvensi spesifik Apple) untuk platform ARM 64-bit.
 - **Tipe Data yang Didukung:** Terbatas pada angka, *pointer*, *pointer* fungsi, dan *struct* dengan *layout* yang kompatibel dengan C.
@@ -115,13 +116,13 @@ cc main.c -o main -L. -lmylib -Wl,-rpath,@loader_path
 
 ---
 
-## Compatibility
+## Compability
 
 - **Bahasa Pemrograman:** Kompatibel dengan bahasa apa pun yang mendukung C ABI, termasuk C, C++ (`extern "C"`), Rust (`extern "C"`), serta Python (melalui `ctypes` atau C API CPython).
 - **Platform:** Mendukung Linux dan macOS (dengan penyesuaian *linker flag* `-rpath` menggunakan `'$ORIGIN'` di Linux dan `@loader_path` / `install_name_tool` di macOS).
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/interop/interoperability/
