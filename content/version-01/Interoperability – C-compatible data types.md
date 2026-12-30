@@ -1,3 +1,15 @@
+---
+date: 2026-12-29
+title: Interoperability – c compatible data types
+group: Interoperability 
+sorts: 10
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
 # Tipe Data yang Kompatibel dengan C (C-compatible Data Types)
 
 ## General
