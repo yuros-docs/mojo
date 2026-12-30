@@ -1,11 +1,11 @@
 ---
 date: 2026-12-28T00:15:00+07:00
-title: Remedial Algoritma dan Struktur Data
-group: Mojo
+title: "Remedial Algoritma dan Struktur Data"
+group: "Mojo"
 sorts: 14
-terms: Value Ownership (Introdustion to Ownership) - Mojo
+terms: "Value Ownership (Introdustion to Ownership) - Mojo"
 owner: Saiful Ali
-description: Pengenalan sistem value ownership dalam Mojo, termasuk konsep kepemilikan nilai, keamanan memori, reference, proses penyalinan, pemindahan nilai, dan masa hidup data.
+description: "Pengenalan sistem value ownership dalam Mojo, termasuk konsep kepemilikan nilai, keamanan memori, reference, proses penyalinan, pemindahan nilai, dan masa hidup data"
 ---
 
 ## General
@@ -111,3 +111,4 @@ Tidak ada
 
 ## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
+https://mojolang.org/
