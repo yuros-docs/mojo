@@ -1,5 +1,5 @@
 ---
-date: 2026-12-28 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: masa hidup, asal usul, dan referensi
 group: value ownership
 sorts: 18
@@ -142,7 +142,7 @@ Kembalian ref bisa memuat beberapa nilai di origin specifier, menghasilkan union
 
 Karena compiler tidak bisa menentukan secara statis cabang mana yang dipilih, fungsi ini harus memakai union origin [x, y]. Ini memastikan compiler memperpanjang lifetime kedua nilai selama referensi yang dikembalikan masih hidup.  Referensi yang dikembalikan bersifat mutable jika x dan y mutable. 
 
-## Atribut
+## Attribute
 | Istilah | Keterangan |
 |:---|:---|
 | `Origin` | Nilai yang dipakai compiler untuk melacak lifetime dan validitas referensi |
@@ -1516,14 +1516,16 @@ Tidak ada dampak khusus
 ## Technical Summary
 Origin dilacak saat kompilasi. Union origin memperpanjang lifetime semua nilai asalnya, dan nilai kembalian ref merujuk nilai yang sudah ada tanpa menyalin. 
 
-## Specifications
+## Spesifications
 Bahasa: Mojo
 Berlaku pada: argumen ref, nilai kembalian ref, Pointer, dan Span
 Pemeriksaan lifetime: saat kompilasi 
 
-## Compatibility
-**Technology / Platform:** Linux (Bare Metal / VM).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| **Technology / Platform** | Linux (Bare Metal / VM). |
+| **Compatibility & Support Notes** | Mendukung sepenuhnya fitur debugging Mojo, crash traces, dan error traces mulai dari lokasi terjadinya error hingga fungsi `main()`. Fitur ini memerlukan library `libncurses6` (`libncurses.so.6`). |
 
-**Compatibility & Support Notes:** Mendukung sepenuhnya fitur debugging Mojo, crash traces, dan error traces mulai dari lokasi terjadinya error hingga fungsi `main()`. Fitur ini memerlukan library `libncurses6` (`libncurses.so.6`).
 ## Reference
-Mojo Manual: Lifetimes, origins, and references (https://mojolang.org/docs/manual/values/lifetimes/)
+    Modular. (n.d.). *Lifetimes, origins, and references*. Mojo Manual. https://mojolang.org/docs/manual/values/lifetimes/
