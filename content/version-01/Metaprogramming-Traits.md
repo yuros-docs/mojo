@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: traits
 group: metaprogramming
 sorts: 33
@@ -157,7 +157,7 @@ Selesaikan konflik dengan mengimplementasikan `restart()` pada `Gateway`. Implem
 
 **Trait bersifat semua atau tidak sama sekali.** Tipe harus memenuhi setiap persyaratan, baik dengan mengimplementasikannya langsung maupun mewarisi implementasi bawaan. Tidak ada kepatuhan sebagian.
 
-## Atribut
+## Attribute
 
 | Atribut | Nilai |
 |---|---|
@@ -1645,16 +1645,15 @@ Tidak ada dampak khusus
 | `trait B(A)` | Penyempurnaan |
 | `A & B` | Komposisi |
 
-## Specifications
+## Spesifications
 - Kepatuhan harus eksplisit dan lengkap.
 - Trait tidak bisa ditambahkan ke tipe yang sudah ada.
 
-## Compatibility
-Technology / Platform:   
-Linux (Bare Metal / VM).
-
-Compatibility & Support Notes:   
-Mendukung penuh debugging Mojo, crash traces, dan error traces dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`).
+## Compability  
+| Atribut | Keterangan |
+|:---|:---|
+| Technology / Platform | Linux (Bare Metal / VM). |
+| Compability & Support Notes | Mendukung penuh debugging Mojo, crash traces, dan error traces dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
-  Mojo Manual: Traits (https://mojolang.org/docs/manual/traits/)
+    Modular. (n.d.). Traits. Mojo Manual. https://mojolang.org/docs/manual/traits/
