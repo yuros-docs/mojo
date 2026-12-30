@@ -1,6 +1,7 @@
 ---
-date: 2026-12-29
+date: 2026-12-29T09:00:00+07:00
 title: pointers - Intro to pointers
+description: Pengantar tipe pointer di Mojo (Pointer, OwnedPointer, ArcPointer), aturan keamanan memori, dereferencing, dan contoh implementasinya.
 group: pointers
 sorts: 8
 terms:
@@ -11,8 +12,6 @@ terms:
   - canonicalization
 owner: hisyammm-coder
 ---
-
-
 
 # Pengantar Pointer (Intro to Pointers)
 
@@ -36,7 +35,7 @@ Untuk membaca maupun memperbarui nilai pada alamat yang ditunjuk (*dereferencing
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut membandingkan karakteristik ketiga tipe *pointer* di *standard library* Mojo:
 
@@ -57,7 +56,7 @@ Tabel berikut membandingkan karakteristik ketiga tipe *pointer* di *standard lib
 
 ---
 
-## Examples
+## Example
 
 Berikut adalah 5 contoh kode penerapan *pointer* di Mojo:
 
@@ -140,7 +139,7 @@ def main():
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Persyaratan Tipe `OwnedPointer`:** Nilai yang disimpan ke dalam `OwnedPointer` wajib memenuhi *trait* `Movable` atau `Copyable`.
 - **Konvensi Penamaan Unsafe:** Seluruh metode *unsafe* pada `Pointer` diberi prefiks `unsafe_` atau memerlukan argumen kata kunci `unsafe_`.
@@ -148,12 +147,12 @@ def main():
 
 ---
 
-## Compatibility
+## Compability
 
 - **Interoperabilitas Eksternal:** `Pointer` mendukung skenario pemrograman sistem tingkat rendah seperti membangun koleksi berperforma tinggi (`List`) serta mengirim *buffer* data ke atau dari pustaka eksternal, termasuk **C++** dan **Python**.
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/pointers/
