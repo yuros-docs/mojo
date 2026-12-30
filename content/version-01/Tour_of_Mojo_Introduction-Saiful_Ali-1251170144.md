@@ -75,7 +75,7 @@ Tidak ada
 ## Spesifications
 Tidak ada
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Phyton | Memiliki kemiripan sintaks dan mendukung interoperabilitas|
