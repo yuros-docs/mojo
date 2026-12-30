@@ -1,3 +1,17 @@
+---
+date: 2026-12-29
+title: Metaprogramming - reflection
+group: Metaprogramming
+sorts: 7
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
+---
+
 # Refleksi (Reflection)
 
 > **Peringatan**
