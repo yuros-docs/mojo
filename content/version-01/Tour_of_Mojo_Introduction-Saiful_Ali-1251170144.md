@@ -1,11 +1,11 @@
 ---
 date: 2026-12-28T17:20:00+07:00
-title: Remedial Algoritma dan Struktur Data
-group: Mojo
+title: "Remedial Algoritma dan Struktur Data"
+group: "Mojo"
 sorts: 5
-terms: Tour of Mojo (Introduction) - Mojo
+terms: "Tour of Mojo (Introduction) - Mojo"
 owner: Saiful Ali
-description: Pengenalan bahasa Mojo, Karakteristik, tujuan pengembangan, serta hubungannya dengan bahasa pemrograman Python
+description: "Pengenalan bahasa Mojo, Karakteristik, tujuan pengembangan, serta hubungannya dengan bahasa pemrograman Python"
 ---
 
 ## General
@@ -86,3 +86,4 @@ Tidak ada
 
 ## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
+https://mojolang.org/
