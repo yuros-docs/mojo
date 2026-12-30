@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: parameterisasi
 group: metaprogramming
 sorts: 32
@@ -433,7 +433,7 @@ Compiler tetap memeriksa kecocokan tipe, hanya lebih belakangan.
 
 `rebind()` mengembalikan referensi. Jika perlu mengalihkan nilai atau menyimpannya ke variabel, gunakan [`rebind_var()`](https://mojolang.org/docs/std/builtin/rebind/rebind_var/).
 
-## Atribut
+## Attribute
 | Atribut | Nilai |
 |---|---|
 | Sumber asli | [Mojo Manual – Parameterization](https://mojolang.org/docs/manual/parameters/) |
@@ -2934,8 +2934,7 @@ salinan: [5, 5, 5, 5]
 ## Security and Privacy
 Tidak ada dampak khusus
 
-## Technical Summary
-
+## Technical Summary  
 | Penanda | Arti |
 |---|---|
 | `//` | Parameter sebelumnya infer-only |
@@ -2944,16 +2943,15 @@ Tidak ada dampak khusus
 | `*Nama` | Parameter variadik |
 | `=` | Nilai bawaan |
 
-## Specifications
+## Spesifications
 - Parameter ditulis dalam `[]`, argumen dalam `()`.
 - Compiler membuat versi konkret untuk setiap nilai parameter unik.
 
-## Compatibility
-Technology / Platform:  
-Linux (Bare Metal / VM).
-
-Compatibility & Support Notes:   
-Full support for Mojo debugging, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| Technology / Platform | Linux (Bare Metal / VM). |
+| Compability & Support Notes | Full support for Mojo debugging, crash traces, and error traces from the error site to `main()`. Requires `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
-- Mono Manual: Parameterization (https://mojolang.org/docs/manual/parameters/)
+    Modular. (n.d.). Parameterization. Mojo Manual. https://mojolang.org/docs/manual/parameters/  
