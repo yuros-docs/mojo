@@ -1,11 +1,11 @@
 ---
 date: 2026-12-27T22:00:00+07:00
-title: Remedial Algoritma dan Struktur Data
-group: Mojo
+title: "Remedial Algoritma dan Struktur Data"
+group: "Mojo"
 sorts: 3
-terms: Get Started (Tips for Python devs) - Mojo
+terms: "Get Started (Tips for Python devs) - Mojo"
 owner: Saiful Ali
-description: Penjelasan perbedaan penting antara Mojo dan phyton bagi pengembng yang telah mengenal phyton
+description: "Penjelasan perbedaan penting antara Mojo dan phyton bagi pengembng yang telah mengenal phyton"
 ---
 
 ## General
@@ -90,3 +90,4 @@ Tidak ada
 
 ## Reference
 Modular Inc. (n.d.). Mojo Manual (Version 1.3.0). Mojo Documentation
+https://mojolang.org/
