@@ -1,3 +1,17 @@
+---
+date: 2026-12-29
+title: pointers - Self-referential structs
+group: pointers
+sorts: 8
+terms:
+  - where
+  - comptime assert
+  - constraints
+  - elaboration
+  - canonicalization
+owner: hisyammm-coder
+---
+
 # Struct Referensi-Diri (Self-referential Structs)
 
 ## General
