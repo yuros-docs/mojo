@@ -1353,7 +1353,7 @@ Mojo menentukan pemakaian terakhir setiap nilai saat kompilasi, lalu memanggil _
 | Atribut | Keterangan |
 |:---|:---|
 | **Technology / Platform** | Linux (Bare Metal / VM). |
-| **Compatibility & Support Notes** | Full support for Mojo debugging, crash traces, and error traces from the error location to `main()`. Requires `libncurses6` (`libncurses.so.6`). |
+| **Compability & Support Notes** | Full support for Mojo debugging, crash traces, and error traces from the error location to `main()`. Requires `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
     Modular. (n.d.). Requiring explicit destruction. Mojo Manual. https://mojolang.org/docs/manual/lifecycle/explicit-destroy/
