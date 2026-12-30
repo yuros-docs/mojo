@@ -1,6 +1,7 @@
 ---
-date: 2026-12-29
-Functions – Closures
+date: 2026-12-29T09:00:00+07:00
+title: Functions - Closures
+description: Panduan closures di Mojo, mencakup capture list (imm, mut, var, transfer, ref), konvensi kepemilikan, serta contoh penggunaannya.
 group: functions
 sorts: 9
 terms:
@@ -11,6 +12,7 @@ terms:
   - canonicalization
 owner: hisyammm-coder
 ---
+
 # Closures (Klosur)
 
 > **Catatan Perkembangan Fitur**
@@ -37,7 +39,7 @@ Karena Mojo dirancang sebagai bahasa pemrograman sistem, setiap penangkapan nila
 
 ---
 
-## Attributes
+## Attribute
 
 Tabel berikut merangkum berbagai konvensi penangkapan (*capture conventions*) yang tersedia pada *capture list* Mojo:
 
@@ -56,7 +58,7 @@ Tabel berikut merangkum berbagai konvensi penangkapan (*capture conventions*) ya
 
 ---
 
-## Examples
+## Example
 
 Berikut lima contoh penggunaan *closure* dalam kode Mojo:
 
@@ -140,7 +142,7 @@ def main():
 
 ---
 
-## Specifications
+## Spesifications
 
 - **Letak Sintaks Capture List:** Tanda `{...}` ditulis tepat setelah daftar argumen fungsi bersarang dan sebelum deklarasi tipe kembalian (`-> ReturnType:`).
 - **Persyaratan Trait Salinan:** Penangkapan dengan `var` menuntut tipe data mengimplementasikan `ImplicitlyCopyable`.
@@ -148,7 +150,7 @@ def main():
 
 ---
 
-## Compatibility
+## Compability
 
 - **Standard Library & Infrastruktur Kernel Mojo:** Telah terintegrasi dan dipakai secara menyeluruh di *standard library* serta infrastruktur *kernel* Mojo.
 - **Kompiler Mojo:** Mengikuti sintaks *capture-list* terbaru sesuai desain ulang kompiler Mojo.
@@ -156,6 +158,6 @@ def main():
 
 ---
 
-## References
+## Reference
 
 https://mojolang.org/docs/manual/functions/closures/
