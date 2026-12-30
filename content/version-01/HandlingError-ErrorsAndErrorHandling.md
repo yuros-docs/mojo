@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 09:00:00 +0700
+date: 2026-12-24T09:00:00+07:00
 title: menggunakan context manager
 group: handling errors
 sorts: 28
@@ -46,7 +46,7 @@ comptime if ErrType == ConnectionError untuk memeriksa tipe.
 Method ini hanya menerima satu tipe yang ditentukan saat kompilasi. Jika blok with bisa menghasilkan beberapa tipe, tipenya digabung seperti dijelaskan di tipe error campuran.    Tanpa error, __exit__(self) berjalan. Saat ada error, __exit__[ErrType]() yang berjalan.    
 Contoh lengkap: resource_guard.mojo.  
 
-## Atribut
+## Attribute
 | Atribut | Nilai |
 |:---|:---|
 | Sumber asli | Mojo Manual – Using context managers |
@@ -983,21 +983,18 @@ Output:
 - Jangan mencetak data sensitif dari pesan error saat mencatatnya di `__exit__()`.
 
 ## Technical Summary
-Context manager dipakai melalui pernyataan with untuk memastikan sumber daya dilepaskan. Method _enter() dipanggil saat masuk blok, dan __exit_(self) dipanggil saat blok selesai tanpa error.
+Context manager dipakai melalui pernyataan with untuk memastikan sumber daya dilepaskan. Method _enter() dipanggil saat masuk blok, dan __exit_(self) dipanggil saat blok selesai tanpa error. Saat terjadi error, overload _exit(self, error: Error) -> Bool dapat menentukan nasib error tersebut: True menelannya, sedangkan False melemparnya ulang. Untuk error bertipe, gunakan __exit_[ErrType](self, err: ErrType) -> Bool agar nilai error diterima dengan tipe aslinya
 
-Saat terjadi error, overload _exit(self, error: Error) -> Bool dapat menentukan nasib error tersebut: True menelannya, sedangkan False melemparnya ulang. Untuk error bertipe, gunakan __exit_[ErrType](self, err: ErrType) -> Bool agar nilai error diterima dengan tipe aslinya
-
-## Specifications
+## Spesifications
 Satu pernyataan with bisa memakai beberapa context manager.
 _exit_() tidak wajib jika tidak ada sumber daya yang perlu dilepaskan.
 _exit_[ErrType] hanya menerima satu tipe yang ditentukan saat kompilasi. 
 
-## Compatibility
-Technology / Platform: 
-Linux (Bare Metal / VM).
-
-Compatibility & Support Notes:   
-Mendukung penuh debugging Mojo, crash traces, dan error traces dari lokasi terjadinya error hingga fungsi `main()`. Memerlukan `libncurses6` (`libncurses.so.6`).
+## Compability
+| Atribut | Keterangan |
+|:---|:---|
+| Technology / Platform | Linux (Bare Metal / VM). |
+| Compability & Support Notes | Mendukung penuh debugging Mojo, crash traces, dan error traces dari lokasi terjadinya error hingga fungsi `main()`. Memerlukan `libncurses6` (`libncurses.so.6`). |
 
 ## Reference
-    Mojo Manual: Using context managers (https://mojolang.org/docs/manual/errors/context-managers/)
+    Modular. (n.d.). Using context managers. Mojo Manual. https://mojolang.org/docs/manual/errors/context-managers/
