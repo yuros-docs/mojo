@@ -918,7 +918,7 @@ Mojo menentukan pemakaian terakhir setiap nilai saat kompilasi, lalu memanggil _
 | Atribut | Keterangan |
 |:---|:---|
 | **Technology / Platform** | Linux (Bare Metal / VM). |
-| **Compatibility & Support Notes** | Mendukung penuh fitur debugging Mojo, crash traces, serta error traces dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`). | 
+| **Compability & Support Notes** | Mendukung penuh fitur debugging Mojo, crash traces, serta error traces dari lokasi terjadinya error hingga fungsi `main()`. Membutuhkan library `libncurses6` (`libncurses.so.6`). | 
 
 ## Reference 
     Modular. (n.d.). Automatic value destruction. Mojo Manual. https://mojolang.org/docs/manual/lifecycle/death/
