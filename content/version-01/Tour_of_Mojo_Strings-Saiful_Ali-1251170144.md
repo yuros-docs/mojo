@@ -78,7 +78,7 @@ Tidak ada
 ## Spesifications
 Tidak ada
 
-## Compatibility
+## Compability
 | Teknologi | Kompabilitas dan Kegunaan |
 | :--- | :---: |
 | Python | Memiliki tipe str untuk mengelola teks dan dapat beriteraksi dengan Mojo |
