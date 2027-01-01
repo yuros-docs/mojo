@@ -5,11 +5,11 @@ description: Panduan interoperabilitas bahasa di Mojo berbasis C ABI, mencakup @
 group: Interoperability
 sorts: 10
 terms:
-  - where
-  - comptime assert
-  - constraints
-  - elaboration
-  - canonicalization
+- where
+- comptime assert
+- constraints
+- elaboration
+- canonicalization
 owner: hisyammm-coder
 ---
 
@@ -55,7 +55,7 @@ Berikut adalah elemen-elemen utama dan aturan pendukung yang membuat interoperab
 
 ## Example
 
-Berikut adalah contoh lengkap membangun *shared library* di Mojo dan memanggilnya langsung dari program C tanpa lapisan *wrapper*:
+Berikut adalah contoh lengkap membangun *shared library* di Mojo dan memanggilnya langsung dari program C tanpa lapisan *wrapper*, ditambah contoh pemanggilan dari C++:
 
 ### 1. Kode Library Mojo (`mylib.mojo`)
 ```mojo
@@ -93,6 +93,18 @@ cc main.c -o main -L. -lmylib -Wl,-rpath,@loader_path
 # Output: sum = 108
 ```
 
+### 5. Kode Pemanggil di C++ (`main.cpp`)
+```cpp
+#include <iostream>
+
+extern "C" long add(long a, long b);
+
+int main() {
+    std::cout << "sum = " << add(5, 103) << "\n";
+    return 0;
+}
+```
+
 ---
 
 ## Security and Privacy
@@ -118,11 +130,13 @@ cc main.c -o main -L. -lmylib -Wl,-rpath,@loader_path
 
 ## Compability
 
-- **Bahasa Pemrograman:** Kompatibel dengan bahasa apa pun yang mendukung C ABI, termasuk C, C++ (`extern "C"`), Rust (`extern "C"`), serta Python (melalui `ctypes` atau C API CPython).
-- **Platform:** Mendukung Linux dan macOS (dengan penyesuaian *linker flag* `-rpath` menggunakan `'$ORIGIN'` di Linux dan `@loader_path` / `install_name_tool` di macOS).
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Bahasa Pemrograman** | Kompatibel (C ABI) | Mendukung C, C++ (`extern "C"`), Rust (`extern "C"`), serta Python (melalui `ctypes` atau C API CPython). |
+| **Platform** | Linux & macOS | Menggunakan `-Wl,-rpath,'$ORIGIN'` di Linux dan `-Wl,-rpath,@loader_path` beserta `install_name_tool` di macOS. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/interop/interoperability/
+Modular. (n.d.). *Language interoperability*. Mojo Documentation. https://mojolang.org/docs/manual/interop/interoperability/
