@@ -186,11 +186,13 @@ def main() raises:
 
 ## Compability
 
-- **C Standard Library (`libc`):** Seluruh contoh menggunakan fungsi standar C (`frexp`, `div`, `clock_gettime`, `fopen`, `fgets`, `fclose`, `malloc`, `free`, `getentropy`, `strdup`, `putenv`, `getenv`, `gethostname`, `bsearch`) yang langsung tersedia tanpa langkah *build* tambahan.
-- **Catatan Lintas Platform:** Perilaku pemotongan nama panjang pada `gethostname()` bervariasi antarplatform (terpotong atau gagal), sehingga pengisian nol serta pengurangan panjang `len(name) - 1` menjaga kompatibilitas.
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **C Standard Library (`libc`)** | Didukung langsung | Fungsi standar C (`frexp`, `div`, `clock_gettime`, `fopen`, `fgets`, `fclose`, `malloc`, `free`, `getentropy`, `strdup`, `putenv`, `getenv`, `gethostname`, `bsearch`) tersedia tanpa langkah *build* tambahan. |
+| **Lintas Platform (`gethostname()`)** | Bervariasi antarplatform | Perilaku pemotongan nama panjang (terpotong atau gagal) berbeda antar-OS; isi nol dan kirim `len(name) - 1` untuk menjaga kompatibilitas. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/interop/passing-data-to-c/
+Modular. (n.d.). *Passing data to C ABI functions*. Mojo Documentation. https://mojolang.org/docs/manual/interop/passing-data-to-c/
