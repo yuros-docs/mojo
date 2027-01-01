@@ -164,12 +164,14 @@ def main():
 
 ## Compability
 
-- **Platform (macOS & Linux):** Mendukung *shared library* `.dylib` di macOS (`@loader_path`, `@rpath`, membutuhkan Xcode Command Line Tools) dan `.so` di Linux (`$ORIGIN`, membutuhkan kompiler C seperti `gcc`).
-- **Ekosistem Non-C:** Kompatibel dengan *library* dari bahasa lain yang mengekspos antarmuka C ABI, seperti *crate* Rust dan SDK vendor.
-- **Keterbatasan Variadic:** `OwnedDLHandle` tidak mendukung `num_fixed_args`; gunakan `external_call[]()` untuk fungsi C *variadic*.
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Platform (macOS & Linux)** | Didukung | *Shared library* `.dylib` di macOS (`@loader_path`, `@rpath`, Xcode Command Line Tools) dan `.so` di Linux (`$ORIGIN`, kompiler C seperti `gcc`). |
+| **Ekosistem Non-C** | Kompatibel | Mendukung *library* dengan antarmuka C ABI seperti *crate* Rust dan SDK vendor. |
+| **Keterbatasan Variadic** | Terbatas pada `external_call[]()` | `OwnedDLHandle` tidak mendukung `num_fixed_args`; gunakan `external_call[]()` untuk fungsi C *variadic*. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/interop/libraries/
+Modular. (n.d.). *Calling C ABI functions from Mojo*. Mojo Documentation. https://mojolang.org/docs/manual/interop/libraries/
