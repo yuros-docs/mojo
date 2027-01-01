@@ -152,12 +152,14 @@ def main():
 
 ## Compability
 
-- **Standard Library & Infrastruktur Kernel Mojo:** Telah terintegrasi dan dipakai secara menyeluruh di *standard library* serta infrastruktur *kernel* Mojo.
-- **Kompiler Mojo:** Mengikuti sintaks *capture-list* terbaru sesuai desain ulang kompiler Mojo.
-- **Dukungan Lintas Hardware:** Memfasilitasi pengiriman paket tugas dan data untuk dieksekusi di beragam *hardware*.
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Standard Library & Infrastruktur Kernel Mojo** | Terintegrasi penuh | Dipakai secara luas di *standard library* dan infrastruktur *kernel* Mojo. |
+| **Kompiler Mojo** | Sintaks terbaru | Mengikuti pembaruan *capture-list* sesuai rancangan kompiler Mojo. |
+| **Lintas Hardware** | Didukung | Memungkinkan pengiriman paket tugas dan data untuk dieksekusi di beragam *hardware*. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/functions/closures/
+Modular. (n.d.). *Closures*. Mojo Documentation. https://mojolang.org/docs/manual/functions/closures/
