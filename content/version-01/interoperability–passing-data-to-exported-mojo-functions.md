@@ -46,7 +46,7 @@ Tabel berikut merangkum pola data, kepemilikan memori, serta mekanisme utama saa
 
 ## Example
 
-Berikut adalah 4 contoh kode lengkap dari dokumentasi ini beserta cara pemanggilannya dari C++, Rust, dan C:
+Berikut adalah 5 contoh kode dari dokumentasi ini beserta cara pemanggilannya dari C++, Rust, dan C:
 
 ### 1. Opaque Handle (`Stats` di Mojo dan `unique_ptr` di C++)
 **Sisi Mojo:**
@@ -167,6 +167,23 @@ int calls = 0;
 double area = integrate_sin(4, report, &calls);
 ```
 
+### 5. Ekspor Fungsi Free Pendamping untuk String Hasil Alokasi Mojo
+```mojo
+from std.ffi import c_char
+from std.memory import Pointer, MutUnsafeUntrackedOrigin
+from std.memory.alloc import alloc, dealloc, Allocation, Layout
+
+@export("greet_free")
+def greet_free(ptr: Pointer[c_char, MutUnsafeUntrackedOrigin]) abi(.c):
+    var length = 0
+    while ptr[length] != 0:
+        length += 1
+    dealloc(Allocation(
+        unsafe_owned_ptr=ptr,
+        layout=Layout[c_char](length + 1),
+    ))
+```
+
 ---
 
 ## Security and Privacy
@@ -194,10 +211,13 @@ double area = integrate_sin(4, report, &calls);
 
 ## Compability
 
-- **Lintas Bahasa Pemanggil:** Mendukung pemanggilan dari **C**, **C++** (`extern "C"`, `std::unique_ptr`, `std::vector`), serta **Rust** (`#[repr(C)]`, `unsafe extern "C"`).
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **C & C++** | Didukung | Pemanggilan via `extern "C"`, `std::unique_ptr`, dan `std::vector` (pastikan pointer non-null untuk koleksi kosong). |
+| **Rust** | Didukung | Menggunakan `#[repr(C)]` pada *struct* dan blok `unsafe extern "C"`. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/interop/passing-data-to-mojo/
+Modular. (n.d.). *Passing data to Mojo*. Mojo Documentation. https://mojolang.org/docs/manual/interop/passing-data-to-mojo/
