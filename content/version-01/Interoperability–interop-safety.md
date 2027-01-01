@@ -56,7 +56,7 @@ Tabel berikut merangkum pembagian kesalahan FFI yang **dapat ditangkap kompilato
 
 ## Example
 
-Berikut adalah contoh kode pemeriksaan ketersediaan *library* dan simbol opsional yang terdapat pada halaman dokumentasi ini:
+Berikut adalah 5 contoh kode pemeriksaan ketersediaan *library*, simbol, *origin* *handle*, serta validasi *string* C pada halaman dokumentasi ini:
 
 ### 1. Menangani Library Opsional yang Mungkin Tidak Tersedia (`OwnedDLHandle`)
 ```mojo
@@ -94,6 +94,40 @@ def main() raises:
         print("exp10 not found in libm")
 ```
 
+### 3. Mengikat Origin Pointer ke Handle Library (`ImmOrigin`)
+```mojo
+from std.ffi import OwnedDLHandle, c_char
+from std.memory import ImmOrigin, Pointer
+
+def main() raises:
+    var lib = OwnedDLHandle("libexample.so")
+    comptime lib_origin = ImmOrigin(origin_of(lib))
+    var get_version = lib.get_function[Pointer[c_char, lib_origin]]("version")
+    var version_ptr = get_version()
+    _ = version_ptr
+```
+
+### 4. Konversi Aman ke `CStringSpan` dari `String`
+```mojo
+from std.ffi import CStringSpan
+
+def main() raises:
+    var line = String("hello ffi")
+    var c_span: CStringSpan = line.as_c_string_span()
+    _ = c_span
+```
+
+### 5. Inisialisasi Runtime Mojo pada Fungsi `@export` Ber-Worker Thread
+```mojo
+from std.ffi import c_int
+from std.runtime import initialize_runtime
+
+@export("run_worker")
+def run_worker(n: c_int) abi(.c) -> c_int:
+    initialize_runtime()
+    return n
+```
+
 ---
 
 ## Security and Privacy
@@ -122,15 +156,14 @@ def main() raises:
 
 ## Compability
 
-- **Perbedaan Antar-Platform (Linux vs macOS / ARM64 vs x86-64):**
-  - `c_char` bersifat *signed* di x86-64 dan macOS, namun *unsigned* di Linux arm64.
-  - Platform yang didukung Mojo menggunakan model LP64 sehingga `c_long`/`c_ulong` berukuran 64-bit, namun tetap disarankan memakai alias `std.ffi`.
-  - ABI Apple arm64 membedakan pengiriman argumen *variadic* dan argumen tetap, sehingga ketiadaan `num_fixed_args` bisa lolos di Linux x86-64 tetapi gagal di Apple silicon.
-  - Ketersediaan simbol berbeda antar OS (misalnya `exp10` ada di `libm` Linux, tetapi tidak ada di `libm` macOS).
-- **Ekosistem Host Asing:** Fungsi yang diekspor untuk *host* C, C++, Rust, atau lainnya wajib memastikan *runtime* Mojo telah diinisialisasi jika menggunakan *worker thread*.
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Perbedaan Antar-Platform (Linux vs macOS / ARM64 vs x86-64)** | Bervariasi per ABI | `c_char` *signed* di x86-64/macOS & *unsigned* di Linux arm64; LP64 untuk `c_long`/`c_ulong`; `num_fixed_args` wajib di Apple arm64; ketersediaan simbol (mis. `exp10`) berbeda. |
+| **Ekosistem Host Asing** | Didukung (dengan inisialisasi) | Fungsi `@export` untuk C, C++, Rust, dll. wajib memanggil `initialize_runtime()` jika memakai *worker thread*. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/interop/safety/
+Modular. (n.d.). *Interop safety*. Mojo Documentation. https://mojolang.org/docs/manual/interop/safety/
+````[cite: 6]
