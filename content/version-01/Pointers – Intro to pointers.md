@@ -149,10 +149,12 @@ def main():
 
 ## Compability
 
-- **Interoperabilitas Eksternal:** `Pointer` mendukung skenario pemrograman sistem tingkat rendah seperti membangun koleksi berperforma tinggi (`List`) serta mengirim *buffer* data ke atau dari pustaka eksternal, termasuk **C++** dan **Python**.
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Interoperabilitas Eksternal** | Didukung (`Pointer`) | Mendukung pemrograman sistem tingkat rendah (seperti membangun `List`) serta pertukaran *buffer* dengan **C++** dan **Python**. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/pointers/
+Modular. (n.d.). *Intro to pointers*. Mojo Documentation. https://mojolang.org/docs/manual/pointers/
