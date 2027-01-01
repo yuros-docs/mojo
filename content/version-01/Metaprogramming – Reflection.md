@@ -181,12 +181,14 @@ def main() raises:
 
 ## Compability
 
-- **Interoperabilitas C & Serialisasi:** `field_offset()` dirancang untuk membantu verifikasi tata letak memori pada skenario serialisasi *zero-copy* dan interoperabilitas dengan struktur data C.
-- **Ekosistem Trait Mojo:** Terintegrasi penuh dengan *trait* bawaan seperti `Equatable`, `Hashable`, `Writable`, `Copyable`, `Deinitable`, dan `Defaultable`, serta dukungan `conforms_to()`.
-- **Stabilitas API:** Karena fitur masih dalam pengembangan, format output nama tipe yang diselesaikan kompiler maupun antarmuka paket *reflection* dapat berubah pada rilis Mojo mendatang.
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Interoperabilitas C & Serialisasi** | Didukung (`field_offset()`) | Membantu verifikasi tata letak memori pada serialisasi *zero-copy* dan struktur data C. |
+| **Ekosistem Trait Mojo** | Terintegrasi penuh | Bekerja bersama *trait* `Equatable`, `Hashable`, `Writable`, `Copyable`, `Deinitable`, `Defaultable`, dan `conforms_to()`. |
+| **Stabilitas API** | Eksperimental / berubah | Format output nama tipe yang diselesaikan kompiler maupun antarmuka paket *reflection* dapat berubah pada rilis mendatang. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/metaprogramming/reflection/
+Modular. (n.d.). *Reflection*. Mojo Documentation. https://mojolang.org/docs/manual/metaprogramming/reflection/
