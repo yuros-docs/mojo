@@ -5,11 +5,11 @@ description: Panduan sistem batasan waktu kompilasi (where) dan asersi comptime 
 group: Metaprogramming
 sorts: 7
 terms:
-  - where
-  - comptime assert
-  - constraints
-  - elaboration
-  - canonicalization
+- where
+- comptime assert
+- constraints
+- elaboration
+- canonicalization
 owner: hisyammm-coder
 ---
 
@@ -137,11 +137,13 @@ def create_list_from_span[lo: Int, hi: Int]() -> Optional[List[hi - lo]]:
 
 ## Compability
 
-- **Fitur Bahasa Mojo:** Terintegrasi penuh dengan fungsi, metode, *struct* berparameter, *conditional trait conformance*, dan percabangan `comptime if` di Mojo.
-- **Pengecualian Runtime:** Batasan tidak dapat digunakan untuk kondisi *error* yang nilainya baru diketahui saat *runtime* (seperti gagal membuka file atau indeks dinamis di luar batas); kasus tersebut tetap ditangani melalui mekanisme *error* atau *abort*.
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Fitur Bahasa Mojo** | Didukung penuh | Terintegrasi dengan fungsi, metode, *struct* berparameter, *conditional trait conformance*, dan percabangan `comptime if`. |
+| **Kondisi *Runtime*** | Tidak didukung | Tidak dapat dipakai untuk *error* yang baru diketahui saat *runtime* (seperti gagal buka file atau indeks di luar batas); gunakan *error* atau `abort()`. |
 
 ---
 
 ## Reference
 
-[https://mojolang.org/docs/manual/metaprogramming/constraints/](https://mojolang.org/docs/manual/metaprogramming/constraints/)
+Modular. (n.d.). *Comptime constraints and assertions*. Mojo Documentation. https://mojolang.org/docs/manual/metaprogramming/constraints/
