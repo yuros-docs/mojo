@@ -150,11 +150,13 @@ print(t"Histogram: {histogram}")  # {5: 3, 3: 2, 4: 1, 11: 1}
 
 ## Compability
 
-- **Standard Library C (FFI):** *Thin lambda* dengan konvensi `abi(.c)` kompatibel untuk diteruskan melalui `external_call` ke fungsi pustaka standar C seperti `qsort()`.
-- **Higher-Order Functions Mojo:** Kompatibel dengan fungsi generik yang memakai parameter *infer-only* (`F: def(T) -> U`, `F: def(T) -> None`, maupun `F: def(T, T) -> Bool`).
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Standard Library C (FFI)** | Kompatibel | *Thin lambda* dengan konvensi `abi(.c)` dapat diteruskan melalui `external_call` ke fungsi C seperti `qsort()`. |
+| **Higher-Order Functions Mojo** | Kompatibel | Mendukung fungsi generik dengan parameter *infer-only* (`F: def(T) -> U`, `F: def(T) -> None`, maupun `F: def(T, T) -> Bool`). |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/functions/lambda/
+Modular. (n.d.). *Lambda expressions*. Mojo Documentation. https://mojolang.org/docs/manual/functions/lambda/
