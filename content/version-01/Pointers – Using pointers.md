@@ -143,11 +143,13 @@ ptr = ptr.unsafe_offset(1)
 
 ## Compability
 
-- **Fitur Bahasa & Memori Mojo:** Menggunakan modul `std.memory` dan `std.memory.alloc`, serta terintegrasi dengan sistem *origin* dan *lifetime checker* Mojo.
-- **Interoperabilitas Eksternal:** Mendukung penyediaan alamat memori mentah (*raw memory*) untuk antarmuka sistem tingkat rendah dan bahasa pemrograman lain.
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Fitur Bahasa & Memori Mojo** | Didukung penuh | Menggunakan modul `std.memory` dan `std.memory.alloc`, serta terintegrasi dengan sistem *origin* dan *lifetime checker* Mojo. |
+| **Interoperabilitas Eksternal** | Didukung | Mendukung penyediaan alamat memori mentah (*raw memory*) untuk antarmuka sistem tingkat rendah dan bahasa pemrograman lain. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/pointers/using-pointers/
+Modular. (n.d.). *Using pointers*. Mojo Documentation. https://mojolang.org/docs/manual/pointers/using-pointers/
