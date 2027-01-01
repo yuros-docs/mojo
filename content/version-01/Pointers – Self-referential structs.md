@@ -138,10 +138,12 @@ struct LinkedList[T: ImplicitlyCopyable & Writable & Deinitable]:
 
 ## Compability
 
-- **Fitur Memori Mojo:** Menggunakan API manajemen memori tingkat rendah di `std.memory` (`Pointer`, `alloc`, `dealloc`, `ThinAllocation`, `MutUnsafeUntrackedOrigin`) dan `Optional`.
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Fitur Memori Mojo** | Didukung penuh | Menggunakan API manajemen memori tingkat rendah di `std.memory` (`Pointer`, `alloc`, `dealloc`, `ThinAllocation`, `MutUnsafeUntrackedOrigin`) dan `Optional`. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/pointers/reference/
+Modular. (n.d.). *Self-referential structs*. Mojo Documentation. https://mojolang.org/docs/manual/pointers/reference/
