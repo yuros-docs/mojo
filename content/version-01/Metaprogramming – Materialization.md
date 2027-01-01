@@ -129,10 +129,12 @@ var static_str: StaticString = str_literal  # atau menjadi StaticString
 
 ## Compability
 
-- **Fitur Bahasa Mojo:** Bekerja terpadu dengan mekanisme *trait* `ImplicitlyCopyable`, blok `comptime`, *array* statis (`Array`), koleksi dinamis (`List`, `Dict`), dan modul `std.builtin.globals`.
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Fitur Bahasa Mojo** | Didukung penuh | Bekerja terpadu dengan *trait* `ImplicitlyCopyable`, blok `comptime`, *array* statis (`Array`), koleksi dinamis (`List`, `Dict`), dan modul `std.builtin.globals`. |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/metaprogramming/materialization/
+Modular. (n.d.). *Materializing compile-time values at run time*. Mojo Documentation. https://mojolang.org/docs/manual/metaprogramming/materialization/
