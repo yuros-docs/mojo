@@ -75,7 +75,7 @@ Tabel berikut merangkum pemetaan tipe C, alias di `std.ffi`, dan ekuivalennya di
 
 ## Example
 
-Berikut adalah 3 contoh deklarasi yang tersedia pada halaman sumber dokumentasi (bagian lanjutan untuk *function pointers* terpotong pada sumber):
+Berikut adalah 5 contoh deklarasi tipe data kompatibel C di Mojo (termasuk pola *string* dan *callback*):
 
 ### 1. Memilih Nilai Konstanta Lintas Platform dengan `platform_map()`
 ```mojo
@@ -102,6 +102,27 @@ from std.ffi import c_int
 struct DivT(RegisterPassable):  # div_t milik C
     var quot: c_int
     var rem: c_int
+```
+
+### 4. Mengirim String Mutable ke C ABI (`CStringSpan`)
+```mojo
+from std.ffi import CStringSpan
+
+def main() raises:
+    var path = String("/tmp/example.txt")
+    var c_path: CStringSpan = path.as_c_string_span()
+    _ = c_path
+```
+
+### 5. Deklarasi Thin Function Pointer (`abi(.c)`)
+```mojo
+from std.ffi import c_int
+from std.memory import ImmOpaquePointer
+
+comptime Comparator = def(
+    ImmOpaquePointer[ImmUnsafeUntrackedOrigin],
+    ImmOpaquePointer[ImmUnsafeUntrackedOrigin],
+) thin abi(.c) -> c_int
 ```
 
 ---
@@ -132,11 +153,13 @@ struct DivT(RegisterPassable):  # div_t milik C
 
 ## Compability
 
-- **Lintas Platform (Linux & macOS):** Alias tipe `std.ffi` dan `platform_map()` dirancang untuk menangani perbedaan ukuran tipe (seperti `char`, `long`, `long double`) serta perbedaan nilai konstanta (seperti `CLOCK_MONOTONIC`) antara macOS dan Linux.
-- **Interoperabilitas Fungsi C & Mojo:** Mendukung pertukaran data dua arah, baik saat Mojo memanggil pustaka C (*Mojo calls C*) maupun saat kode eksternal memanggil fungsi Mojo yang di-*export* dengan `abi(.c)` (*C calls Mojo*).
+| Aspek Kompatibilitas | Status / Dukungan | Catatan |
+| :--- | :--- | :--- |
+| **Lintas Platform (Linux & macOS)** | Didukung | Alias tipe `std.ffi` dan `platform_map()` menangani perbedaan ukuran tipe (`char`, `long`, `long double`) serta nilai konstanta (`CLOCK_MONOTONIC`). |
+| **Interoperabilitas Fungsi C & Mojo** | Didukung (dua arah) | Berlaku untuk *Mojo calls C* maupun *C calls Mojo* (`abi(.c)`). |
 
 ---
 
 ## Reference
 
-https://mojolang.org/docs/manual/interop/data-types/
+Modular. (n.d.). *C-compatible data types*. Mojo Documentation. https://mojolang.org/docs/manual/interop/data-types/
